@@ -7,6 +7,12 @@ on:
       - .github/workflows/private-client-build.yml
       - scripts/private-clients/**
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Build both platforms or retry one platform
+        type: choice
+        options: [all, windows, ios]
+        default: all
 
 permissions:
   contents: read
@@ -20,6 +26,7 @@ env:
 
 jobs:
   windows:
+    if: inputs.platform != 'ios'
     runs-on: windows-latest
     timeout-minutes: 100
     steps:
@@ -55,6 +62,10 @@ jobs:
         run: |
           pnpm build
           pnpm typecheck
+      - name: Check the configured desktop shell before packaging
+        shell: bash
+        working-directory: harness/desktop
+        run: npm run typecheck
       - name: Stage the locally built plugin and harness
         shell: bash
         working-directory: harness/desktop
@@ -87,6 +98,7 @@ jobs:
           if-no-files-found: error
 
   ios:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform != 'windows'
     runs-on: macos-26
     timeout-minutes: 150
     env:

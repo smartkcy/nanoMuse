@@ -8,4 +8,6 @@ The workflow checks the original plugin and desktop shell before applying the re
 
 The iOS job compiles native dependencies on macOS, builds the device app with signing disabled, and packages `Payload/Minis.app` as an IPA. That IPA requires the installer's own signing procedure before it can run on an iPhone. This workflow does not publish to TestFlight and does not include Apple signing credentials.
 
+Pushes to the private build branch build Windows. Run the workflow manually with `platform=all` or `platform=ios` when an iOS build is needed; this keeps a Windows retry from repeating the native iOS dependency build.
+
 Artifacts are retained for 14 days. The existing app permission gates remain enabled. The private build changes the default relay, not the system's permission model.

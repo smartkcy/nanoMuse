@@ -64,7 +64,7 @@ def main() -> None:
             (
                 "harness/desktop/src/main.ts",
                 'process.platform === "win32" && process.arch === "x64" && app.isPackaged && !screenshotFlag',
-                'false /* 私人构建保持当前服务器配置，关闭官方自动更新。 */',
+                'process.platform === "win32" && process.arch === "x64" && app.isPackaged && !screenshotFlag && process.env.NANOMUSE_ENABLE_OFFICIAL_UPDATES === "1" /* 私人构建默认关闭官方自动更新。 */',
                 1,
             ),
         ]

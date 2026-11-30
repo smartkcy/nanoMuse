@@ -8,4 +8,6 @@
 
 iOS 作业在 macOS 上编译原生依赖，以关闭签名的方式构建真机应用，再将 `Payload/Minis.app` 打包为 IPA。这个 IPA 需要安装者自行签名后才能在 iPhone 运行。工作流不发布 TestFlight，也不包含 Apple 签名凭据。
 
+推送到私人构建分支时构建 Windows。需要构建 iOS 时，手动运行工作流并选择 `platform=all` 或 `platform=ios`，避免 Windows 重试重复执行 iOS 原生依赖编译。
+
 构建产物保留 14 天。原有应用权限审批机制保持启用；私人构建只更换默认中继，不改变系统权限模型。
