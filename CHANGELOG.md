@@ -4,6 +4,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Private client builds
+
+- Added a source-based Windows and unsigned iOS build workflow with an operator-supplied default relay, artifact manifests, and official automatic updates disabled for the private Windows build.
+
 ### Cloud
 
 - Attached reconnecting Hub sockets before closing the replaced connection so single-device and concurrent reconnects stay tracked online for presence, call replies and sign-out disconnects, and committed account deletion or disabling before dropping active Hub sockets.
