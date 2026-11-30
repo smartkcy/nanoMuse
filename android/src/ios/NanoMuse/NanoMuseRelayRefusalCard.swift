@@ -112,7 +112,7 @@ struct NanoMuseRelayRefusalCard: View {
         }
     }
 
-    /// Settings → nanoMuse Cloud is the first row of the nanoMuse settings home.
+    /// Settings → nanoMuse Cloud is the first row of the Stelby settings home.
     private func openSettings() {
         NotificationCenter.default.post(name: .nanoMuseHomeAction, object: "settings")
     }

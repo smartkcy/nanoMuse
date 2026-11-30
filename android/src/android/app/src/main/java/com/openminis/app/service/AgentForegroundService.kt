@@ -192,11 +192,11 @@ class AgentForegroundService : Service() {
         // with a stub notification, then unwind. The crash share dialog
         // owns the UX from here; running a background service in this
         // state would re-trip the lateinit access that brought us down.
-        val ticket = intent?.getLongExtra(EXTRA_START_TICKET, 0L) ?: 0L // nanoMuse
+        val ticket = intent?.getLongExtra(EXTRA_START_TICKET, 0L) ?: 0L // Stelby
         if (com.openminis.app.crash.CrashFrequencyDetector.isSafeMode()) {
             try {
                 val stub = androidx.core.app.NotificationCompat.Builder(this, CHANNEL_ID)
-                    .setContentTitle("nanoMuse")
+                    .setContentTitle("Stelby")
                     .setSmallIcon(android.R.drawable.stat_sys_warning)
                     .setOngoing(false)
                     .build()
@@ -994,15 +994,15 @@ class AgentForegroundService : Service() {
      * so the user still gets a hint about what's running.
      */
     private fun toolDisplayLabel(toolName: String): String = when (toolName) {
-        "shell_execute" -> "nanoMuse is using Shell"
-        "file_read" -> "nanoMuse is reading File"
-        "file_write" -> "nanoMuse is using Editor"
-        "file_edit" -> "nanoMuse is editing File"
-        "browser_use" -> "nanoMuse is using Browser"
-        "read_image" -> "nanoMuse is reading Image"
-        "memory_write", "memory_get" -> "nanoMuse is using Memory"
-        "web_search" -> "nanoMuse is using Search"
-        else -> "nanoMuse is using $toolName"
+        "shell_execute" -> "Stelby is using Shell"
+        "file_read" -> "Stelby is reading File"
+        "file_write" -> "Stelby is using Editor"
+        "file_edit" -> "Stelby is editing File"
+        "browser_use" -> "Stelby is using Browser"
+        "read_image" -> "Stelby is reading Image"
+        "memory_write", "memory_get" -> "Stelby is using Memory"
+        "web_search" -> "Stelby is using Search"
+        else -> "Stelby is using $toolName"
     }
 
     /**

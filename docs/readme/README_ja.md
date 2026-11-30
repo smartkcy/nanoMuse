@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/nanomuse-cover.png" alt="nanoMuse：あなたのすべてのデバイスのための、オープンソースのパーソナルエージェント">
+  <img src="../../assets/brand/stelby-cover.png" alt="Stelby：あなたのすべてのデバイスのための、オープンソースのパーソナルエージェント">
 </p>
+
+> Stelby は [nanoMuse](https://github.com/nano-muse/nanoMuse) を基に、独自の名前とアイコンを採用した派生版です。以下のリリースリンクは元のアプリをインストールします。このソースから Stelby をビルドしてください。[ブランドガイド](../brand.md)を参照してください。
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -30,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**nanoMuse は、あなたのすべてのデバイスのためのオープンソースのパーソナルエージェントです。** 名前と姿を持つひとりのエージェント。Meta の [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) と同じ種類のもので、質問に答えるのではなく実際に手を動かし、アプリを閉じても働き続け、あなたのことを覚えていて、取り消せない操作の前には立ち止まって尋ねます。
+**Stelby は、あなたのすべてのデバイスのためのオープンソースのパーソナルエージェントです。** 名前と姿を持つひとりのエージェント。Meta の [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) と同じ種類のもので、質問に答えるのではなく実際に手を動かし、アプリを閉じても働き続け、あなたのことを覚えていて、取り消せない操作の前には立ち止まって尋ねます。
 
 *nano* は、自分で動かして自分でデプロイできるほど小さな、ひとそろいのセットという意味です。スマホアプリ、デスクトップアプリ、ウェブコンソール、そしてそれらをつなぐリレーが、すべてこのリポジトリに GPL-3.0-or-later で入っています。**[無料、オープンソース、非営利。いっしょに作っていきましょう。](../../CONTRIBUTING.md)** サインインするとコミュニティのリレーでモデルを使える無料枠がもらえます。費用は開発者が負担しています。使い切ったら[自分のキーに切り替えて](../own-key.md)ください。同じリレーは自分のサーバーでも動くので、データを外に出さないこともできます。最新版は **1.0.10 Bridge**、[リリースノート](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [ブラウザで試す](https://demo.nanomuse.dev/)。
 
 > [!NOTE]
-> **nanoMuse は進化しつづけます**
+> **Stelby は進化しつづけます**
 >
-> パーソナルエージェントは、誰かのクラウドの中だけで育つべきものではありません。だから nanoMuse は、オープンソースで低コストの代わりになるものを目指します。自分のデバイスに入れ、モデルは自分で選び、リレーも自分で立てられます。世界中の開発者や利用者といっしょに作り、一人ひとりが本当に自分のパーソナルエージェントを持てるようにしたいと考えています。[issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) を立てるのも、[プルリクエスト](../../CONTRIBUTING.md) を送るのも、どちらも nanoMuse をよくすることにつながります。
+> パーソナルエージェントは、誰かのクラウドの中だけで育つべきものではありません。だから Stelby は、オープンソースで低コストの代わりになるものを目指します。自分のデバイスに入れ、モデルは自分で選び、リレーも自分で立てられます。世界中の開発者や利用者といっしょに作り、一人ひとりが本当に自分のパーソナルエージェントを持てるようにしたいと考えています。[issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) を立てるのも、[プルリクエスト](../../CONTRIBUTING.md) を送るのも、どちらも Stelby をよくすることにつながります。
 
 https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
@@ -58,7 +60,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 | | |
 |---|---|
-| **ブラウザ** | [demo.nanomuse.dev](https://demo.nanomuse.dev/)：サインインすると、シミュレートしたスマホの上で nanoMuse が動きます。これはデモで、本物は下のアプリです |
+| **ブラウザ** | [demo.nanomuse.dev](https://demo.nanomuse.dev/)：サインインすると、シミュレートしたスマホの上で Stelby が動きます。これはデモで、本物は下のアプリです |
 | **Android** 8.0 以上、arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk)：すべてのバージョンが同じ鍵で署名され、上書きインストールできます |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc)：Apple のベータ審査を通過したベータ版。このリンクからインストールできます · [iOS](../ios.md) |
 | **macOS** 12 以上 | [Apple シリコン](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg)：公証なし。初回は右クリック → 「開く」 |
@@ -91,7 +93,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## 仕組み
 
-どのデバイスも自分のエージェントを動かします。スマホは APK の中で（proot 上の Alpine Linux、シェル、ブラウザ、MCP）、パソコンは nanoMuse Desktop の中で（DeepSeek Harness と、手のための Python ランタイム）。サインインするとリレーで出会い、互いに頼みごとができます。会話のテキストはリレーを通りますが、ファイルやスクリーンショットは作られたデバイスに残ります。
+どのデバイスも自分のエージェントを動かします。スマホは APK の中で（proot 上の Alpine Linux、シェル、ブラウザ、MCP）、パソコンは Stelby Desktop の中で（DeepSeek Harness と、手のための Python ランタイム）。サインインするとリレーで出会い、互いに頼みごとができます。会話のテキストはリレーを通りますが、ファイルやスクリーンショットは作られたデバイスに残ります。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android、デスクトップ（Mac、Windows、Linux）、iPhone と iPad、ウェブ版がひとつのアカウントを囲む：リレーが各端末をサインインさせ、端末間で会話を運ぶ" width="92%">
@@ -101,7 +103,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## Muse、OpenMinis との比較
 
-| | Meta Muse | OpenMinis | nanoMuse |
+| | Meta Muse | OpenMinis | Stelby |
 |---|---|---|---|
 | エージェントが動く場所 | ユーザーごとのクラウド VM | インストールしたスマホ | あなたのスマホ、パソコン、または自分のサーバー。ひとつのアカウントで |
 | API のないアプリ | 届かない。VM はデバイスに触れない | Android のアクセシビリティ CLI | スマホでもパソコンでも画面を手として使う。スクリーンショットを見て、API を先に試し、ログインはあなたが引き受ける。iOS では不可。OS が許していない |
@@ -177,23 +179,23 @@ VPS 1 台、1 時間：[docs/self-hosting.md](../self-hosting.md)。三つの道
 
 ## ⭐️ 引用
 
-nanoMuse が役に立ったら、論文を引用してください。
+Stelby が役に立ったら、論文を引用してください。
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
-      title={nanoMuse: An Open-Source Personal Agent for Every Device You Own}, 
+      title={nanoMuse: An Open-Source Personal Agent for Every Device You Own},
       author={Guangyi Liu and Yong Liu and Jiangning Zhang},
       year={2026},
       eprint={2610.08699},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2610.08699}, 
+      url={https://arxiv.org/abs/2610.08699},
 }
 ```
 
 ## 謝辞
 
-nanoMuse は多くの人の成果の上に成り立っています。条件は [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) に。
+Stelby は多くの人の成果の上に成り立っています。条件は [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) に。
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis)：スマホアプリの土台となったオンデバイスのエージェント。サンドボックスは [proot](https://github.com/nano-muse/proot) と [Alpine Linux](https://alpinelinux.org/)。
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)：デスクトップアプリがプラグインとして載っているエージェントハーネス。
@@ -203,13 +205,13 @@ nanoMuse は多くの人の成果の上に成り立っています。条件は [
 
 ## 免責事項
 
-nanoMuse は独立したコミュニティプロジェクトで、Meta Platforms, Inc. とは無関係であり、その支持も受けていません。Muse は同社の商標です。ドラゴンはこのプロジェクトのものです。
+Stelby は独立したコミュニティプロジェクトで、Meta Platforms, Inc. とは無関係であり、その支持も受けていません。Muse は同社の商標です。ドラゴンはこのプロジェクトのものです。
 
 ## ライセンス
 
 [GPL-3.0-or-later](../../LICENSE)。スマホアプリは OpenMinis 1.13（GPL-3.0）をもとに 2026-09-24 以降改変しています。[NOTICE](../../NOTICE) を参照。それ以前の Python 系統のバージョンは MIT でした（タグ `pre-openminis`）。
 
 <p align="center">
-  <em>ご覧いただきありがとうございます ✨ nanoMuse。</em><br><br>
+  <em>ご覧いただきありがとうございます ✨ Stelby。</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

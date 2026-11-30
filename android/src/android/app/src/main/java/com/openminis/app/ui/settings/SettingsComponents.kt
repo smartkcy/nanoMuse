@@ -18,10 +18,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.shape.CircleShape // nanoMuse
-import androidx.compose.foundation.border // nanoMuse
-import androidx.compose.foundation.selection.selectable // nanoMuse
-import androidx.compose.ui.semantics.Role // nanoMuse
+import androidx.compose.foundation.shape.CircleShape // Stelby
+import androidx.compose.foundation.border // Stelby
+import androidx.compose.foundation.selection.selectable // Stelby
+import androidx.compose.ui.semantics.Role // Stelby
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack

@@ -1,6 +1,6 @@
 # 哨兵（Sentinel）
 
-Meta 对 Muse 安全机制的描述是：模型与工具之间有独立的 Sentinel 智能体，负责审批敏感操作、隔离凭据并记录执行过程。nanoMuse 也将提出操作和执行检查分开。智能体不会自行执行工具，而是把调用交给 `Sentinel.guard()`。这里的审批，是让你决定是否允许具体操作：
+Meta 对 Muse 安全机制的描述是：模型与工具之间有独立的 Sentinel 智能体，负责审批敏感操作、隔离凭据并记录执行过程。Stelby 也将提出操作和执行检查分开。智能体不会自行执行工具，而是把调用交给 `Sentinel.guard()`。这里的审批，是让你决定是否允许具体操作：
 
 ```
 agent ──► Sentinel.guard() ──► policy ──► approval (if needed) ──► vault.resolve ──► execute
@@ -37,10 +37,10 @@ agent ◄── redact(result)   ◄── taint bookkeeping ◄─────�
 
 ## 沙箱 {#the-sandbox}
 
-沙箱是限制程序可访问的文件、网络和系统资源的隔离环境。Meta Muse 为每个用户的智能体提供独立 VM（虚拟机）。nanoMuse 运行在你的机器上，在 Linux 上通过 [bubblewrap](https://github.com/containers/bubblewrap) 为每次 `shell` 和 `python_execute` 调用创建独立命名空间。命名空间是 Linux 隔离进程资源视图的机制。bubblewrap 也是 Flatpak 使用的隔离工具，无需特权，可通过 `apt install bubblewrap` 或 `dnf install bubblewrap` 安装。沙箱中的规则如下：
+沙箱是限制程序可访问的文件、网络和系统资源的隔离环境。Meta Muse 为每个用户的智能体提供独立 VM（虚拟机）。Stelby 运行在你的机器上，在 Linux 上通过 [bubblewrap](https://github.com/containers/bubblewrap) 为每次 `shell` 和 `python_execute` 调用创建独立命名空间。命名空间是 Linux 隔离进程资源视图的机制。bubblewrap 也是 Flatpak 使用的隔离工具，无需特权，可通过 `apt install bubblewrap` 或 `dnf install bubblewrap` 安装。沙箱中的规则如下：
 
 - 只有工作区及 `agent.extra_roots` 可写。`/usr`、`/etc`、`/opt`、`/var` 为只读；`/tmp` 仅属于当前调用；`/proc` 和 `/dev` 单独创建。
-- 默认看不到你的主目录，因此也看不到保险库、数据目录、SSH 密钥、云凭据和浏览器配置。例外包括：以只读方式提供的当前 Python 所在目录，因为 venv 或 `uv` 管理的解释器常位于主目录中，这样 `python_execute` 可以使用与 nanoMuse 相同的解释器和包；以只读方式提供的内置及用户技能目录，供脚本和参考资料使用；以及你明确共享的目录。`[sandbox] share_read_only` 用于程序，例如装有 Node 和飞书 CLI 的 `~/.nvm`；`share` 用于工具需要写入的状态，例如登录目录 `~/.lark-cli`、`~/.local/share/lark-cli`。主目录下的共享目录会映射到沙箱自身 `$HOME` 下的相同位置，方便工具查找，其余主目录内容仍不可见。若数据目录位于工作区内，也会被遮蔽。
+- 默认看不到你的主目录，因此也看不到保险库、数据目录、SSH 密钥、云凭据和浏览器配置。例外包括：以只读方式提供的当前 Python 所在目录，因为 venv 或 `uv` 管理的解释器常位于主目录中，这样 `python_execute` 可以使用与 Stelby 相同的解释器和包；以只读方式提供的内置及用户技能目录，供脚本和参考资料使用；以及你明确共享的目录。`[sandbox] share_read_only` 用于程序，例如装有 Node 和飞书 CLI 的 `~/.nvm`；`share` 用于工具需要写入的状态，例如登录目录 `~/.lark-cli`、`~/.local/share/lark-cli`。主目录下的共享目录会映射到沙箱自身 `$HOME` 下的相同位置，方便工具查找，其余主目录内容仍不可见。若数据目录位于工作区内，也会被遮蔽。
 - 默认没有外网连接，只有被评估为需要网络的调用才开放。`shell` 运行 `curl`、`wget`、`pip`、`git`、`ssh`、`npm`、`docker` 等网络程序，命令含 URL 或主机名，或明确指定 `network=true` 时，会被视为需要网络。`python_execute` 导入 `requests`、`httpx`、`socket`、`urllib` 等网络模块，或启动其他程序时也如此。其余调用仅有回环接口。因缺少网络而失败时，结果会附带说明；模型可以加 `network=true` 重试，但这会被视为向外发送数据的调用，重新接受检查。
 - 进程树、IPC、UTS 和 cgroup 使用独立命名空间。它们分别涉及进程可见范围、进程间通信、主机名称和资源分组。`HOME`、`TMPDIR` 指向私有 `/tmp`，并设置 `NANOMUSE_SANDBOX=bwrap`，供脚本判断运行环境。
 
@@ -48,7 +48,7 @@ agent ◄── redact(result)   ◄── taint bookkeeping ◄─────�
 
 `[sandbox] mode` 有三种值：`auto` 为默认值，bubblewrap 已安装且能创建命名空间时使用；`bwrap` 表示必须使用，无法创建时 `nanomuse doctor` 失败并在日志中说明原因；`off` 表示关闭。macOS、Windows 和多数 Docker 容器中无法运行 bubblewrap。Docker 默认 seccomp 规则会阻止非特权用户命名空间，而容器本身已经提供隔离。在这些环境中，命令仍使用清理后的环境变量，并以工作区为当前目录运行；设置 → 安全会说明实际情况。`nanomuse doctor` 会显示沙箱状态，设置 API 在 `sandbox` 字段中返回同样信息。
 
-**Ubuntu 24.04 及其衍生版**通过 AppArmor 限制非特权用户命名空间。开启 `kernel.apparmor_restrict_unprivileged_userns=1` 后，没有专用 AppArmor 配置的程序创建的命名空间不能获得 capabilities，即额外系统权限。这可能使 bubblewrap 直接报 `bwrap: setting up uid map: Permission denied`，也可能允许文件隔离却无法建立网络命名空间，报 `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`。后一种情况下，nanoMuse 保留文件系统隔离，放弃网络隔离，状态行显示「网络未被阻断」，并将每条 `shell` 命令都视为可能联网。两种情况都可以通过安装 `/usr/bin/bwrap` 的标准 AppArmor 配置解决。Ubuntu 25.04 的 `apparmor` 自带该配置，24.04 则放在 `apparmor-profiles` 中，因为此前 Flatpak 回归问题使其被移出默认配置集：
+**Ubuntu 24.04 及其衍生版**通过 AppArmor 限制非特权用户命名空间。开启 `kernel.apparmor_restrict_unprivileged_userns=1` 后，没有专用 AppArmor 配置的程序创建的命名空间不能获得 capabilities，即额外系统权限。这可能使 bubblewrap 直接报 `bwrap: setting up uid map: Permission denied`，也可能允许文件隔离却无法建立网络命名空间，报 `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`。后一种情况下，Stelby 保留文件系统隔离，放弃网络隔离，状态行显示「网络未被阻断」，并将每条 `shell` 命令都视为可能联网。两种情况都可以通过安装 `/usr/bin/bwrap` 的标准 AppArmor 配置解决。Ubuntu 25.04 的 `apparmor` 自带该配置，24.04 则放在 `apparmor-profiles` 中，因为此前 Flatpak 回归问题使其被移出默认配置集：
 
 ```bash
 sudo apt install apparmor-profiles
@@ -158,7 +158,7 @@ nanomuse audit --json         # raw lines
 
 ## 保护范围与限制 {#what-this-does-and-does-not-protect-against}
 
-Meta Muse 将每位用户的智能体放在独立云端 VM 中，哨兵位于 VM 外。nanoMuse 则以你的用户身份在本机运行，哨兵与智能体位于同一进程。因此，两者的隔离边界不同。下面说明 nanoMuse 可以提供哪些保护，以及哪些问题不在保证范围内。
+Meta Muse 将每位用户的智能体放在独立云端 VM 中，哨兵位于 VM 外。Stelby 则以你的用户身份在本机运行，哨兵与智能体位于同一进程。因此，两者的隔离边界不同。下面说明 Stelby 可以提供哪些保护，以及哪些问题不在保证范围内。
 
 **已有保护**
 

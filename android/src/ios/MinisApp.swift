@@ -665,7 +665,7 @@ struct MinisApp: App {
 
     private static let fileProviderDomain = NSFileProviderDomain(
         identifier: NSFileProviderDomainIdentifier("io.github.nanomuse.app.files"),
-        displayName: "nanoMuse"
+        displayName: "Stelby"
     )
 
     /// Bumped when we need to force-rebuild the FileProvider domain on next launch

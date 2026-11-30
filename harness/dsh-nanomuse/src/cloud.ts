@@ -3111,7 +3111,7 @@ export default class NanomuseCloud extends Service {
     return this.serialize(async () => {
       const token = await this.token()
       const current = this.profile.current()
-      const name = (patch.name ?? current.name).trim().slice(0, 60) || current.name || 'nanoMuse'
+      const name = (patch.name ?? current.name).trim().slice(0, 60) || current.name || 'Stelby'
       const avatar = patch.avatar ?? current.avatar
       const write: ProfileWrite = {
         name,
@@ -3607,7 +3607,7 @@ export default class NanomuseCloud extends Service {
       }
       const current = this.profile.current()
       const write: ProfileWrite = {
-        name: current.name || 'nanoMuse',
+        name: current.name || 'Stelby',
         avatar: 'face',
         emoji: '',
         color: current.color,

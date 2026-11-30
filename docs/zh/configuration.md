@@ -1,6 +1,6 @@
 # 配置
 
-nanoMuse 从一个 TOML 配置文件读取设置。TOML 是一种用键和值、分组标题表示设置的文本格式。运行 `nanomuse config init`，会把带注释的示例 [`config/config.example.toml`](../../config/config.example.toml) 复制到 `config/config.toml`。`nanomuse config show` 可查看最终生效的设置，其中的密钥等敏感内容会隐藏。
+Stelby 从一个 TOML 配置文件读取设置。TOML 是一种用键和值、分组标题表示设置的文本格式。运行 `nanomuse config init`，会把带注释的示例 [`config/config.example.toml`](../../config/config.example.toml) 复制到 `config/config.toml`。`nanomuse config show` 可查看最终生效的设置，其中的密钥等敏感内容会隐藏。
 
 配置文件按以下顺序查找：
 
@@ -20,7 +20,7 @@ Windows 上保存的运行时配置、凭据和日历缓存等私有文件，会
 
 ## 环境变量覆盖 {#environment-overrides}
 
-以下环境变量优先于配置文件，涵盖常用设置和 Docker 所需设置。运行时指执行 nanoMuse 任务的程序，容器则是打包并隔离该程序运行环境的方式。
+以下环境变量优先于配置文件，涵盖常用设置和 Docker 所需设置。运行时指执行 Stelby 任务的程序，容器则是打包并隔离该程序运行环境的方式。
 
 | 变量 | 对应设置 |
 |---|---|
@@ -38,7 +38,7 @@ Windows 上保存的运行时配置、凭据和日历缓存等私有文件，会
 | `NANOMUSE_VAULT_KEY` | 保险库使用的 Fernet 加密密钥，默认保存在 `<data_dir>/vault.key` |
 | `NANOMUSE_CLOUD_BASE_URL`、`NANOMUSE_CLOUD_REQUIRED`、`NANOMUSE_CLOUD_SYNC` | `[cloud]`，分别指定托管运行时登录的中继、是否必须登录 nanoMuse Cloud，以及「在我的设备之间同步对话」的默认状态。中继是负责账号和设备消息转发的服务。`sync` 未设为 `0` 时默认开启，但用户在设置 → 数据控制中选择后，以用户选择为准，见 [every-device.md](every-device.md#the-same-conversations-everywhere)。另见 [cloud.md](cloud.md)，中继自身的变量见 [cloud/README.md](../../cloud/README.md) |
 | `NANOMUSE_HUB_NAME` | `hub.name`，其他设备看到的本机名称 |
-| `NANOMUSE_CLOUD_KEY`、`NANOMUSE_CLOUD_HINT`、`NANOMUSE_CLOUD_CHANNEL`、`NANOMUSE_ONBOARDED` | 让托管运行时 nanoMuse Web 启动即登录。创建容器的网关传入账号 key、脱敏账号标识、账号渠道及首次引导完成状态。key 与手动输入时一样存入保险库；保险库已有 key 时不再处理 |
+| `NANOMUSE_CLOUD_KEY`、`NANOMUSE_CLOUD_HINT`、`NANOMUSE_CLOUD_CHANNEL`、`NANOMUSE_ONBOARDED` | 让托管运行时 Stelby Web 启动即登录。创建容器的网关传入账号 key、脱敏账号标识、账号渠道及首次引导完成状态。key 与手动输入时一样存入保险库；保险库已有 key 时不再处理 |
 | `NANOMUSE_IN_CONTAINER=1` | 表示运行时位于容器内。镜像会设置，程序也会检查 `/.dockerenv`。此时 `sandbox.mode = auto` 将容器本身视为隔离环境，不再因缺少 bubblewrap 报告问题 |
 | `NANOMUSE_CODING_HOME` | 查找编程 CLI（命令行程序）数据目录的位置，例如 `~/.codex`、`~/.claude`，默认从用户主目录查找，见 [coding-agents.md](coding-agents.md) |
 | `NANOMUSE_LOG_LEVEL` | `log_level` |
@@ -104,7 +104,7 @@ provider = "chatgpt"     # the sign-in from `nanomuse chatgpt login`; no base_ur
 model    = ""            # empty → gpt-5.6-sol (also gpt-6.1-sol, gpt-6-sol, gpt-6-luna, gpt-6-astra, gpt-5.4, gpt-5.4-mini)
 ```
 
-已有 ChatGPT Plus、Pro 或 Team 套餐时，可以像 OpenAI 的 Codex CLI 一样，登录后供 nanoMuse 对话和操作屏幕使用。运行 `nanomuse chatgpt login` 会在浏览器打开 OpenAI 登录页，采用 PKCE（防止授权码被截取后冒用的校验方式），client id、权限范围和重定向地址与 Codex 相同。运行时在本机 1455 端口等待登录回调，将 token（证明登录身份的访问令牌）保存在 `<data_dir>/chatgpt.json`，文件权限为 0600，并在到期前刷新。
+已有 ChatGPT Plus、Pro 或 Team 套餐时，可以像 OpenAI 的 Codex CLI 一样，登录后供 Stelby 对话和操作屏幕使用。运行 `nanomuse chatgpt login` 会在浏览器打开 OpenAI 登录页，采用 PKCE（防止授权码被截取后冒用的校验方式），client id、权限范围和重定向地址与 Codex 相同。运行时在本机 1455 端口等待登录回调，将 token（证明登录身份的访问令牌）保存在 `<data_dir>/chatgpt.json`，文件权限为 0600，并在到期前刷新。
 
 `nanomuse chatgpt status` 显示登录账号和有效期，不显示 token；`nanomuse chatgpt logout` 删除凭据。网页控制台连接页的「或者用 ChatGPT 套餐登录」也提供同样流程，分别调用 `POST /api/chatgpt/login`、`GET /api/chatgpt/status`、`POST /api/chatgpt/logout`，见 [web.md](web.md)。登录完成不会自动切换模型。你还需在本文件设置 `provider = "chatgpt"`，在网页选择用于对话，或调用 `PUT /api/connections/llm {"provider": "chatgpt"}`。为手设置 `[gui] provider = "chatgpt"` 的方式相同。
 
@@ -128,7 +128,7 @@ ChatGPT 套餐可用于对话和图片理解，后者供手读取截图。Codex 
 
 | `tool_mode` | 行为 |
 |---|---|
-| `auto`（默认） | 使用 API 原生函数调用。如果接口拒绝 `tools` 字段，例如 Ollama 模型没有工具模板并返回 "does not support tools"，或 vLLM 未启用工具解析器，nanoMuse 会记录一次警告，本次运行后续改为在提示词中描述工具 |
+| `auto`（默认） | 使用 API 原生函数调用。如果接口拒绝 `tools` 字段，例如 Ollama 模型没有工具模板并返回 "does not support tools"，或 vLLM 未启用工具解析器，Stelby 会记录一次警告，本次运行后续改为在提示词中描述工具 |
 | `native` | 始终使用原生函数调用 API，被拒绝时直接报错 |
 | `prompt` | 在系统提示词中描述工具，再从 `<tool_call>` 块解析调用。对于忽略 `tools` 却不报错、模型从不调用工具的接口，这是唯一可用方式；部分智能体应用网关采用这种行为 |
 
@@ -151,7 +151,7 @@ Ollama 在 `http://localhost:11434/v1` 提供 OpenAI 兼容 API。带工具模�
 | `gemma3:4b` | `auto` 失败后使用提示词方式 | 5/5 | Ollama 拒绝它的 `tools`，它输出的 ```` ```tool_call ```` 代码块可由提示词解析器读取 |
 | DeepSeek V4.1 Flash（托管） | 原生 | 5/5 | 每项任务 1–4 秒 |
 
-小模型有时不能严格遵循工具协议，nanoMuse 会处理已知情况：若回复是普通或代码块中的 JSON 对象，指定了现有工具并包含 arguments 对象，所有模式都将其视为工具调用；JSON 字符串也允许实际换行。`files.write` 遇到单行文本且包含至少两个字面量 `\n` 时，会将其转换为多行；本身已有实际换行的代码不会改动。带有其他键、以引用形式出现的 JSON 对象仍视为文字。
+小模型有时不能严格遵循工具协议，Stelby 会处理已知情况：若回复是普通或代码块中的 JSON 对象，指定了现有工具并包含 arguments 对象，所有模式都将其视为工具调用；JSON 字符串也允许实际换行。`files.write` 遇到单行文本且包含至少两个字面量 `\n` 时，会将其转换为多行；本身已有实际换行的代码不会改动。带有其他键、以引用形式出现的 JSON 对象仍视为文字。
 
 `max_tokens` 应设置为模型单轮能生成的上限，上述模型使用 4096 即可。`agent.max_context_messages` 不宜过大，本地 8B 模型若只有 8k 上下文窗口，加入工具返回值后很快就会填满。上下文窗口指模型一次请求能够处理的全部历史和内容。
 
@@ -189,7 +189,7 @@ api_key  = "{{vault:VIDEO_API_KEY}}"
 
 ```toml
 [agent]
-name                 = "nanoMuse"      # what the agent calls itself (the app's profile overrides this)
+name                 = "Stelby"      # what the agent calls itself (the app's profile overrides this)
 max_steps            = 30              # tool calls per turn before it must wrap up
 # workspace          = "./workspace"   # the only directory the files tool can touch; default ./workspace if present here, else <data_dir>/workspace
 extra_roots          = []              # directories outside the workspace the files tool may read and write, e.g. ["~/Documents/notes"]; writable inside the sandbox too
@@ -307,7 +307,7 @@ disabled = ["inbox-triage"]          # built-in ones to leave out of the model's
 
 技能是包含 `SKILL.md` 的目录，采用 [Agent Skills](https://agentskills.io) 格式。文件开头的 YAML 元数据包含 `name`、`description`，后面用 Markdown 写操作步骤，因此为其他智能体编写的技能也能使用。
 
-nanoMuse 还会读取 `channel`，说明技能使用哪类操作方式，见[工具选择顺序](gui.md#the-ladder)：`api` 表示 MCP 服务器或连接器，`cli` 表示命令行，`web` 表示网页抓取，`browser` 表示浏览器，`gui` 表示手机屏幕，也接受 `app-only`，`mixed` 表示混合使用。`gui` 技能在索引中标注「在手机屏幕上」，让智能体执行前就知道需要手机。要严格保持通用格式的技能可写 `metadata.channel`。
+Stelby 还会读取 `channel`，说明技能使用哪类操作方式，见[工具选择顺序](gui.md#the-ladder)：`api` 表示 MCP 服务器或连接器，`cli` 表示命令行，`web` 表示网页抓取，`browser` 表示浏览器，`gui` 表示手机屏幕，也接受 `app-only`，`mixed` 表示混合使用。`gui` 技能在索引中标注「在手机屏幕上」，让智能体执行前就知道需要手机。要严格保持通用格式的技能可写 `metadata.channel`。
 
 内置十二个技能：`skill-creator`、`weekly-review`、`trip-plan`、`inbox-triage`、`compare-options`、`meeting-prep`；操作手机屏幕的 `phone-messages`；以及五个可不使用屏幕的中国服务技能：通过 lark-cli 的 `feishu`、通过 tmeet 的 `tencent-meeting`、通过高德 MCP 的 `amap`、通过快递100 的 `kuaidi100`，以及通过 12306 服务器查询、只有明确要求才在手机订票的 `train-tickets`。实际验证过的服务和环境见 [services.md](services.md)。`dir` 中与内置技能同名的目录会替换内置版本。
 
@@ -393,11 +393,11 @@ base_url = ""                    # searxng: your instance, e.g. "http://127.0.0.
 fallback = true                  # false：搜索失败就失败，不再转去 DuckDuckGo
 ```
 
-You.com 不带 key 时访问 `api.you.com`，每个地址每天可免费搜索 100 次，无需账号。超限时会说明原因，再由 DuckDuckGo 补查一次。带 key 时访问额度更高的 `ydc-index.io` Search API，哨兵会显示实际访问的地址。按厂商要求，请求的 User-Agent 为 `youdotcom-integration/nano-muse-nanomuse`，用来识别 nanoMuse 流量，不额外发送其他信息，其他服务商也不会收到这个标识。
+You.com 不带 key 时访问 `api.you.com`，每个地址每天可免费搜索 100 次，无需账号。超限时会说明原因，再由 DuckDuckGo 补查一次。带 key 时访问额度更高的 `ydc-index.io` Search API，哨兵会显示实际访问的地址。按厂商要求，请求的 User-Agent 为 `youdotcom-integration/nano-muse-nanomuse`，用来识别 Stelby 流量，不额外发送其他信息，其他服务商也不会收到这个标识。
 
 Parallel 每次搜索调用一次 [Search MCP](https://docs.parallel.ai/integrations/mcp/search-mcp) 的 `web_search`，地址为 `search.parallel.ai`。同一查询同时用作搜索目标和唯一关键词。不带 key 时使用免费 Fast 模式，限流较严格，无需账号；运行时会使用随机会话 id，直到重启都保持相同，供 Parallel 统计免费用量。[platform.parallel.ai](https://platform.parallel.ai/) 提供的 key 以 Bearer token 发送，可提高限额。结果摘要由多段摘录合并为一行。工具错误、限流、key 被拒绝或没有结果时，失败或备用搜索说明会保留相应错误信息。
 
-Keenable 不带 key 时访问 `api.keenable.ai/v1/search/public`，每个地址每小时可搜索 1,000 次，无需账号。超限后会说明原因，由 DuckDuckGo 补查一次。[keenable.ai/console](https://keenable.ai/console) 提供的 key 以 `X-API-Key` 发送到同一主机的 `/v1/search`，解除每小时限制，所以哨兵始终显示 `api.keenable.ai`。每个请求都包含无 key 接口要求的 `X-Keenable-Title: nanoMuse`，用于标识调用应用；除此之外只发送查询和结果数量。摘要取页面正文开头，并整理为一行。
+Keenable 不带 key 时访问 `api.keenable.ai/v1/search/public`，每个地址每小时可搜索 1,000 次，无需账号。超限后会说明原因，由 DuckDuckGo 补查一次。[keenable.ai/console](https://keenable.ai/console) 提供的 key 以 `X-API-Key` 发送到同一主机的 `/v1/search`，解除每小时限制，所以哨兵始终显示 `api.keenable.ai`。每个请求都包含无 key 接口要求的 `X-Keenable-Title: Stelby`，用于标识调用应用；除此之外只发送查询和结果数量。摘要取页面正文开头，并整理为一行。
 
 SpecStream 把查询发到 `api.specstream.ai/v1/web-search`，在 [specstream.ai/workspace](https://specstream.ai/workspace) 拿到的 key 以 Bearer token 发送，使用 fast 档并返回页面段落：每条结果的摘要是它页面里最贴近查询的段落，拼成一行；没有段落时用页面摘要。`region` 以 `country` 和 `language` 传入。账号余额不足或达到消费上限时会说明原因。开启回退时，由 DuckDuckGo 补查一次。
 
@@ -422,7 +422,7 @@ hook_min_seconds  = 10   # deliveries to one webhook closer together than this g
 ```toml
 [browser]
 enabled    = true      # pip install "nanomuse[browser]" && playwright install chromium
-backend    = "auto"    # auto | playwright | device; device: the phone's own WebView when a nanoMuse app is connected, Chromium otherwise
+backend    = "auto"    # auto | playwright | device; device: the phone's own WebView when a Stelby app is connected, Chromium otherwise
 profile    = ""        # mobile | desktop | "" (mobile on the phone, desktop on a computer)
 headless   = true      # Playwright only
 timeout_ms = 30000

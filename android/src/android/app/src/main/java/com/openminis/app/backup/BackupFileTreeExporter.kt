@@ -139,7 +139,7 @@ class BackupFileTreeExporter(
         sessionId: String?,
         tombstonesOnly: Boolean, // nanoMuse: see export()
     ): BackupBlobStore.Outcome? = try {
-        if (tombstonesOnly) blobStore.addFile(file, logicalPath, sessionId, capBytes = 0L) // nanoMuse
+        if (tombstonesOnly) blobStore.addFile(file, logicalPath, sessionId, capBytes = 0L) // Stelby
         else blobStore.addFile(file, logicalPath, sessionId)
     } catch (e: Exception) {
         // One bad file must not sink an entire backup — the tombstone above

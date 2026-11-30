@@ -50,12 +50,12 @@ PackageTree = tuple[Path, dict[str, str], Path]
 def package_tree(tmp_path: Path) -> PackageTree:
     app_dir = tmp_path / "desktop"
     for folder in ("mac", "mac-arm64"):
-        app = app_dir / "dist" / folder / "nanoMuse.app"
+        app = app_dir / "dist" / folder / "Stelby.app"
         runtime = app / "Contents/Resources/runtime/nanomuse"
         runtime.parent.mkdir(parents=True)
         runtime.write_bytes(b"fixture native executable")
         runtime.chmod(0o755)
-        (app / "Contents/Helpers/nanoMuse Computer Use.app").mkdir(parents=True)
+        (app / "Contents/Helpers/Stelby Computer Use.app").mkdir(parents=True)
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     cli = bin_dir / "fake-cli"
@@ -96,7 +96,7 @@ def test_only_the_requested_architecture_is_packaged(
     assert result.returncode == 0, result.stdout + result.stderr
     calls = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     archive = next(call for call in calls if call["name"] == "ditto")
-    assert archive["args"][-2] == str(app_dir / "dist" / folder / "nanoMuse.app")
+    assert archive["args"][-2] == str(app_dir / "dist" / folder / "Stelby.app")
 
 
 @pytest.mark.parametrize("stage", ["sign-inner", "verify-helper", "verify-app", "verify-dmg"])

@@ -157,9 +157,9 @@ object Computers {
         val all = all(context)
         val onHub = Hub.isConnected
         return buildString {
-            append("## Your devices (nanoMuse)\n")
+            append("## Your devices (Stelby)\n")
             if (all.isEmpty()) {
-                append("No other device is connected right now. The way to add a computer: install nanoMuse Desktop there (https://nanomuse.cn/#download) and sign in with the same nanoMuse Cloud account as this phone — it appears under [Devices](${Hub.DEEP_LINK}) within seconds, on any network. ")
+                append("No other device is connected right now. The way to add a computer: install Stelby Desktop there (https://nanomuse.cn/#download) and sign in with the same nanoMuse Cloud account as this phone — it appears under [Devices](${Hub.DEEP_LINK}) within seconds, on any network. ")
                 append("When the user wants something done on their PC or Mac, say so in one line and point to the desktop app. ")
                 if (!onHub) append("This phone is not on the hub itself; signing in to nanoMuse Cloud puts it there. ")
             } else {

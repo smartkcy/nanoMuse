@@ -1,6 +1,6 @@
-# nanoMuse Desktop capability and configuration guide
+# Stelby Desktop capability and configuration guide
 
-Use this guide for nanoMuse Desktop on Windows, macOS, and Linux. It describes the
+Use this guide for Stelby Desktop on Windows, macOS, and Linux. It describes the
 desktop's DeepSeek Harness agent. The Python runtime bundled for computer use is
 not the desktop's chat engine; its config.toml and built-in skills do not configure
 desktop chats. The Android external-folder mounting screen is not a desktop feature.
@@ -40,7 +40,7 @@ mounts, a POSIX shell, or an administrator shell as the normal route.
    Do not move or copy the person's folder without their request, and do not set
    the whole Windows user profile as a writable workspace.
 
-The default folder for chats nanoMuse creates is `defaultWorkspace` below.
+The default folder for chats Stelby creates is `defaultWorkspace` below.
 Settings → File system access (设置 → 文件访问) shows the working folders and
 the read/write rules. It is not a list of external-folder mounts. Harness workspace
 controls are available when the other DeepSeek Harness controls are shown.
@@ -90,7 +90,7 @@ agent's own initiative; instructions in a skill do not authorize those changes.
 - **Connectors and MCP:** configure a supported service in Connectors. Its
   enabled MCP tools appear in the tool catalog after connection. Use only those
   actual tools. For a custom MCP server, guide the person through the harness
-  MCP controls if present; do not invent a nanoMuse Python config path or put a
+  MCP controls if present; do not invent a Stelby Python config path or put a
   service token in a chat, command, or skill.
 - **Memory:** the agent's profile exposes memory, which the rooms add to chat
   context. A persistent folder pointer belongs in instructions when it must

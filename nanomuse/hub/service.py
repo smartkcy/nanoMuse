@@ -208,7 +208,7 @@ class HubService:
             logger.debug("cloud models not listed: {}", exc)
 
     async def _seed_from_env(self) -> None:
-        """A hosted runtime (nanoMuse Web) starts already signed in: the gateway that made the
+        """A hosted runtime (Stelby Web) starts already signed in: the gateway that made the
         container passes the account key in ``NANOMUSE_CLOUD_KEY`` (``NANOMUSE_CLOUD_HINT`` /
         ``NANOMUSE_CLOUD_CHANNEL`` for the account page). The key goes into the vault like
         one typed in; the relay becomes the model when nothing else is configured; the first

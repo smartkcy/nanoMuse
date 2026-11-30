@@ -101,7 +101,7 @@ const useIt: DefaultTheme.SidebarItem[] = [
 ]
 
 const runIt: DefaultTheme.SidebarItem[] = [
-  { text: 'Run nanoMuse yourself', link: '/self-hosting' },
+  { text: 'Run Stelby yourself', link: '/self-hosting' },
   { text: 'The runtime in Docker', link: '/deployment' },
   { text: 'Configuration', link: '/configuration' },
   { text: 'Task budgets', link: '/runtime-budgets' },
@@ -115,7 +115,7 @@ const understandIt: DefaultTheme.SidebarItem[] = [
   { text: 'What stays on a phone, and whose it is', link: '/sync' },
   { text: 'The hub', link: '/hub' },
   { text: 'Design: how it looks, and why', link: '/design' },
-  { text: 'nanoMuse on DeepSeek Harness', link: '/harness' },
+  { text: 'Stelby on DeepSeek Harness', link: '/harness' },
   { text: 'The phone’s own capabilities', link: '/device' },
   { text: 'The app, as designed', link: '/app' },
   { text: 'The local runtime on the phone', link: '/local-runtime' },
@@ -163,7 +163,7 @@ const zhUseIt: DefaultTheme.SidebarItem[] = [
 ]
 
 const zhRunIt: DefaultTheme.SidebarItem[] = [
-  { text: '自己运行 nanoMuse', link: '/zh/self-hosting' },
+  { text: '自己运行 Stelby', link: '/zh/self-hosting' },
   { text: '用 Docker 部署运行时', link: '/zh/deployment' },
   { text: '配置', link: '/zh/configuration' },
   { text: '任务预算', link: '/zh/runtime-budgets' },
@@ -196,7 +196,7 @@ const zhContribute: DefaultTheme.SidebarItem[] = [
 ]
 
 export default defineConfig({
-  title: 'nanoMuse',
+  title: 'Stelby',
   description: 'An open-source personal agent for every device you own.',
   lang: 'en',
   base,
@@ -212,7 +212,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       themeConfig: {
-        siteTitle: 'nanoMuse docs',
+        siteTitle: 'Stelby docs',
         // Home and Try it are the project site and the demo, the same two the homepage's bar has.
         nav: [
           { text: 'Home', link: 'https://nanomuse.cn/' },
@@ -231,7 +231,7 @@ export default defineConfig({
         outline: { level: [2, 3], label: 'On this page' },
         editLink: { pattern: `${REPO}/edit/main/docs/:path`, text: 'Edit this page on GitHub' },
         footer: {
-          message: 'GPL-3.0-or-later. nanoMuse is an independent community project, not affiliated with Meta.',
+          message: 'GPL-3.0-or-later. Stelby is an independent community project, not affiliated with Meta.',
           copyright: 'The nanoMuse contributors',
         },
         langMenuLabel: 'Change language',
@@ -241,10 +241,10 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-Hans',
       link: '/zh/',
-      title: 'nanoMuse',
+      title: 'Stelby',
       description: '开源的个人智能体，面向你的每一台设备。',
       themeConfig: {
-        siteTitle: 'nanoMuse 文档',
+        siteTitle: 'Stelby 文档',
         nav: [
           { text: '首页', link: 'https://nanomuse.cn/' },
           { text: '试一试', link: 'https://demo.nanomuse.dev/' },
@@ -278,8 +278,8 @@ export default defineConfig({
           code: '404',
         },
         footer: {
-          message: 'GPL-3.0-or-later。nanoMuse 是独立的社区项目，与 Meta 无关。',
-          copyright: 'nanoMuse 贡献者',
+          message: 'GPL-3.0-or-later。Stelby 是独立的社区项目，与 Meta 无关。',
+          copyright: 'Stelby 贡献者',
         },
       },
     },

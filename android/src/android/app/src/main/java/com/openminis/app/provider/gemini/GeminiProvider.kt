@@ -1,6 +1,6 @@
 package com.openminis.app.provider.gemini
 
-import io.github.nanomuse.net.await // nanoMuse
+import io.github.nanomuse.net.await // Stelby
 import android.util.Base64
 import com.openminis.app.data.model.AgentContentPart
 import com.openminis.app.data.model.AgentToolDefinition

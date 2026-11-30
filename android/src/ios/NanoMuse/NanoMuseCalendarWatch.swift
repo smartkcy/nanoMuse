@@ -133,7 +133,7 @@ struct NanoMuseCalendarWatchSettings: View {
                     }
                 }
             } footer: {
-                Text(AppLocalized("Choose which calendars nanoMuse can check on this iPhone. It compares busy times locally and can message your main chat about a new overlap or a time change."))
+                Text(AppLocalized("Choose which calendars Stelby can check on this iPhone. It compares busy times locally and can message your main chat about a new overlap or a time change."))
             }
         }
         .navigationTitle(AppLocalized("Calendar changes in chat"))

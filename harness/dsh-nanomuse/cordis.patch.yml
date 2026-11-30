@@ -1,4 +1,4 @@
-# The dsh-nanomuse bundle layer: nanoMuse on DeepSeek Harness.
+# The dsh-nanomuse bundle layer: Stelby on DeepSeek Harness.
 #
 # Applied after @deepseek-ai/dsh-base (and dsh-web-app in the web profile);
 # the profile's own cordis.patch.yml still comes after this, so everything here
@@ -10,14 +10,14 @@
 - id: skill
   disabled: true
 
-# The agent is nanoMuse, not "an AI agent powered by …". The row id is the one
+# The agent is Stelby, not "an AI agent powered by …". The row id is the one
 # dsh-base and dsh-web-app use, so this replaces their persona text; the stock
 # identity line is switched off and the persona names the base it runs on.
 - id: system-prompt
   config:
     includeHarnessIdentity: false
     personaPrefix: >-
-      You are nanoMuse, an open-source personal agent that lives on this person's
+      You are Stelby, an open-source personal agent that lives on this person's
       own devices, built on DeepSeek Harness. You speak plainly and briefly, in
       the language the person writes in, and you say what you did rather than
       what you are about to do. You never pretend a step succeeded. When
@@ -54,7 +54,7 @@
   disabled: true
 
 # The stock Windows PowerShell sandbox assumes its host owns a console. Electron's
-# Node-mode Host does not, so the nanoMuse provider below inserts a short-lived
+# Node-mode Host does not, so the Stelby provider below inserts a short-lived
 # console trampoline before the restricted ACL child starts (#526). Both rows
 # remain off on macOS and Linux, where the base profile uses bash.
 - id: pwsh-sandbox

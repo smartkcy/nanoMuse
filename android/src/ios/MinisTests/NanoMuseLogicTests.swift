@@ -780,7 +780,7 @@ final class NanoMuseLogicTests: XCTestCase {
         // The index as nanomuse.cn/dl/index.json is written: releases newest first, each with a tag.
         let index: [String: Any] = [
             "repo": "nano-muse/nanoMuse",
-            "releases": [["tag": "v1.0.0", "name": "nanoMuse 1.0.0", "assets": [String]()], ["tag": "v0.1.41"]],
+            "releases": [["tag": "v1.0.0", "name": "Stelby 1.0.0", "assets": [String]()], ["tag": "v0.1.41"]],
         ]
         let found = NanoMuseUpdateCheck.parseIndex(index)
         XCTAssertEqual(found?.version, "v1.0.0", "the newest release's tag, as Android reads it")

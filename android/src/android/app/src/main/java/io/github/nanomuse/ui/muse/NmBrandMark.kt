@@ -14,24 +14,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
-import io.github.nanomuse.ui.home.MuseTones
 
 /**
- * The app's icon as a hero: the brand's N in white on the blue rounded square. For the screens
- * that are about the app and the account — sign-in, the first-run door — where the face would
- * promise a conversation that is not there yet.
+ * 应用身份图标，登录和首次使用页面统一显示深蓝底的小星星与轨迹。
  */
 @Composable
 fun NmBrandMark(size: Dp = 104.dp, modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.24f)).background(MuseTones.action),
+        modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.27f)).background(Color(0xFF252744)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_stat_nanomuse),
+            painter = painterResource(R.drawable.ic_stelby_brand),
             contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier.size(size * 0.58f),
+            tint = Color.Unspecified,
+            modifier = Modifier.size(size),
         )
     }
 }

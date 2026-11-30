@@ -1,7 +1,7 @@
 # Feature parity across the clients
 
-nanoMuse is one agent on every device: the phone (Android, iOS), the computer (nanoMuse Desktop,
-the `dsh-nanomuse` harness bundle in the Electron shell) and the browser (nanoMuse Web, served by
+Stelby is one agent on every device: the phone (Android, iOS), the computer (Stelby Desktop,
+the `dsh-nanomuse` harness bundle in the Electron shell) and the browser (Stelby Web, served by
 the runtime). The rule since 0.1.32 is the **union**: whatever one client can do, every client
 does, unless the platform itself forbids it (the computer does not build a mini-Linux the way the
 phone does; iOS does not let an app drive another). This page is the ledger: what each client
@@ -86,7 +86,7 @@ Legend: **✓** done · **◐** partial (what is missing is in the note) · **�
 | Report a problem: one tap opens a GitHub issue | ✓ Settings → Account | ✓ About → *Report an issue* | ✓ the corner menu; under the shell a screenshot goes to Downloads and the issue opens filled in | ✓ Settings → Feedback |
 | Installed and latest version, side by side (`nanomuse.cn/dl/index.json` first, GitHub second, a day's cache) | ✓ 0.1.35 Settings → Version | ✓ 0.1.35 Settings → Version | ✓ 0.1.35 About, Settings row | ✓ 0.1.35 Settings |
 | A black capture is an error with the fix (Screen Recording, Wayland), never a picture | n/a | n/a | ✓ 0.1.33 | n/a |
-| macOS permissions read back live; *Open System Settings* after an ask; Screen Recording relaunch notice | n/a | n/a | ✓ 0.1.33; 0.1.35: one row to switch on, *Try it* rows, a restart dialog when Screen Recording flips on; since 0.1.38 the row is *nanoMuse Computer Use*, the helper app *(26)* | n/a |
+| macOS permissions read back live; *Open System Settings* after an ask; Screen Recording relaunch notice | n/a | n/a | ✓ 0.1.33; 0.1.35: one row to switch on, *Try it* rows, a restart dialog when Screen Recording flips on; since 0.1.38 the row is *Stelby Computer Use*, the helper app *(26)* | n/a |
 | Mini-Linux sandbox on the device | ✓ | ✓ upstream (iSH) | n/a (the runtime's own sandbox) | n/a |
 
 ## Face, rooms, look
@@ -159,7 +159,7 @@ notes above; a settled item keeps its number and says how it went.
     Muse takes `task` calls from the other devices while the app is open (`@iPhone …`).
 11. **iOS · The Muse shell.** Done in 0.1.33 on the iPhone; in 0.1.34 Feed and Goals are real
     (`NanoMuseScheduler.swift`: foreground catch-up, `BGAppRefreshTask`, a local notification at
-    the set time), the iPad runs the shell too, the shell and header switches are in the nanoMuse
+    the set time), the iPad runs the shell too, the shell and header switches are in the Stelby
     settings page, and the studio draws through a Bailian key of your own (or a self-hosted
     relay whose operator explicitly enabled its legacy media proxy). Left: a
     routine never runs in the background on iOS; the refresh task only posts the reminder, and
@@ -244,9 +244,9 @@ notes above; a settled item keeps its number and says how it went.
     rather than a `GLOBAL.md` edit; the gear on the first-run pages dismisses them for the
     session only.
 26. **Desktop · macOS permissions.** Re-audited in 0.1.35: TCC attributes the bundled runtime to
-    the responsible process, so only *nanoMuse Desktop* has to be switched on (the words say so
+    the responsible process, so only *Stelby Desktop* has to be switched on (the words say so
     now; the runtime no longer appears as a second entry to hunt for). Since 0.1.38 the two grants
-    belong to the helper app *nanoMuse Computer Use* instead ([desktop.md](desktop.md#macos-permissions)). Left to try on a Mac: the
+    belong to the helper app *Stelby Computer Use* instead ([desktop.md](desktop.md#macos-permissions)). Left to try on a Mac: the
     *Try it* rows after a fresh grant, the restart dialog when Screen Recording flips on, the
     capsule's `showInactive` (17), window mode's AX-less clicks and Retina mapping (19), the
     face click after 0.1.36's change (no drag region under the face at all; the face below the
@@ -349,7 +349,7 @@ notes above; a settled item keeps its number and says how it went.
     (state in `firstrun.json` beside the profile), the fence helpers `nanomuse/fences.py`, the
     routes `/api/firstrun*`, the `firstrun` socket frame; the chat speaks the three lines and
     draws the chooser (`web/src/components/FirstConversation.tsx`), and the first-run list lost
-    its *Meet your nanoMuse* page. The address goes to the profile and to memory as *Call them:
+    its *Meet your Stelby* page. The address goes to the profile and to memory as *Call them:
     …* (the runtime has no USER.md). The identity form stays under Settings for later changes.
     One addition to the contract: the runtime keeps the language *Start* was pressed in
     (`lang`), so the addendum quotes the opening in the words the person saw.

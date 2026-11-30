@@ -666,7 +666,7 @@ class MinisApp : Application(), ImageLoaderFactory {
         }
         // nanoMuse: remembered approvals + the approval gate's background notification.
         io.github.nanomuse.guard.Grants.init(this)
-        io.github.nanomuse.feed.FeedFlow.init(this) // nanoMuse
+        io.github.nanomuse.feed.FeedFlow.init(this) // Stelby
         io.github.nanomuse.chat.RoutineWakes.init(this) // nanoMuse: which chat rows a routine sent
         io.github.nanomuse.cloud.ClientEvents.init(this) // nanoMuse: what happened around a turn, as codes, to the account's record
         io.github.nanomuse.avatar.AvatarStore.init(this) // nanoMuse: the user's own face, if any
@@ -745,7 +745,7 @@ class MinisApp : Application(), ImageLoaderFactory {
                     // while a config-confirm dialog may still be showing — nudge
                     // them so they can come back before the 120s timeout.
                     com.openminis.app.config.confirm.ConfigConfirmationGate.notifyPending()
-                    io.github.nanomuse.guard.RiskGate.notifyPending() // nanoMuse
+                    io.github.nanomuse.guard.RiskGate.notifyPending() // Stelby
                 }
             }
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}

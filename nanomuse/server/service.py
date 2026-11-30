@@ -1,4 +1,4 @@
-"""The always-on nanoMuse: threads, background workers, goals scheduler, ideas, profile.
+"""The always-on Stelby: threads, background workers, goals scheduler, ideas, profile.
 
 This is the piece that keeps working after you close the app. It owns one
 :class:`~nanomuse.app.NanoMuseApp` (LLM, tools, Sentinel, vault, memory, goals)
@@ -213,7 +213,7 @@ _SHUTDOWN_GRACE_S = 5.0
 
 @dataclass
 class Profile:
-    name: str = "nanoMuse"
+    name: str = "Stelby"
     # the face: "dragon" (the one the Android app wears; stills per mood), a face drawn in
     # the avatar studio (its id names files under the workspace), or "" for the emoji; the
     # red panda and the dolls of 0.1.22 are gone — a profile naming one wears the dragon
@@ -294,7 +294,7 @@ class Profile:
             p.proactivity = "default" if data["proactive"] else "off"
         if p.proactivity not in PROACTIVITY:
             p.proactivity = "default"
-        p.name = (str(p.name).strip() or "nanoMuse")[:NAME_MAX]
+        p.name = (str(p.name).strip() or "Stelby")[:NAME_MAX]
         if "avatar" not in data:
             # a profile from before the dolls: keep the emoji it has
             p.avatar = ""

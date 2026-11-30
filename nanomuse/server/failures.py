@@ -101,11 +101,11 @@ _RELAY: dict[str, tuple[str, str]] = {
     # model for one visit, and the showcase's for the day, not a provider's rate limit
     "session_budget": (
         "allowance",
-        "This demo Muse has used its share of the model for this visit. Start over for a new one, or install nanoMuse and use your own key.",
+        "This demo Muse has used its share of the model for this visit. Start over for a new one, or install Stelby and use your own key.",
     ),
     "daily_budget": (
         "allowance",
-        "The showcase has used today's share of the model; it comes back tomorrow. Install nanoMuse and use your own key to keep going.",
+        "The showcase has used today's share of the model; it comes back tomorrow. Install Stelby and use your own key to keep going.",
     ),
 }
 

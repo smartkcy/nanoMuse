@@ -32,7 +32,7 @@ enum NanoMuseMediaModels {
         NanoMuseCatalogue.bundled.first { $0.id == NanoMuseCatalogue.bailian }?.defaults["video"] ?? NanoMuseVideoGen.knownDashScopeModels[0]
     }
     /// Posted after a save here, so the face view and the studio re-read what is set.
-    static let changed = Notification.Name("nanoMuse.mediaModelsChanged")
+    static let changed = Notification.Name("Stelby.mediaModelsChanged")
 
     private enum Keys {
         static let videoInstance = "nanomuse.media.video.instance"

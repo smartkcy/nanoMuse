@@ -20,7 +20,7 @@ export function desktopSkillProvider(
 ): SkillProvider {
   const summary = {
     name: SKILL_NAME,
-    description: 'Use for nanoMuse Desktop capabilities and configuration: connecting a second-brain folder across chats, workspaces, permissions, settings, connectors, MCP, skills, memory, and the rooms. Load this guide before searching nanoMuse configuration or source code.',
+    description: 'Use for Stelby Desktop capabilities and configuration: connecting a second-brain folder across chats, workspaces, permissions, settings, connectors, MCP, skills, memory, and the rooms. Load this guide before searching Stelby configuration or source code.',
     invocation: { modelInvocable: true, userInvocable: true },
     source: 'bundled',
     provider: 'nanomuse-builtin',

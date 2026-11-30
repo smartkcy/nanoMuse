@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -47,7 +48,7 @@ RES = MAIN / "res"
 IOS = ROOT / "android" / "src" / "ios"
 
 APP_ID = "io.github.nanomuse.app"
-NAME = "nanoMuse"
+NAME = "Stelby"
 VERSION_NAME = "1.0.10"
 VERSION_CODE = 54
 REPO = "nano-muse/nanoMuse"
@@ -186,9 +187,9 @@ def schemes() -> None:
 
 # (pattern, replacement); applied to Theme.kt only.
 THEME_MAP = [
-    ("0xFF528AD2", "0xFF015CFB"),  # primary
-    ("0xFFB2DFDB", "0xFFE5F0FF"),  # primaryContainer
-    ("0xFF00332F", "0xFF012F80"),  # onPrimaryContainer
+    ("0xFF528AD2", "0xFF454972"),  # primary
+    ("0xFFB2DFDB", "0xFFEEEDF6"),  # primaryContainer
+    ("0xFF00332F", "0xFF252744"),  # onPrimaryContainer
     ("0xFF4A6360", "0xFF4F5B6E"),  # secondary
     ("0xFFCCE8E4", "0xFFDCE6F5"),  # secondaryContainer
     ("0xFF05201D", "0xFF101C2E"),  # onSecondaryContainer
@@ -197,9 +198,9 @@ THEME_MAP = [
     ("0xFFDAE5E2", "0xFFE5E5EA"),  # surfaceVariant
     ("0xFF3F4947", "0xFF3C3C43"),  # onSurfaceVariant (light) / surfaceVariant (dark)
     ("0xFF6F7977", "0xFF6E6E73"),  # outline
-    ("0xFF6A94CE", "0xFF58A6FF"),  # dark primary
+    ("0xFF6A94CE", "0xFFFFD877"),  # dark primary
     ("0xFF003737", "0xFF00224D"),  # dark onPrimary
-    ("0xFF1A6B6B", "0xFF1A2B4A"),  # dark primaryContainer
+    ("0xFF1A6B6B", "0xFF35324B"),  # dark primaryContainer
     ("0xFFB1CCC8", "0xFFB8C6DA"),  # dark secondary
     ("0xFF1C3532", "0xFF22304A"),  # dark onSecondary
     ("0xFF334B48", "0xFF334159"),  # dark secondaryContainer
@@ -215,22 +216,24 @@ THEME_MAP = [
 CHAT_MAP = [
     ("userBubble = Color(0x1E787880)", "userBubble = Color(0xFF000000)"),
     ("codeBlockText = Color(0xFF34C759)", "codeBlockText = Color(0xFFE5E5EA)"),
-    ("inlineCodeText = Color(0xFFFF9500)", "inlineCodeText = Color(0xFF015CFB)"),
-    ("blockquoteBar = Color(0x80FF9500)", "blockquoteBar = Color(0x80015CFB)"),
-    ("fabAccent = Color(0xFFB7AF96)", "fabAccent = Color(0xFF015CFB)"),
+    ("inlineCodeText = Color(0xFFFF9500)", "inlineCodeText = Color(0xFF454972)"),
+    ("blockquoteBar = Color(0x80FF9500)", "blockquoteBar = Color(0x80454972)"),
+    ("fabAccent = Color(0xFFB7AF96)", "fabAccent = Color(0xFF454972)"),
     ("userBubble = Color(0xFF2F3A5C)", "userBubble = Color(0xFFFFFFFF)"),
     ("codeBlockText = Color(0xFF8CF38C)", "codeBlockText = Color(0xFFE5E5EA)"),
-    ("inlineCodeText = Color(0xFFFF9F0A)", "inlineCodeText = Color(0xFF58A6FF)"),
-    ("blockquoteBar = Color(0x80FF9F0A)", "blockquoteBar = Color(0x8058A6FF)"),
-    ("fabAccent = Color(0xFF504C42)", "fabAccent = Color(0xFF58A6FF)"),
+    ("inlineCodeText = Color(0xFFFF9F0A)", "inlineCodeText = Color(0xFFFFD877)"),
+    ("blockquoteBar = Color(0x80FF9F0A)", "blockquoteBar = Color(0x80FFD877)"),
+    ("fabAccent = Color(0xFF504C42)", "fabAccent = Color(0xFFFFD877)"),
 ]
 
 # The iOS system blues, wherever they are hard-coded (any alpha).
 GLOBAL_MAP = [
-    (r"0x([0-9A-Fa-f]{2})007AFF", r"0x\g<1>015CFB"),
-    (r"0x([0-9A-Fa-f]{2})0A84FF", r"0x\g<1>58A6FF"),
-    (r"#007AFF\b", "#015CFB"),
-    (r"#0A84FF\b", "#58A6FF"),
+    (r"0x([0-9A-Fa-f]{2})015CFB", r"0x\g<1>454972"),
+    (r"0x([0-9A-Fa-f]{2})58A6FF", r"0x\g<1>FFD877"),
+    (r"0x([0-9A-Fa-f]{2})007AFF", r"0x\g<1>454972"),
+    (r"0x([0-9A-Fa-f]{2})0A84FF", r"0x\g<1>FFD877"),
+    (r"#007AFF\b", "#454972"),
+    (r"#0A84FF\b", "#FFD877"),
 ]
 
 
@@ -239,7 +242,7 @@ def colours() -> None:
     edit(JAVA / "ui" / "theme" / "ChatColors.kt", [(re.escape(a), b) for a, b in CHAT_MAP], count=1)
     for path in sorted(JAVA.rglob("*.kt")) + sorted(RES.rglob("*.xml")):
         edit(path, GLOBAL_MAP)
-    edit(RES / "values" / "colors.xml", [(r'(<color name="seed">)#[0-9A-Fa-f]+', r"\g<1>#015CFB")])
+    edit(RES / "values" / "colors.xml", [(r'(<color name="seed">)#[0-9A-Fa-f]+', r"\g<1>#454972")])
 
 
 def notification_icons() -> None:
@@ -285,19 +288,19 @@ COPY: dict[str, dict[str, str]] = {
         "sessionlist_welcome_subtitle": "Three steps, and you have an assistant that lives on your phone.",
         "about_minis_tagline": "An open-source personal agent for every device you own. On this phone today; everything runs here, with your own model.",
         "onboarding_welcome_subtitle": "An AI assistant with its own terminal and browser, running on this phone.",
-        "bg_service_notification_title": "nanoMuse is working",
+        "bg_service_notification_title": "Stelby is working",
     },
     "values-zh": {
         "sessionlist_welcome_subtitle": "三步之后，你就有一个住在手机里的助理。",
         "about_minis_tagline": "一个开源的个人智能体，面向你的所有设备。目前在这台手机上：一切都在本机运行，模型由你自己带。",
         "onboarding_welcome_subtitle": "有自己的终端和浏览器、能用这台手机的 AI 助理。",
-        "bg_service_notification_title": "nanoMuse 正在工作",
+        "bg_service_notification_title": "Stelby 正在工作",
     },
     "values-zh-rTW": {
         "sessionlist_welcome_subtitle": "三步之後，你就有一個住在手機裡的助理。",
         "about_minis_tagline": "一個開源的個人智慧體，面向你的所有裝置。目前在這支手機上：一切都在本機執行，模型由你自己帶。",
         "onboarding_welcome_subtitle": "有自己的終端機和瀏覽器、能用這支手機的 AI 助理。",
-        "bg_service_notification_title": "nanoMuse 正在工作",
+        "bg_service_notification_title": "Stelby 正在工作",
     },
 }
 
@@ -524,8 +527,8 @@ def ios_colours() -> None:
     raw = path.read_text(encoding="utf-8")
     data = json.loads(raw)
     want = {
-        None: ("0.004", "0.361", "0.984"),  # #015CFB
-        "dark": ("0.345", "0.651", "1.000"),  # #58A6FF
+        None: ("0.271", "0.286", "0.447"),  # #454972
+        "dark": ("1.000", "0.847", "0.467"),  # #FFD877
     }
     touched = False
     for entry in data.get("colors", []):
@@ -641,6 +644,7 @@ def check() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """先保留上游兼容配置，再同步 Stelby 的显示名称和品牌配色。"""
     args = sys.argv[1:] if argv is None else argv
     if args in (["-h"], ["--help"]):
         print(__doc__.strip())
@@ -652,6 +656,9 @@ def main(argv: list[str] | None = None) -> int:
         sys.exit(f"{APP} not found")
     if args == ["--check"]:
         problems = check() + ios_check()
+        problems += subprocess.call(
+            [sys.executable, str(ROOT / "scripts/rebrand-stelby.py"), "--check"]
+        )
         print("clean" if problems == 0 else f"{problems} leftovers")
         return 1 if problems else 0
     gradle()
@@ -665,6 +672,7 @@ def main(argv: list[str] | None = None) -> int:
     notification_faces()
     reword()
     ios()
+    subprocess.check_call([sys.executable, str(ROOT / "scripts/rebrand-stelby.py")])
     for path in sorted(set(changed)):
         print(f"  edited {path}")
     print(f"{len(set(changed))} files changed")

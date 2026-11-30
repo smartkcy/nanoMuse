@@ -53,9 +53,9 @@ internal fun formatStepDuration(seconds: Long, stillRunning: Boolean): String {
 internal fun toolAccentColor(toolName: String): Color = when (toolName) {
     "shell_execute" -> Color(0xFF34C759)
     "file_read" -> Color(0xFF32ADE6)
-    "file_write" -> Color(0xFF015CFB)
+    "file_write" -> Color(0xFF454972)
     "file_edit" -> Color(0xFFFF9500)
-    "browser_use" -> Color(0xFF015CFB)
+    "browser_use" -> Color(0xFF454972)
     "read_image" -> Color(0xFFAF52DE)
     "memory_write", "memory_get" -> Color(0xFFFF2D55)
     "web_search" -> Color(0xFF32ADE6)    // iOS: .cyan for search
@@ -94,15 +94,15 @@ internal fun toolDisplayName(toolName: String): String = when (toolName) {
  * Mirrors iOS ToolLiveSheet.toolTitle so the wording matches per tool.
  */
 internal fun toolTitleLabel(toolName: String): String = when (toolName) {
-    "shell_execute" -> "nanoMuse is using Shell"
-    "file_read" -> "nanoMuse is reading File"
-    "file_write" -> "nanoMuse is using Editor"
-    "file_edit" -> "nanoMuse is editing File"
-    "browser_use" -> "nanoMuse is using Browser"
-    "read_image" -> "nanoMuse is reading Image"
-    "memory_write", "memory_get" -> "nanoMuse is using Memory"
-    "web_search" -> "nanoMuse is using Search"
-    else -> "nanoMuse is using ${toolDisplayName(toolName)}"
+    "shell_execute" -> "Stelby is using Shell"
+    "file_read" -> "Stelby is reading File"
+    "file_write" -> "Stelby is using Editor"
+    "file_edit" -> "Stelby is editing File"
+    "browser_use" -> "Stelby is using Browser"
+    "read_image" -> "Stelby is reading Image"
+    "memory_write", "memory_get" -> "Stelby is using Memory"
+    "web_search" -> "Stelby is using Search"
+    else -> "Stelby is using ${toolDisplayName(toolName)}"
 }
 
 // nanoMuse: the same label once the step is over (issue #67 — the sheet's bottom bar
@@ -111,15 +111,15 @@ internal fun toolTitleLabel(toolName: String): String = when (toolName) {
 internal fun toolTitleLabel(toolName: String, status: ToolBlockStatus?): String = when (status) {
     null, ToolBlockStatus.RUNNING, ToolBlockStatus.STREAMING, ToolBlockStatus.PENDING -> toolTitleLabel(toolName)
     ToolBlockStatus.SUCCESS -> when (toolName) {
-        "shell_execute" -> "nanoMuse used Shell"
-        "file_read" -> "nanoMuse read File"
-        "file_write" -> "nanoMuse used Editor"
-        "file_edit" -> "nanoMuse edited File"
-        "browser_use" -> "nanoMuse used Browser"
-        "read_image" -> "nanoMuse read Image"
-        "memory_write", "memory_get" -> "nanoMuse used Memory"
-        "web_search" -> "nanoMuse used Search"
-        else -> "nanoMuse used ${toolDisplayName(toolName)}"
+        "shell_execute" -> "Stelby used Shell"
+        "file_read" -> "Stelby read File"
+        "file_write" -> "Stelby used Editor"
+        "file_edit" -> "Stelby edited File"
+        "browser_use" -> "Stelby used Browser"
+        "read_image" -> "Stelby read Image"
+        "memory_write", "memory_get" -> "Stelby used Memory"
+        "web_search" -> "Stelby used Search"
+        else -> "Stelby used ${toolDisplayName(toolName)}"
     }
     ToolBlockStatus.FAILED -> "${toolDisplayName(toolName).replaceFirstChar { it.uppercase() }} failed"
     ToolBlockStatus.CANCELLED -> "${toolDisplayName(toolName).replaceFirstChar { it.uppercase() }} stopped"

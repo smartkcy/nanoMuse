@@ -334,7 +334,7 @@ internal fun ToolDetailSheet(
                         .background(ChatColors.secondaryBg, CircleShape)
                         .border(0.5.dp, ChatColors.inputIconBorder, CircleShape)
                         .clip(CircleShape)
-                        .clickable(onClick = dismiss), // nanoMuse (issue #67)
+                        .clickable(onClick = dismiss), // Stelby (issue #67)
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -353,7 +353,7 @@ internal fun ToolDetailSheet(
                 // the elapsed-duration text) so it sits next to where the
                 // user is already scanning timing info.
                 Text(
-                    text = "nanoMuse Computer",
+                    text = "Stelby Computer",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = ChatColors.primaryText,
@@ -912,7 +912,7 @@ internal fun ToolDetailSheet(
                                             fontWeight = FontWeight.SemiBold,
                                             color = Color.White,
                                             modifier = Modifier
-                                                .background(Color(0xFF015CFB), CircleShape)
+                                                .background(Color(0xFF454972), CircleShape)
                                                 .padding(horizontal = 10.dp, vertical = 2.dp),
                                         )
                                     }
@@ -1203,7 +1203,7 @@ internal fun ToolDetailSheet(
                     // Title + subtitle
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = toolTitleLabel(block.toolName, block.toolStatus), // nanoMuse (issue #67): past tense once over
+                            text = toolTitleLabel(block.toolName, block.toolStatus), // Stelby (issue #67): past tense once over
                             fontSize = 14.sp,
                             lineHeight = 16.sp,
                             fontWeight = FontWeight.SemiBold,

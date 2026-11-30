@@ -41,9 +41,9 @@ export function setMuseMode(on: boolean, placeholder?: string, steps = false): v
 
 const CSS = `
 html[data-nanomuse] {
-  --nm-accent: #c8743a;
-  --nm-blue: #2f6fd0;
-  --nm-blue-hover: #2a63ba;
+  --nm-accent: #b17d1b;
+  --nm-blue: #454972;
+  --nm-blue-hover: #343858;
   --nm-rail: 66px;
   --nm-header-h: 108px;
   --nm-radius: 14px;

@@ -235,7 +235,7 @@ _VIDEO_WORDS = ("i2v", "t2v", "video", "sora", "veo", "kling", "hailuo", "seedan
 
 
 def looks_like_image_model(model_id: str) -> bool:
-    """Names that mean "text to image" across the providers nanoMuse meets (the phone's
+    """Names that mean "text to image" across the providers Stelby meets (the phone's
     ImageGen.looksLikeImageModel); edit-only models are left out — they need a picture."""
     s = model_id.lower()
     if any(w in s for w in _NOT_IMAGE) or looks_like_video_model(s):

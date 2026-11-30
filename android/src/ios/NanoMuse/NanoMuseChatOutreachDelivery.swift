@@ -211,7 +211,7 @@ final class NanoMuseChatOutreach: ObservableObject {
                 // A separate 09:00 goal alert may already have been delivered for this goal.
                 if item.goalID == nil || !UserDefaults.standard.bool(forKey: NanoMuseGoalDeadline.notifyPreference) {
                     let content = UNMutableNotificationContent()
-                    content.title = "nanoMuse"
+                    content.title = "Stelby"
                     content.body = AppLocalized("I left you a message in our chat.")
                     content.sound = .default
                     content.userInfo = ["owner": NanoMuseAccountData.dirName(owner), "chat": session]

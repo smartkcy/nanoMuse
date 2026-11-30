@@ -15,11 +15,11 @@ import UIKit
 
 extension Notification.Name {
     /// The face was tapped: present the agent page.
-    static let nanoMuseOpenAgentPage = Notification.Name("nanoMuse.openAgentPage")
+    static let nanoMuseOpenAgentPage = Notification.Name("Stelby.openAgentPage")
     /// Put words into the composer of a chat. object: target id (session or draft); userInfo["text"].
-    static let nanoMuseComposerPrefill = Notification.Name("nanoMuse.composerPrefill")
+    static let nanoMuseComposerPrefill = Notification.Name("Stelby.composerPrefill")
     /// Switch to Goals and scroll to routines.
-    static let nanoMuseOpenRoutines = Notification.Name("nanoMuse.openRoutines")
+    static let nanoMuseOpenRoutines = Notification.Name("Stelby.openRoutines")
 }
 
 // MARK: - Page
@@ -46,7 +46,7 @@ struct NanoMuseAgentPage: View {
 
     private var name: String {
         let n = soulName.trimmingCharacters(in: .whitespaces)
-        return n.isEmpty ? "nanoMuse" : n
+        return n.isEmpty ? "Stelby" : n
     }
 
     var body: some View {
@@ -593,7 +593,7 @@ struct NanoMuseShareCard: View {
         ZStack {
             palette.background
             VStack(spacing: 0) {
-                Text(String(format: AppLocalized("Hi, I'm %@, a personal AI agent. Meet nanoMuse: open source, runs on your phone."), agentName))
+                Text(String(format: AppLocalized("Hi, I'm %@, a personal AI agent. Meet Stelby: open source, runs on your phone."), agentName))
                     .font(.system(size: 42))
                     .foregroundStyle(Color(red: 0.106, green: 0.106, blue: 0.122))
                     .multilineTextAlignment(.center)
@@ -620,7 +620,7 @@ struct NanoMuseShareCard: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 Spacer()
-                Text("nanoMuse").font(.system(size: 40, weight: .bold)).foregroundStyle(palette.accent)
+                Text("Stelby").font(.system(size: 40, weight: .bold)).foregroundStyle(palette.accent)
                 Text(AppLocalized("Your personal AI agent, open source · github.com/nano-muse/nanoMuse"))
                     .font(.system(size: 28)).foregroundStyle(.black.opacity(0.6))
             }
@@ -736,7 +736,7 @@ struct NanoMuseAvatarDoneCard: View {
         .padding(12)
         .background(NanoMuseTones.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .sheet(isPresented: $share) {
-            NanoMuseAvatarShareSheet(agentName: SoulStore.cachedMetadata.name.isEmpty ? "nanoMuse" : SoulStore.cachedMetadata.name)
+            NanoMuseAvatarShareSheet(agentName: SoulStore.cachedMetadata.name.isEmpty ? "Stelby" : SoulStore.cachedMetadata.name)
         }
     }
 }

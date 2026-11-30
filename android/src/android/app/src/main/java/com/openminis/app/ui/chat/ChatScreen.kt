@@ -56,7 +56,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.map // nanoMuse
+import kotlinx.coroutines.flow.map // Stelby
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -139,9 +139,9 @@ import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.outlined.Tune // nanoMuse
+import androidx.compose.material.icons.outlined.Tune // Stelby
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreHoriz // nanoMuse
+import androidx.compose.material.icons.filled.MoreHoriz // Stelby
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
@@ -3463,7 +3463,7 @@ fun ChatScreen(
                                     // threw ConcurrentModificationException from
                                     // a later frame's SubList.equals. Copying
                                     // severs the view so it can't comodify.
-                                    buildFlatChatItems(msgs.take(splitIdx), sessionId, showSteps = nmShowSteps) // nanoMuse
+                                    buildFlatChatItems(msgs.take(splitIdx), sessionId, showSteps = nmShowSteps) // Stelby
                                 }
                                 val buildMs = (System.nanoTime() - tBuildStart) / 1_000_000
                                 frozenRows = rows
@@ -3539,7 +3539,7 @@ fun ChatScreen(
                             } else {
                                 withContext(Dispatchers.Default) {
                                     val merged = mergeStreamingOverlay(msgs, stream)
-                                    buildFlatChatItems(merged, null, fromIndex = splitIdx, seedKeys = frozenKeys, showSteps = nmShowSteps) // nanoMuse
+                                    buildFlatChatItems(merged, null, fromIndex = splitIdx, seedKeys = frozenKeys, showSteps = nmShowSteps) // Stelby
                                 }
                             }
                             flatItems = if (liveRows.isEmpty()) frozenRows else frozenRows + liveRows
@@ -3655,13 +3655,13 @@ fun ChatScreen(
                     is FlatChatItem.AssistantThinking -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantToolUse -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantInfo -> false  // system rows never grayed
-                    is FlatChatItem.NanoMuseNaming -> false // nanoMuse
-                    is FlatChatItem.NanoMuseAvatarOptions -> false // nanoMuse
-                    is FlatChatItem.NanoMuseAvatarShare -> false // nanoMuse
-                    is FlatChatItem.NanoMuseAvatarConfirm -> false // nanoMuse
-                    is FlatChatItem.NanoMuseAllowance -> false // nanoMuse
-                    is FlatChatItem.HandsReplay -> grayedMap[originalMessageId(messageId)] == true // nanoMuse
-                    is FlatChatItem.NanoMuseThumbs -> false // nanoMuse
+                    is FlatChatItem.NanoMuseNaming -> false // Stelby
+                    is FlatChatItem.NanoMuseAvatarOptions -> false // Stelby
+                    is FlatChatItem.NanoMuseAvatarShare -> false // Stelby
+                    is FlatChatItem.NanoMuseAvatarConfirm -> false // Stelby
+                    is FlatChatItem.NanoMuseAllowance -> false // Stelby
+                    is FlatChatItem.HandsReplay -> grayedMap[originalMessageId(messageId)] == true // Stelby
+                    is FlatChatItem.NanoMuseThumbs -> false // Stelby
                     is FlatChatItem.AssistantTyping -> false
                     is FlatChatItem.AssistantError -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantLegacyContent -> grayedMap[originalMessageId(messageId)] == true
@@ -5259,7 +5259,7 @@ fun ChatScreen(
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    text = entry.nmDevice?.name ?: entry.basename, // nanoMuse
+                                                    text = entry.nmDevice?.name ?: entry.basename, // Stelby
                                                     fontSize = 13.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = ChatColors.primaryText,
@@ -5267,7 +5267,7 @@ fun ChatScreen(
                                                     overflow = TextOverflow.Ellipsis,
                                                 )
                                                 Text(
-                                                    text = entry.nmDevice?.let { listOf(it.os, stringResource(R.string.nm_profile_online), it.id).filter(String::isNotBlank).joinToString(" · ") } ?: entry.displayPath, // nanoMuse
+                                                    text = entry.nmDevice?.let { listOf(it.os, stringResource(R.string.nm_profile_online), it.id).filter(String::isNotBlank).joinToString(" · ") } ?: entry.displayPath, // Stelby
                                                     fontSize = 11.sp,
                                                     color = ChatColors.secondaryText,
                                                     maxLines = 1,
@@ -5277,7 +5277,7 @@ fun ChatScreen(
                                             Spacer(modifier = Modifier.width(6.dp))
                                             // Scope / mount badge — matches iOS capsule.
                                             Text(
-                                                text = if (entry.nmDevice != null) stringResource(R.string.nm_devices_title) else entry.mountName ?: entry.scope.displayLabel, // nanoMuse
+                                                text = if (entry.nmDevice != null) stringResource(R.string.nm_devices_title) else entry.mountName ?: entry.scope.displayLabel, // Stelby
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Medium,
                                                 color = ChatColors.secondaryText,
@@ -6760,7 +6760,7 @@ fun ChatScreen(
                                 onClick = { triggerVoiceInput() },
                                 onLongClick = { showLangSheet = true },
                                 isVoiceActive = com.openminis.app.ui.chat.voice.VoiceModePrefs.isVoiceActive,
-                                plain = nmPill, // nanoMuse
+                                plain = nmPill, // Stelby
                             )
                         }
 

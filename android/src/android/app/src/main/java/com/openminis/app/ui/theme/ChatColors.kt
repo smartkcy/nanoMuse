@@ -88,19 +88,19 @@ val LightChatPalette = ChatPalette(
     codeBlockBg = Color(0xFF000000),
     codeBlockText = Color(0xFFE5E5EA),
     inlineCodeBg = Color(0xFFF2F2F7),
-    inlineCodeText = Color(0xFF015CFB),
-    link = Color(0xFF015CFB),
-    blockquoteBar = Color(0x80015CFB),
-    thinking = Color(0xFF015CFB),
+    inlineCodeText = Color(0xFF454972),
+    link = Color(0xFF454972),
+    blockquoteBar = Color(0x80454972),
+    thinking = Color(0xFF454972),
     warningBg = Color(0x14FF9500),
     warningText = Color(0x73000000),
     tableBorder = Color(0x1F000000),
     inputShadow = Color.Transparent,
-    toastBg = Color(0x2E015CFB),
+    toastBg = Color(0x2E454972),
     thumbnailBorder = Color(0x33808080),
     sheetHeaderBg = Color(0xFFFFFFFF),
     sheetHeaderBorder = Color(0x1A000000),
-    fabAccent = Color(0xFF015CFB),
+    fabAccent = Color(0xFF454972),
 )
 
 // T153: Android-specific dark palette tweaks. iOS borrows the system
@@ -145,19 +145,19 @@ val DarkChatPalette = ChatPalette(
     // toolBg (#3A3A3F), clearly above codeBlockBg (#262626) so small inline
     // chips read against both the wash and fenced blocks.
     inlineCodeBg = Color(0xFF34343A),
-    inlineCodeText = Color(0xFF58A6FF),
-    link = Color(0xFF58A6FF),
-    blockquoteBar = Color(0x8058A6FF),
-    thinking = Color(0xFF58A6FF),
+    inlineCodeText = Color(0xFFFFD877),
+    link = Color(0xFFFFD877),
+    blockquoteBar = Color(0x80FFD877),
+    thinking = Color(0xFFFFD877),
     warningBg = Color(0x14FF9F0A),
     warningText = Color(0x73FFFFFF),
     tableBorder = Color(0xFF38383A),
     inputShadow = Color(0x80000000),
-    toastBg = Color(0x2E58A6FF),
+    toastBg = Color(0x2EFFD877),
     thumbnailBorder = Color(0x20545458),
     sheetHeaderBg = Color(0xFF2C2C2E),
     sheetHeaderBorder = Color(0x33FFFFFF),
-    fabAccent = Color(0xFF58A6FF),
+    fabAccent = Color(0xFFFFD877),
 )
 
 val LocalChatPalette = compositionLocalOf { LightChatPalette }

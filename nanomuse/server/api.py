@@ -1,4 +1,4 @@
-"""HTTP + WebSocket API for the nanoMuse app (and anything else that wants to talk to your nanoMuse).
+"""HTTP + WebSocket API for the Stelby app (and anything else that wants to talk to your Stelby).
 
     GET  /api/state                      snapshot: profile, status, threads, goals, settings
     GET  /api/threads                    list threads          POST /api/threads {title}
@@ -571,7 +571,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             await svc.stop()
 
     app = FastAPI(
-        title="nanoMuse",
+        title="Stelby",
         version=svc.settings_view()["version"],
         lifespan=lifespan,
         docs_url=None,
@@ -1469,7 +1469,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
 
     @app.post("/api/cloud/contribute", dependencies=dep)
     async def cloud_contribute(body: CloudContributeBody) -> dict[str, Any]:
-        """Data controls: turn "Help improve nanoMuse's AI models" on or off for the account
+        """Data controls: turn "Help improve Stelby's AI models" on or off for the account
         (the relay keeps the text of chat turns only while it is on)."""
         try:
             return await svc.hub.set_contribute(body.on)
@@ -2258,7 +2258,7 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
         async def no_frontend() -> Response:
             return JSONResponse(
                 {
-                    "message": "nanoMuse API is running, but the web app is not built. "
+                    "message": "Stelby API is running, but the web app is not built. "
                     "Run `cd web && npm install && npm run build` or use the CLI (`nanomuse chat`).",
                 }
             )

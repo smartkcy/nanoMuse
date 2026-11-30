@@ -544,7 +544,7 @@ class SkillRepository(private val context: Context) {
             // Older imports (pre-fix) never persisted the source URL. Users need
             // to re-import the skill from Minis Skills so the URL gets saved.
             return@withContext UpdateResult.Failure(
-                "No source URL on file. Re-import this skill from nanoMuse Skills to enable updates."
+                "No source URL on file. Re-import this skill from Stelby Skills to enable updates."
             )
         }
 
@@ -1232,7 +1232,7 @@ class SkillRepository(private val context: Context) {
             val nameStale = name.isBlank() || io.github.nanomuse.skills.SkillDocuments.isQuoted(name) // nanoMuse: heal legacy quoted scalars.
             val descStale = description == ">" || description == "|" || description.isBlank() ||
                 io.github.nanomuse.skills.SkillDocuments.isQuoted(description) // nanoMuse: heal legacy quoted scalars.
-            val versionStale = version.isBlank() || io.github.nanomuse.skills.SkillDocuments.isQuoted(version) // nanoMuse
+            val versionStale = version.isBlank() || io.github.nanomuse.skills.SkillDocuments.isQuoted(version) // Stelby
             if (descStale || nameStale || versionStale) {
                 val skillMd = File(skillsDir, "$id/SKILL.md")
                 if (skillMd.exists()) {
@@ -1260,7 +1260,7 @@ class SkillRepository(private val context: Context) {
                             name = reparsed.name
                             changed = true
                         }
-                        if (versionStale && reparsed.version != version) { // nanoMuse
+                        if (versionStale && reparsed.version != version) { // Stelby
                             version = reparsed.version
                             changed = true
                         }

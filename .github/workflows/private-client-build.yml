@@ -163,8 +163,8 @@ jobs:
           test -d "$APP"
           mkdir -p build/ipa/Payload
           ditto "$APP" build/ipa/Payload/Minis.app
-          ditto -c -k --keepParent build/ipa/Payload build/nanoMuse-private-unsigned.ipa
-          shasum -a 256 build/nanoMuse-private-unsigned.ipa > build/ios-sha256.txt
+          ditto -c -k --keepParent build/ipa/Payload build/Stelby-private-unsigned.ipa
+          shasum -a 256 build/Stelby-private-unsigned.ipa > build/ios-sha256.txt
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
           file "$APP/Minis"
@@ -173,7 +173,7 @@ jobs:
         with:
           name: private-ios-unsigned-ipa
           path: |
-            build/nanoMuse-private-unsigned.ipa
+            build/Stelby-private-unsigned.ipa
             build/private-ios-manifest.json
             build/ios-sha256.txt
             android/src/ios/build/xcodebuild-private.log

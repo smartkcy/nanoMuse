@@ -232,7 +232,7 @@ class MuseAgent:
         if device is None:
             status = (
                 "- GUI operation is on, but no phone is connected right now: the `phone_*` tools "
-                "will fail until the user opens the nanoMuse app on the phone (or the MobileGym "
+                "will fail until the user opens the Stelby app on the phone (or the MobileGym "
                 "module). Say so if a step needs the phone."
             )
         else:
@@ -289,7 +289,7 @@ class MuseAgent:
         others = hub.others()
         if not getattr(hub, "client", None) or not hub.client.connected.is_set():
             status = (
-                "- This computer is not connected to the nanoMuse hub right now, so the other "
+                "- This computer is not connected to the Stelby hub right now, so the other "
                 "devices cannot be reached; say so if a step needs one."
             )
         elif not others:

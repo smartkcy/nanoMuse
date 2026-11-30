@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight // nanoMuse
+import androidx.compose.ui.text.font.FontWeight // Stelby
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.sp
 //
 // Names keep the `Teal` prefix only to avoid churning 90+ call sites; the
 // value is the contract, not the name.
-private val TealPrimary = Color(0xFF015CFB)
+private val TealPrimary = Color(0xFF454972)
 private val TealOnPrimary = Color(0xFFFFFFFF)
 private val TealPrimaryContainer = Color(0xFFE5F0FF)
 private val TealOnPrimaryContainer = Color(0xFF012F80)
@@ -52,7 +52,7 @@ private val TealSurfaceVariant = Color(0xFFE5E5EA)
 private val TealOnSurfaceVariant = Color(0xFF3C3C43)
 private val TealOutline = Color(0xFF6E6E73)
 
-private val TealDarkPrimary = Color(0xFF58A6FF)
+private val TealDarkPrimary = Color(0xFFFFD877)
 private val TealDarkOnPrimary = Color(0xFF00224D)
 private val TealDarkPrimaryContainer = Color(0xFF1A2B4A)
 private val TealDarkOnPrimaryContainer = Color(0xFFE5F0FF)

@@ -95,7 +95,7 @@ export function DataControls({ me: given, onChanged, flush = false }: { me?: Clo
     <div className={cx(flush && "-mx-4")}>
       <SyncControls signedIn={signedIn} />
       <MuseCard>
-        <MuseSwitchRow label={t("Help improve nanoMuse's AI models")} checked={signedIn && ct.on} disabled={busy || !signedIn || !me} onChange={(v) => void flip(v)} />
+        <MuseSwitchRow label={t("Help improve Stelby's AI models")} checked={signedIn && ct.on} disabled={busy || !signedIn || !me} onChange={(v) => void flip(v)} />
       </MuseCard>
       <MuseCaption>
         {t(

@@ -103,7 +103,7 @@ def intro_lines(lang: str) -> list[str]:
     computer in the phone's place (the web runs against a runtime on a computer)."""
     if is_zh(lang):
         return [
-            "你好，我是 nanoMuse，住在你电脑里的私人助理。让我替你分担几件事。",
+            "你好，我是 Stelby，住在你电脑里的私人助理。让我替你分担几件事。",
             "先说说我怎么工作：\n\n"
             "- 我就在这台电脑上工作，能跑命令、打开网页、填表单。\n"
             "- 你指给我的文件和文件夹，我能读、能整理；提醒和定时任务也可以交给我。\n"
@@ -112,7 +112,7 @@ def intro_lines(lang: str) -> list[str]:
             "开始之前，我该怎么称呼你？",
         ]
     return [
-        "Hi, I'm nanoMuse, the assistant that lives on your computer. "
+        "Hi, I'm Stelby, the assistant that lives on your computer. "
         "Let me take a few things off your plate.",
         "A bit about how I work:\n\n"
         "- I work on this computer: I can run commands, open websites and fill in forms.\n"

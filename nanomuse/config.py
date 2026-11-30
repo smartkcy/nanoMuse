@@ -225,7 +225,7 @@ class TaskBudgetSettings(BaseModel):
 
 
 class AgentSettings(BaseModel):
-    name: str = "nanoMuse"
+    name: str = "Stelby"
     max_steps: int = 30
     # Where the agent's files live. A relative path is relative to the current directory, which is
     # what a terminal user expects. When nothing is configured, Settings resolves it: a `workspace/`

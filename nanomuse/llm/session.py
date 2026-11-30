@@ -3,7 +3,7 @@
 OpenCode Go asks every client to name itself with its own user agent and to send one stable id
 per conversation in ``x-opencode-session`` (opencode.ai/docs/go, "Where can I use it?"). The
 catalogue names such a header in an entry's ``session_header``; the chat clients add it to each
-request with :func:`session_id`, and name nanoMuse with :data:`USER_AGENT`.
+request with :func:`session_id`, and name Stelby with :data:`USER_AGENT`.
 
 The agent loop says which conversation it is working on with :func:`conversation`, a context
 variable, so every call made while the turn runs (the hands' model included) carries the same
@@ -80,9 +80,9 @@ def session_id(fallback: str) -> str:
 
 def client_headers(extra: dict[str, str] | None, session_header: str = "") -> dict[str, str]:
     """The headers a client sends on every request: the slot's ``extra_headers``, plus
-    nanoMuse's own user agent (one the person set in ``extra_headers`` stands). Every vendor
+    Stelby's own user agent (one the person set in ``extra_headers`` stands). Every vendor
     is told the client's name, as the phone apps and the desktop tell it: nanoMuse Cloud
-    answers the nanoMuse clients only and would take the SDK's own string for a script, and
+    answers the Stelby clients only and would take the SDK's own string for a script, and
     a vendor with a session header (OpenCode Go) asks for the name outright."""
     headers = dict(extra or {})
     if not any(k.lower() == "user-agent" for k in headers):

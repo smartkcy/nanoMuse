@@ -27,7 +27,7 @@ shell, files and the screen are not available on iOS.
 
 ## 2. The computer
 
-Install nanoMuse Desktop from the [latest release](https://github.com/nano-muse/nanoMuse/releases/latest)
+Install Stelby Desktop from the [latest release](https://github.com/nano-muse/nanoMuse/releases/latest)
 ([desktop.md](desktop.md): one installer per platform, the runtime for the hands inside)
 and sign in with the same account. Within seconds the computer is in the phone's Devices
 list and the phone in the desktop's *Devices* page in the rail. Name the computer in
@@ -79,7 +79,7 @@ each one's *Settings → Models* is its own.
 ## 7. Your own relay
 
 [self-hosting.md](self-hosting.md) runs the same relay on a small VPS. The phones take its
-address under *Use a different server* on the sign-in screen; nanoMuse Desktop takes it in
+address under *Use a different server* on the sign-in screen; Stelby Desktop takes it in
 the desktop profile's `cordis.patch.yml`; the console is whatever relay serves it at `/app/`.
 Every device of one account must point at the same relay, since the devices and the
 conversations live there.

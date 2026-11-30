@@ -45,7 +45,7 @@ const PROXY_PORT = 38417
 const FLOW_TTL_MS = 10 * 60_000
 /** Refresh a token this long before it expires. */
 const REFRESH_SKEW_MS = 60_000
-const CLIENT_NAME = 'nanoMuse'
+const CLIENT_NAME = 'Stelby'
 const CLIENT_URI = 'https://nanomuse.cn'
 const PROTOCOL = '2025-06-18'
 const REGISTRY = 'https://registry.modelcontextprotocol.io/v0/servers'
@@ -542,7 +542,7 @@ export default class NanomuseConnectors extends Service {
     const server = createServer((req, res) => void this.loopback(req, res).catch((error: unknown) => {
       this.warn('loopback', error)
       if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain' })
-      res.end('nanoMuse: ' + message(error))
+      res.end('Stelby: ' + message(error))
     }))
     server.on('error', (error) => this.warn('server', error))
     const tryPort = (port: number) => new Promise<boolean>((resolve) => {
@@ -562,7 +562,7 @@ export default class NanomuseConnectors extends Service {
     if (url.pathname === '/oauth/callback') return this.callback(url, res)
     const proxied = /^\/c\/([a-f0-9]{12})\/mcp$/.exec(url.pathname)
     if (proxied) return this.proxy(proxied[1]!, req, res)
-    res.writeHead(404, { 'content-type': 'text/plain' }).end('nanoMuse')
+    res.writeHead(404, { 'content-type': 'text/plain' }).end('Stelby')
   }
 
   private async callback(url: URL, res: ServerResponse): Promise<void> {
@@ -572,7 +572,7 @@ export default class NanomuseConnectors extends Service {
     const lang = (this.ctx.get('nanomuseRooms') as { lang?: string } | undefined)?.lang ?? Intl.DateTimeFormat().resolvedOptions().locale
     const zh = lang.toLowerCase().startsWith('zh')
     if (!flow || Date.now() - flow.createdAt > FLOW_TTL_MS) {
-      return page(res, 400, zh ? '这次授权已经过期' : 'This authorization has expired', zh ? '回到 nanoMuse，再点一次「连接」。' : 'Go back to nanoMuse and press Connect again.')
+      return page(res, 400, zh ? '这次授权已经过期' : 'This authorization has expired', zh ? '回到 Stelby，再点一次「连接」。' : 'Go back to Stelby and press Connect again.')
     }
     const error = url.searchParams.get('error')
     if (error) {
@@ -601,7 +601,7 @@ export default class NanomuseConnectors extends Service {
       await this.finish(flow.base, auth, flow.followOffer)
       flow.status = 'done'
       this.changed()
-      return page(res, 200, zh ? `${flow.base.label} 已连接` : `${flow.base.label} is connected`, zh ? '可以关掉这一页，回到 nanoMuse 了。' : 'You can close this page and go back to nanoMuse.')
+      return page(res, 200, zh ? `${flow.base.label} 已连接` : `${flow.base.label} is connected`, zh ? '可以关掉这一页，回到 Stelby 了。' : 'You can close this page and go back to Stelby.')
     } catch (error) {
       flow.status = 'failed'
       flow.error = message(error)
@@ -619,12 +619,12 @@ export default class NanomuseConnectors extends Service {
   private async proxy(id: string, req: IncomingMessage, res: ServerResponse): Promise<void> {
     const given = String(req.headers['x-nanomuse-proxy'] ?? '')
     if (given.length !== this.secret.length || !timingSafeEqual(Buffer.from(given), Buffer.from(this.secret))) {
-      res.writeHead(403, { 'content-type': 'text/plain' }).end('nanoMuse: not for you')
+      res.writeHead(403, { 'content-type': 'text/plain' }).end('Stelby: not for you')
       return
     }
     const c = this.store.connections.find((x) => x.id === id)
     if (!c) {
-      res.writeHead(404, { 'content-type': 'text/plain' }).end('nanoMuse: no such connection')
+      res.writeHead(404, { 'content-type': 'text/plain' }).end('Stelby: no such connection')
       return
     }
     const method = req.method ?? 'GET'
@@ -642,7 +642,7 @@ export default class NanomuseConnectors extends Service {
       }
     }
     if (rpc?.method === 'tools/call' && rpc.params?.name && c.disabled.includes(rpc.params.name)) {
-      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ jsonrpc: '2.0', id: rpc.id ?? null, result: { content: [{ type: 'text', text: `The tool "${rpc.params.name}" is switched off in nanoMuse's connector settings for ${c.label}.` }], isError: true } }))
+      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ jsonrpc: '2.0', id: rpc.id ?? null, result: { content: [{ type: 'text', text: `The tool "${rpc.params.name}" is switched off in Stelby's connector settings for ${c.label}.` }], isError: true } }))
       return
     }
     // read through a call: the refresh below may change it after the narrowing above
@@ -850,7 +850,7 @@ async function register(as: AsMeta, redirectUri: string, scope: string | undefin
     res = await fetch(as.registration_endpoint!, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) })
   }
   const text = await res.text()
-  if (!res.ok) throw new RelayError(502, 'registration', `The authorization server refused to register nanoMuse (${res.status}): ${text.slice(0, 200)}`)
+  if (!res.ok) throw new RelayError(502, 'registration', `The authorization server refused to register Stelby (${res.status}): ${text.slice(0, 200)}`)
   const reg = JSON.parse(text) as { client_id?: string; client_secret?: string; token_endpoint_auth_method?: string; client_secret_expires_at?: number; client_id_expires_at?: number }
   if (!reg.client_id) throw new RelayError(502, 'registration', 'The authorization server returned no client id')
   const method = reg.token_endpoint_auth_method === 'client_secret_basic' ? 'client_secret_basic' : reg.client_secret ? 'client_secret_post' : 'none'
@@ -1023,7 +1023,7 @@ function slug(text: string): string {
 function page(res: ServerResponse, status: number, title: string, text: string): void {
   const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!)
   res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(title)} · nanoMuse</title>` +
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(title)} · Stelby</title>` +
       `<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;color:#1d1d1f;background:#f5f4f0;display:grid;place-items:center;min-height:100vh;margin:0}main{background:#fff;border-radius:16px;padding:32px 36px;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.06)}h1{font-size:20px;margin:0 0 8px}p{margin:0;color:#555}</style>` +
       `<main><h1>${esc(title)}</h1><p>${esc(text)}</p></main><script>setTimeout(function(){try{window.close()}catch(e){}},1500)</script>`,
   )

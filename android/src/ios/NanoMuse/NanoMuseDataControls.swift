@@ -32,7 +32,7 @@ struct NanoMuseDataControlsView: View {
                 Section {
                     Toggle(isOn: $on) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(AppLocalized("Help improve nanoMuse's AI models"))
+                            Text(AppLocalized("Help improve Stelby's AI models"))
                             if let info {
                                 Text(String(format: AppLocalized("%d turns kept so far."), info.samples))
                                     .font(.footnote)

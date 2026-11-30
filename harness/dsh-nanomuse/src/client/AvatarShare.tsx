@@ -34,7 +34,7 @@ export function AvatarShareSheet({ t, name, onClose }: { t: Translate; name: str
       const url = URL.createObjectURL(await blob())
       const a = document.createElement('a')
       a.href = url
-      a.download = `${name || 'nanoMuse'}-avatar.png`
+      a.download = `${name || 'Stelby'}-avatar.png`
       a.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 5000)
       setState('saved')

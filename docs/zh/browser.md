@@ -2,7 +2,7 @@
 
 > **本文部分内容属于旧版 Python 实现的设计记录**。Playwright 后端、工具动作、带登录态的 `fetch` 和测试说明仍适用于电脑上的 Python 运行时。手机部分，包括 `device` 后端、虚拟显示器及下文手机浏览器协议，属于旧版 Python Android App。当前 Android App 使用 OpenMinis 的 `browser_use` 工具，页面需要用户处理时通过 `hand_over` 动作交接，见 [android.md](android.md#what-the-phone-does)。
 
-智能体使用同一个浏览器工具，底层可连接两种浏览器：服务器电脑上由 Playwright 控制的 Chromium，以及 nanoMuse 手机 App 内的 WebView（内嵌浏览器）。两种后端提供相同的动作、网页元素编号、聊天画面和接管流程。因此，为其中一种编写的技能也适用于另一种，任务从电脑移到手机时无需修改技能。
+智能体使用同一个浏览器工具，底层可连接两种浏览器：服务器电脑上由 Playwright 控制的 Chromium，以及 Stelby 手机 App 内的 WebView（内嵌浏览器）。两种后端提供相同的动作、网页元素编号、聊天画面和接管流程。因此，为其中一种编写的技能也适用于另一种，任务从电脑移到手机时无需修改技能。
 
 访问服务时，智能体先尝试 API（程序调用接口）、MCP 服务器（向智能体提供工具的服务）或命令行工具；其次使用带登录态的 `fetch`，也就是携带浏览器 cookie 直接发送请求，不渲染页面；然后才操作浏览器页面；最后才操作手机 App 的屏幕，见 [gui.md](gui.md)。浏览器工具负责其中第二和第三级。
 
@@ -10,13 +10,13 @@
 
 | | `playwright` | `device` |
 | --- | --- | --- |
-| 运行位置 | 服务器上的无头 Chromium，即不显示本地窗口的浏览器 | nanoMuse 手机 App 中的离屏 WebView |
+| 运行位置 | 服务器上的无头 Chromium，即不显示本地窗口的浏览器 | Stelby 手机 App 中的离屏 WebView |
 | 使用条件 | `pip install "nanomuse[browser]" && playwright install chromium`，或使用 `-browser` Docker 镜像 | App 保持连接，两个构建变体都支持；local 构建始终具备此功能 |
 | 登录状态存放位置 | `<workspace>/browser-profile/` 持久配置目录，重启后可保留登录 | 手机上的 App WebView cookie 存储 |
 | 接管方式 | 在浏览器卡片中点击画面、输入文字或按 Enter | 将原来的 WebView 移入 App 弹出面板，不重载页面，保留 cookie，可直接触摸真实网页 |
 | 网站识别到的客户端 | Linux Chrome，或配置指定的 user agent（浏览器身份标识） | Android WebView，或配置指定的 user agent |
 
-默认的 `backend = "auto"` 会优先使用已连接且提供浏览器的 nanoMuse 手机 App，否则使用 Playwright。手机 local 构建中没有 Chromium，因为 PRoot 无法启动它，所以始终使用 WebView。
+默认的 `backend = "auto"` 会优先使用已连接且提供浏览器的 Stelby 手机 App，否则使用 Playwright。手机 local 构建中没有 Chromium，因为 PRoot 无法启动它，所以始终使用 WebView。
 
 ```toml
 [browser]
@@ -74,7 +74,7 @@ Python 运行时将明确请求保存的截图放入 `<workspace>/screenshots/`�
 
 ### 不支持的情况及原因 {#what-does-not-work-and-why}
 
-- **Google 账号不能在 WebView 中登录**。Google 禁止嵌入式登录，会返回 `disallowed_useragent`。接管面板的箭头可以在系统浏览器中打开相同 URL，但系统 Chrome 中的登录不会同步到 nanoMuse WebView。使用 Google 服务时，请采用 API 方式，例如日历私密 `.ics` 链接或邮箱应用专用密码。服务器 Chromium 可以登录 Google，但也可能被判定为「不安全」并要求额外验证。
+- **Google 账号不能在 WebView 中登录**。Google 禁止嵌入式登录，会返回 `disallowed_useragent`。接管面板的箭头可以在系统浏览器中打开相同 URL，但系统 Chrome 中的登录不会同步到 Stelby WebView。使用 Google 服务时，请采用 API 方式，例如日历私密 `.ics` 链接或邮箱应用专用密码。服务器 Chromium 可以登录 Google，但也可能被判定为「不安全」并要求额外验证。
 - **同一部手机无法扫描自己屏幕中的登录二维码**。微信、支付宝、淘宝等网站要求用手机 App 扫码时，二维码已经显示在这部手机上，无法再用它的摄像头扫描。服务器 Chromium 则可以把二维码显示在聊天画面中，供手机扫描；这种情况使用服务器浏览器更方便。
 - **通行密钥无法通用**。passkey（通行密钥）保存在创建它的浏览器凭据存储中。手机 Chrome 创建的通行密钥不能由 WebView 读取，服务器无头 Chromium 也没有这些凭据。密码加验证码的方式则可以在各端使用。
 - **下载位置不同**。服务器 Playwright 将文件保存到 `<workspace>/downloads/`；手机 local 构建也保存到工作区，智能体可以读取。connect 构建的智能体在电脑上，下载则保存到手机「下载」文件夹。
@@ -107,7 +107,7 @@ profile   {user_agent, width, height, mobile}  → {}
 close     {}                                   → {}
 ```
 
-未知操作或执行失败时，返回 `{"ok": false, "error": "…"}`，错误文字可供模型理解。其他 App 若想向 nanoMuse 服务器提供自己的浏览器，需要实现这十四个操作及初始 hello 消息。
+未知操作或执行失败时，返回 `{"ok": false, "error": "…"}`，错误文字可供模型理解。其他 App 若想向 Stelby 服务器提供自己的浏览器，需要实现这十四个操作及初始 hello 消息。
 
 ## 测试方式 {#testing-it}
 

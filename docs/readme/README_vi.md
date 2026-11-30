@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/nanomuse-cover.png" alt="nanoMuse: trợ lý cá nhân mã nguồn mở cho mọi thiết bị của bạn">
+  <img src="../../assets/brand/stelby-cover.png" alt="Stelby: trợ lý cá nhân mã nguồn mở cho mọi thiết bị của bạn">
 </p>
+
+> Stelby được phát triển từ [nanoMuse](https://github.com/nano-muse/nanoMuse), với tên và biểu tượng riêng. Các liên kết phát hành bên dưới vẫn cài đặt ứng dụng gốc. Hãy dựng Stelby từ mã nguồn này; xem [hướng dẫn nhận diện](../brand.md).
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -30,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**nanoMuse là một trợ lý cá nhân mã nguồn mở cho mọi thiết bị của bạn.** Một trợ lý duy nhất có tên và hình dáng riêng, cùng loại với [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) của Meta: nó làm việc thay vì chỉ trả lời câu hỏi, tiếp tục làm khi ứng dụng đã đóng, nhớ bạn, và dừng lại hỏi trước bất cứ việc gì bạn không thể hoàn tác.
+**Stelby là một trợ lý cá nhân mã nguồn mở cho mọi thiết bị của bạn.** Một trợ lý duy nhất có tên và hình dáng riêng, cùng loại với [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) của Meta: nó làm việc thay vì chỉ trả lời câu hỏi, tiếp tục làm khi ứng dụng đã đóng, nhớ bạn, và dừng lại hỏi trước bất cứ việc gì bạn không thể hoàn tác.
 
 *nano* nghĩa là trọn bộ nhưng đủ nhỏ để bạn tự chạy và tự triển khai: ứng dụng điện thoại, ứng dụng máy tính, bảng điều khiển web và relay nối chúng lại đều nằm trong kho này, theo giấy phép GPL-3.0-or-later. **[Miễn phí, mã nguồn mở, phi lợi nhuận. Cùng nhau xây dựng.](../../CONTRIBUTING.md)** Đăng nhập là bạn có một khoản miễn phí để dùng mô hình qua relay của cộng đồng (do người phát triển trả); dùng hết thì [chuyển sang khóa của riêng bạn](../own-key.md). Cùng relay đó chạy được trên máy chủ của bạn, nên dữ liệu không cần rời khỏi nhà bạn. Phiên bản mới nhất: **1.0.10 Bridge**, [ghi chú phát hành](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [dùng thử trên trình duyệt](https://demo.nanomuse.dev/).
 
 > [!NOTE]
-> **nanoMuse không ngừng phát triển**
+> **Stelby không ngừng phát triển**
 >
-> Trợ lý cá nhân không nên chỉ sống trong đám mây của người khác, nên nanoMuse muốn là lựa chọn thay thế mã nguồn mở, chi phí thấp: chạy trên thiết bị của chính bạn, mô hình do bạn chọn, relay cũng có thể tự dựng. Chúng tôi muốn cùng các nhà phát triển và người dùng khắp nơi xây dựng nó, để mỗi người thật sự có một trợ lý cá nhân của riêng mình. Mở một [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) hay gửi một [pull request](../../CONTRIBUTING.md), cách nào cũng giúp nanoMuse tốt hơn.
+> Trợ lý cá nhân không nên chỉ sống trong đám mây của người khác, nên Stelby muốn là lựa chọn thay thế mã nguồn mở, chi phí thấp: chạy trên thiết bị của chính bạn, mô hình do bạn chọn, relay cũng có thể tự dựng. Chúng tôi muốn cùng các nhà phát triển và người dùng khắp nơi xây dựng nó, để mỗi người thật sự có một trợ lý cá nhân của riêng mình. Mở một [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) hay gửi một [pull request](../../CONTRIBUTING.md), cách nào cũng giúp Stelby tốt hơn.
 
 https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
@@ -58,7 +60,7 @@ Mọi phiên bản: [releases](https://github.com/nano-muse/nanoMuse/releases).
 
 | | |
 |---|---|
-| **Trình duyệt** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): một nanoMuse trên điện thoại mô phỏng, sau khi đăng nhập. Đây là bản demo; các ứng dụng bên dưới mới là bản thật |
+| **Trình duyệt** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): một Stelby trên điện thoại mô phỏng, sau khi đăng nhập. Đây là bản demo; các ứng dụng bên dưới mới là bản thật |
 | **Android** 8.0 trở lên, arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk): mọi phiên bản ký cùng một khóa, cài đè lên bản cũ là được |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc): bản beta đã qua vòng duyệt beta của Apple; cài từ liên kết này · [iOS](../ios.md) |
 | **macOS** 12 trở lên | [Apple Silicon](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg). Chưa được công chứng: lần đầu nhấp chuột phải → *Mở* |
@@ -91,7 +93,7 @@ Mọi bản tải đều từ [bản phát hành mới nhất trên GitHub](http
 
 ## Cách hoạt động
 
-Mỗi thiết bị chạy trợ lý của riêng mình: điện thoại trong APK (Alpine Linux dưới proot, shell, trình duyệt, MCP), máy tính trong nanoMuse Desktop (DeepSeek Harness cùng runtime Python cho đôi tay). Đăng nhập xong, chúng gặp nhau trên relay và có thể nhờ vả nhau; văn bản trò chuyện đi qua relay, còn tệp và ảnh chụp màn hình ở lại nơi chúng được tạo ra.
+Mỗi thiết bị chạy trợ lý của riêng mình: điện thoại trong APK (Alpine Linux dưới proot, shell, trình duyệt, MCP), máy tính trong Stelby Desktop (DeepSeek Harness cùng runtime Python cho đôi tay). Đăng nhập xong, chúng gặp nhau trên relay và có thể nhờ vả nhau; văn bản trò chuyện đi qua relay, còn tệp và ảnh chụp màn hình ở lại nơi chúng được tạo ra.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android, máy tính (Mac, Windows, Linux), iPhone và iPad, và ứng dụng web quanh một tài khoản: relay đăng nhập các thiết bị và chuyển cuộc trò chuyện giữa chúng" width="92%">
@@ -101,7 +103,7 @@ Mỗi thiết bị chạy trợ lý của riêng mình: điện thoại trong AP
 
 ## So với Muse và OpenMinis
 
-| | Meta Muse | OpenMinis | nanoMuse |
+| | Meta Muse | OpenMinis | Stelby |
 |---|---|---|---|
 | Trợ lý chạy ở đâu | Một VM đám mây cho mỗi người dùng | Chiếc điện thoại cài nó | Điện thoại, máy tính của bạn hoặc máy chủ của bạn, một tài khoản cho tất cả |
 | Ứng dụng không có API | Ngoài tầm với; VM không bao giờ chạm vào thiết bị của bạn | Một CLI trợ năng trên Android | Màn hình làm đôi tay trên cả điện thoại lẫn máy tính: ảnh chụp màn hình, thử API trước, đăng nhập thì bạn tiếp quản. Không có trên iOS, vì hệ thống không cho phép |
@@ -177,23 +179,23 @@ Tất cả những ai có thay đổi đã vào `main`, theo danh sách người
 
 ## ⭐️ Trích dẫn
 
-Nếu nanoMuse hữu ích với bạn, hãy trích dẫn bài báo.
+Nếu Stelby hữu ích với bạn, hãy trích dẫn bài báo.
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
-      title={nanoMuse: An Open-Source Personal Agent for Every Device You Own}, 
+      title={nanoMuse: An Open-Source Personal Agent for Every Device You Own},
       author={Guangyi Liu and Yong Liu and Jiangning Zhang},
       year={2026},
       eprint={2610.08699},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2610.08699}, 
+      url={https://arxiv.org/abs/2610.08699},
 }
 ```
 
 ## Ghi nhận
 
-nanoMuse được xây trên công sức của người khác; điều khoản ở [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+Stelby được xây trên công sức của người khác; điều khoản ở [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis): trợ lý chạy ngay trên thiết bị, là nền của ứng dụng điện thoại, với [proot](https://github.com/nano-muse/proot) và [Alpine Linux](https://alpinelinux.org/) làm hộp cát.
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): harness mà ứng dụng máy tính là một plugin.
@@ -203,13 +205,13 @@ nanoMuse được xây trên công sức của người khác; điều khoản �
 
 ## Tuyên bố
 
-nanoMuse là dự án cộng đồng độc lập, không liên kết với Meta Platforms, Inc. và không được họ bảo trợ; Muse là nhãn hiệu của họ. Chú rồng là của dự án này.
+Stelby là dự án cộng đồng độc lập, không liên kết với Meta Platforms, Inc. và không được họ bảo trợ; Muse là nhãn hiệu của họ. Chú rồng là của dự án này.
 
 ## Giấy phép
 
 [GPL-3.0-or-later](../../LICENSE). Ứng dụng điện thoại dựa trên OpenMinis 1.13 (GPL-3.0), được sửa đổi từ ngày 2026-09-24; xem [NOTICE](../../NOTICE). Các phiên bản trước đó của nhánh Python theo giấy phép MIT (tag `pre-openminis`).
 
 <p align="center">
-  <em>Cảm ơn bạn đã ghé thăm ✨ nanoMuse.</em><br><br>
+  <em>Cảm ơn bạn đã ghé thăm ✨ Stelby.</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

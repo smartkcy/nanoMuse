@@ -1,13 +1,13 @@
 {
-  "name": "nanoMuse",
-  "short_name": "nanoMuse",
+  "name": "Stelby",
+  "short_name": "Stelby",
   "description": "An open-source personal AI agent: it does things for you, keeps working while the app is closed, and asks before anything you could not undo.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#252744",
   "icons": [
     {
       "src": "/icon.svg",

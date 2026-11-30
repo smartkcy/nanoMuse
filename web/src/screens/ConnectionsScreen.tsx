@@ -81,7 +81,7 @@ export function ConnectionsScreen() {
   const { state } = useStore();
   const [data, setData] = useState<ConnectionsData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const name = state.profile?.name ?? "nanoMuse";
+  const name = state.profile?.name ?? "Stelby";
   const t = useT();
 
   const load = useCallback(async () => {
@@ -2343,7 +2343,7 @@ const CALENDAR_HINTS: Array<{ id: string; label: string; hint: string }> = [
   {
     id: "file",
     label: ".ics file",
-    hint: "A path on the machine where nanoMuse runs, for example ~/calendar.ics",
+    hint: "A path on the machine where Stelby runs, for example ~/calendar.ics",
   },
 ];
 
@@ -2561,7 +2561,7 @@ export function CalendarCard({
                     .replace(/^_+|_+$/g, "") || "NAME",
               }) +
               " " +
-              t("nanoMuse fetches whatever address you put here, from this machine; only paste links you trust.")
+              t("Stelby fetches whatever address you put here, from this machine; only paste links you trust.")
             }
           >
             <input
@@ -2938,7 +2938,7 @@ export function ContactsCard({
                     .replace(/^_+|_+$/g, "") || "NAME",
               }) +
               " " +
-              t("nanoMuse fetches whatever address you put here, from this machine; only paste links you trust.")
+              t("Stelby fetches whatever address you put here, from this machine; only paste links you trust.")
             }
           >
             <input
@@ -3269,14 +3269,14 @@ function PhoneCard({
             <>
               <div className="text-muted">
                 {t(
-                  "Turn on the nanoMuse accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.",
+                  "Turn on the Stelby accessibility service; that is how it sees the screen and taps for you, only while a task runs, with a Stop button on screen.",
                 )}
               </div>
               <div className="flex flex-wrap gap-2 pt-0.5">
                 <button
                   type="button"
                   onClick={() => androidApp()?.openAccessibilitySettings?.()}
-                  className="rounded-full bg-accent px-3 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-full bg-accent px-3 py-1.5 text-[12.5px] font-medium text-accent-fg"
                 >
                   {t("Open Accessibility settings")}
                 </button>

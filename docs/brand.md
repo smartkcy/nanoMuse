@@ -1,87 +1,49 @@
-# nanoMuse brand
+# Stelby brand
 
-Decided 2026-09-24. The app icon and the in-app colour system are one decision: the palette
-is derived from the icon so the whole app matches the tile on the home screen.
+Stelby is a personal AI assistant derived from [nanoMuse](https://github.com/nano-muse/nanoMuse), licensed under GPL-3.0-or-later. Its name and icon distinguish this checkout from upstream. The short English line is “A little star by your side.”
+
+![Stelby icon](app-icon.png)
 
 ## The mark
 
-One continuous pen stroke that reads as an **N**: a hooked entry, one rounded peak, a long
-diagonal, a tight valley, and an upward exit: an N with one arch, drawn without lifting the
-pen. The mark is abstract on purpose: it is a gesture first and a letter second.
+The mark is a soft yellow four-point star with a small eye opening and an ivory orbit, on a navy square. The vector master is `assets/brand/stelby-mark.svg`. It was traced and simplified from the selected generated concept. `assets/brand/stelby-icon.svg` and `stelby-icon-1024.png` are the app tile; `stelby-cover.png` is the README header.
 
-- Source of truth: `assets/brand/nanomuse-icon-source-1024.png` (final render, white squircle on
-  brand blue). Everything else is derived from it.
-- `assets/brand/nanomuse-mark.svg`: the stroke alone, traced as a single filled path, viewBox
-  `0 0 100 100` in tile coordinates, gradient fill.
-- `assets/brand/nanomuse-icon.svg`: white squircle tile (`rx=27`) + mark. This is the app icon.
-- `assets/brand/nanomuse-icon-on-blue.svg`: the icon on the brand-blue backdrop, for
-  store listings and the splash only. Wherever the icon stands for the app (README, site,
-  social card, favicon) it is the plain tile: white, the mark, a hairline edge, no backdrop.
-- `assets/brand/nanomuse-mark-rgba-688.png`: the stroke with alpha, 688 px, raster fallback.
-- `docs/app-icon.png`: the tile rendered with rounded corners (27 % radius, transparent
-  outside, a hairline `#D9D9DE` edge so it keeps its shape on white), 512 px: the icon as it
-  sits on a home screen. This is the README hero and the picture to use wherever
-  the app is shown as an app.
-
-The icon is **not** the mascot. The default face is the bundled **dragon** (`web/public/avatars/`,
-the Android app's `avatar/`); the other choices are an emoji on a colour and a face made in
-the avatar studio. The red panda of the early releases retired in 0.1.23. Never put the dragon
-(or the old red panda) on the launcher icon, and never put the N mark in the chat as a face.
+The app icon identifies the application. The existing default dragon and user-selected faces still identify the assistant inside conversations. This change does not replace saved names or faces.
 
 ## Colour
 
-Measured from the icon.
-
 | Token | Value | Use |
 |---|---|---|
-| `brand.stroke.start` | `#015CFB` | left end of the mark's gradient |
-| `brand.stroke.end` | `#0186FB` | right end of the mark's gradient |
-| `brand.blue` | `#0078FD` | backdrop behind the tile; splash; hero backgrounds |
-| `tile` | `#FFFFFF` | icon tile |
+| Navy | `#252744` | Icon tile and dark text on yellow |
+| Dark navy | `#191B32` | Dark icon appearance |
+| Star | `#FFD877` | Star and dark-theme accent |
+| Orbit | `#FFF8EA` | Orbit and light detail |
+| Light action | `#454972` | Light-theme actions and links |
+| Light selection | `#EEEDF6` | Selected rows and tags |
 
-### Light theme
+Keep the mark upright and leave its clear space intact. Small notifications and Android themed icons use a single colour. Full-colour icons keep the star and orbit distinct. iOS install icons are opaque square images; the system applies its own corner mask.
 
-| Token | Value | Contrast | Use |
-|---|---|---|---|
-| `primary` | `#015CFB` | 5.35 on white | links, primary buttons (white text), status line |
-| `primary.container` | `#E5F0FF` | — | selected rows, chips |
-| `ink` | `#000000` | 21 on white | your message pill (white text), the send button and the scroll-to-latest disc (white arrow), the selected tab's disc |
-| `pill` | `#F2F2F7` |  | the agent's message pill |
-| `primary.tint` | `#EEF5FF` | — | subtle highlighted surfaces |
-| `bg` | `#FFFFFF` |  | the chat, the pill bar, the menus and the drawer |
-| `bg.grouped` | `#F2F2F7` | — | the settings pages (unchanged from OpenMinis) |
-| `surface` | `#FFFFFF` | — | cards, input |
+## Regeneration
 
-### Dark theme
+Run these commands from the repository root with Python 3.11 or later and Playwright with Chromium installed:
 
-| Token | Value | Contrast | Use |
-|---|---|---|---|
-| `primary` | `#58A6FF` | 8.3 on `#000`, 6.7 on `#1C1C1E` | links, buttons (black text), status line |
-| `primary.container` | `#1A2B4A` | — | selected rows, chips |
-| `ink` | `#FFFFFF` | 21 on `#000` | your message pill (black text), the send button and the scroll-to-latest disc (black arrow), the selected tab's disc |
-| `pill` | `#1C1C1E` |  | the agent's message pill |
-| `bg` / `surface` / `surface.2` | `#000000` / `#1C1C1E` / `#2C2C2E` | — | unchanged from OpenMinis |
+```sh
+python scripts/rebrand.py
+python scripts/gen-brand-assets.py
+python scripts/gen-android-icons.py
+python scripts/gen-ios-icons.py
+python scripts/rebrand.py --check
+cd web && npm run check && npm run build
+```
 
-Rules: one accent hue only. Code blocks, thinking text and links that OpenMinis coloured with
-iOS blue, orange and green become `primary` plus neutrals. The conversation itself is
-monochrome: your pill, the send button and the selected tab are the ink colour on the
-canvas, and the blue is left to links and the status line (`ChatColors.kt`, written by
-`scripts/rebrand.py`). The dragon's own colours stay inside the avatar; they are not UI
-colours.
+The generators also refresh the desktop plugin's inline paths, the iOS sign-in and launch assets, legacy Android icons, notification vectors, desktop icon sizes and web manifests' icon files. Existing `nanomuse-*` asset filenames remain compatibility aliases. Change the master and generators instead of editing generated files.
 
-## Android mapping (done in S1)
+## Compatibility and upstream
 
-- Adaptive icon: background layer = solid `#FFFFFF`; foreground layer = the mark as a
-  `VectorDrawable` whose `fillColor` is the two-stop linear gradient above; monochrome layer =
-  the same path with a flat fill (Android tints it).
-- Icon skins (activity aliases kept from OpenMinis): *Auto* = white tile; *Light* = white tile;
-  *Dark* = `#0F1B33` tile with a white mark.
-- Notification small icon: the mark, flat white, 24 dp.
-- Never ship the old OpenMinis icon, name or the letter-n drafts.
+The public app name is Stelby. Kotlin packages, Gradle namespace, application and bundle IDs, Python packages and CLI commands, URL schemes, protocol headers and existing storage paths retain their previous identifiers. This keeps existing data readable and the upstream subtree maintainable; it does not create a separately installable application alongside upstream.
 
-## Don'ts
+The relay's service name remains nanoMuse Cloud, and its configured address is unchanged. Source, issue, privacy and historical release links continue to point to upstream where no independent destination has been configured. README download links install upstream releases, not a Stelby build. Build this checkout to obtain Stelby.
 
-- Don't recolour the mark outside the blue gradient / flat white / flat black.
-- Don't rotate, outline, or add a shadow to the stroke.
-- Don't place the mark on the brand blue without the white tile (contrast).
-- Don't use another product's mark, name or blue as an asset; the only mark is ours.
+Windows automatic upstream updates are disabled by default. `NANOMUSE_ENABLE_OFFICIAL_UPDATES=1` explicitly enables the existing upstream update channel; it can install the upstream identity again. Configure a separate release channel before distributing independently maintained updates.
+
+Keep `LICENSE`, `NOTICE`, third-party notices and upstream credits. The name change does not change licensing, version numbers, account data or the ownership of upstream work.

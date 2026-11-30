@@ -4,6 +4,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Branding
+
+- Rebranded the clients as Stelby with a navy star-and-orbit icon, regenerated platform assets and updated display names in every existing locale. Kept upstream attribution, relay names, protocols and stored-data identifiers compatible, and disabled upstream Windows automatic updates by default for the fork.
+
 ### Private client builds
 
 - Added a source-based Windows and unsigned iOS build workflow with an operator-supplied default relay, artifact manifests, and official automatic updates disabled for the private Windows build.

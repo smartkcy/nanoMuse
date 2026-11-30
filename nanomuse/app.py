@@ -493,7 +493,7 @@ class NanoMuseApp:
 
         async def app_gate(app_id: str, label: str) -> bool:
             # "Let <Muse> use <App>?" — the agent's name as the person set it
-            muse = str(self.settings.agent.name or "nanoMuse")
+            muse = str(self.settings.agent.name or "Stelby")
             return await self.sentinel.allow_app(app_id, label, muse)
 
         act = ComputerAct(link=self.computer, gui=gui, holds=self.holds, app_gate=app_gate)

@@ -1,6 +1,6 @@
 # 手机数据保存在哪里，归哪个账号 {#手机上留着什么-又是谁的}
 
-手机和平板可能由家人共用，也可能转交他人，测试时还会切换账号。本页逐项列出 nanoMuse 手机 App 保存的数据、保存位置和归属，并说明退出登录、切换账号、删除账号、重新安装时如何处理。数据可能属于账号、属于设备，或不属于任何账号。这套规则是 0.1.40 引入的约定 C12。0.1.39 的 C10 只规定了对话的归属，见 [every-device.md](every-device.md#whose-conversations-a-device-shows)。
+手机和平板可能由家人共用，也可能转交他人，测试时还会切换账号。本页逐项列出 Stelby 手机 App 保存的数据、保存位置和归属，并说明退出登录、切换账号、删除账号、重新安装时如何处理。数据可能属于账号、属于设备，或不属于任何账号。这套规则是 0.1.40 引入的约定 C12。0.1.39 的 C10 只规定了对话的归属，见 [every-device.md](every-device.md#whose-conversations-a-device-shows)。
 
 ## 规则 {#the-rule}
 
@@ -60,7 +60,7 @@
 | 自己的服务商和 key | 服务商存储；key 在钥匙串里，可同步（上游的选择） | 设备 | 保留 | 保留 | 保留 / 保留 | 保留 | 配置被删除；可同步的 key 留在本人的 iCloud 钥匙串里 |
 | 外观、星标、引导标志 | UserDefaults | 设备 | 保留 | 保留 | 保留 / 保留 | 保留 | 删除 |
 
-**iCloud**。 OpenMinis 上游提供的聊天、服务商 iCloud 同步，以及 iCloud 钥匙串，关联的是你的 Apple ID，与 nanoMuse 账号无关。设置 → iCloud 中的上游同步默认关闭。开启后，退出 nanoMuse 账号导致的聊天删除，也会像手动删除一样通过 iCloud 同步。单独保存的聊天可能同步到你的另一台 iPhone，但不附带归属记录；那台手机会把聊天归给当前登录的账号。归属记录文件、同步表和单独保存的文件夹，与 App 的其他数据一样，会进入 iPhone 设备备份。
+**iCloud**。 OpenMinis 上游提供的聊天、服务商 iCloud 同步，以及 iCloud 钥匙串，关联的是你的 Apple ID，与 Stelby 账号无关。设置 → iCloud 中的上游同步默认关闭。开启后，退出 Stelby 账号导致的聊天删除，也会像手动删除一样通过 iCloud 同步。单独保存的聊天可能同步到你的另一台 iPhone，但不附带归属记录；那台手机会把聊天归给当前登录的账号。归属记录文件、同步表和单独保存的文件夹，与 App 的其他数据一样，会进入 iPhone 设备备份。
 
 代码位置：`NanoMuse/NanoMuseAccountData.swift` 负责归属、`leave`、`enter` 和钥匙串；还有 `NanoMuseSync.shows`、`dropTable` 和 `NanoMuseSignOutSheet.swift`。创建和启动时的接入点位于 `ChatStore.createSession` 与 `NanoMuseShell`。
 

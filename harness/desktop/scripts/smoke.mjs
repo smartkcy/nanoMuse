@@ -200,18 +200,18 @@ else child.kill("SIGTERM");
 await new Promise((r) => setTimeout(r, 1500));
 cleanup();
 if (noToken !== 401 || withToken >= 400) throw new Error("the Host did not answer as dsh's web app does");
-if (Object.values(ours).some((status) => status !== 200)) throw new Error("the nanoMuse routes did not answer: the cloud or rooms row did not come up");
+if (Object.values(ours).some((status) => status !== 200)) throw new Error("the Stelby routes did not answer: the cloud or rooms row did not come up");
 if (!admissionPassed) throw new Error("the staged session access policy did not admit a new chat and reject a cleared ID");
 if (!skillsPassed) {
   console.error(redact(out.slice(-3000)));
   console.error(redact(err.slice(-3000)));
-  throw new Error("the staged skill registry did not enforce nanoMuse preferences");
+  throw new Error("the staged skill registry did not enforce Stelby preferences");
 }
 if (warnings > 0) {
   console.error(redact(out));
   throw new Error("some entries did not activate");
 }
-console.log("ok: the harness boots with the nanoMuse bundle");
+console.log("ok: the harness boots with the Stelby bundle");
 
 // 4. opt-in: the operator — the app as an app this time (not Node mode), with the check flag
 // src/main.ts answers: it starts the operator server alone, asks it for /info and a small

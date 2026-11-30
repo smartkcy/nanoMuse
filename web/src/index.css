@@ -40,7 +40,7 @@
   --color-fg: var(--om-fg);
   --color-muted: var(--om-muted);
   --color-accent: var(--om-accent);
-  --color-accent-fg: #ffffff;
+  --color-accent-fg: var(--om-accent-fg);
   --color-accent-soft: var(--om-accent-soft);
   --color-accent-soft-fg: var(--om-accent-soft-fg);
   --color-bubble-user: var(--om-bubble-user);
@@ -72,9 +72,10 @@
   --om-border: #e7e7ea;
   --om-fg: #111112;
   --om-muted: #6b6b71;
-  --om-accent: #0064d4;
-  --om-accent-soft: #e5f0ff;
-  --om-accent-soft-fg: #012f80;
+  --om-accent: #454972;
+  --om-accent-fg: #ffffff;
+  --om-accent-soft: #eeedf6;
+  --om-accent-soft-fg: #252744;
   --om-ink: #000000;
   --om-ink-fg: #ffffff;
   --om-bubble-user: #000000;
@@ -91,9 +92,10 @@ html[data-theme="dark"] {
   --om-border: #333337;
   --om-fg: #ffffff;
   --om-muted: #9d9da4;
-  --om-accent: #1793ff;
-  --om-accent-soft: #1a2b4a;
-  --om-accent-soft-fg: #e5f0ff;
+  --om-accent: #ffd877;
+  --om-accent-fg: #252744;
+  --om-accent-soft: #35324b;
+  --om-accent-soft-fg: #fff8ea;
   --om-ink: #ffffff;
   --om-ink-fg: #000000;
   --om-bubble-user: #ffffff;

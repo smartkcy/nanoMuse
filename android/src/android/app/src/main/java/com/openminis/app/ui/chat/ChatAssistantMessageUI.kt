@@ -882,7 +882,7 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
         // if the user hasn't taken control of its state yet.
         if (!isStreaming && !userTouched) expanded = false
     }
-    val thinkingBlue = Color(0xFF015CFB)
+    val thinkingBlue = Color(0xFF454972)
     val charCount = block.content.length
     val charLabel = when {
         charCount >= 1000 -> "${charCount / 1000}K"
@@ -1113,7 +1113,7 @@ private fun ContentDetailsDialog(content: String, title: String, onCopy: (() -> 
                         text = title,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF015CFB),
+                        color = Color(0xFF454972),
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     if (onCopy != null) MinisTextButton(onClick = onCopy) {

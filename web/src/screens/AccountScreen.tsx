@@ -215,7 +215,7 @@ function DataControlsLink({ me }: { me: CloudMe }) {
           <DatabaseZap size={18} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-medium">{t("Help improve nanoMuse's AI models")}</span>
+          <span className="block text-[14px] font-medium">{t("Help improve Stelby's AI models")}</span>
           <span className="block text-[12.5px] text-muted">
             {ct.on ? t("On") : t("Off")}
             {ct.samples > 0 && ` · ${t("{n} turns kept so far", { n: String(ct.samples) })}`}
@@ -242,7 +242,7 @@ function Invite({ invite: inv }: { invite: NonNullable<CloudMe["invite"]> }) {
     }
   };
   const share = async () => {
-    const text = t("Try nanoMuse with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}", { code: inv.code, link });
+    const text = t("Try Stelby with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}", { code: inv.code, link });
     const nav = navigator as Navigator & { share?: (data: { text: string }) => Promise<void> };
     if (nav.share) {
       try {

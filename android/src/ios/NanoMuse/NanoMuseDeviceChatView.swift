@@ -117,7 +117,7 @@ struct NanoMuseDeviceChatView: View {
         guard let device = conversations.device(for: destination), device.online else {
             return AppLocalized("offline")
         }
-        return device.actions.contains("task.status") ? nil : AppLocalized("This device needs a nanoMuse update for device chats.")
+        return device.actions.contains("task.status") ? nil : AppLocalized("This device needs a Stelby update for device chats.")
     }
 
     private func transcript(_ chat: NanoMuseDeviceConversations.Chat, sending: Bool) -> some View {

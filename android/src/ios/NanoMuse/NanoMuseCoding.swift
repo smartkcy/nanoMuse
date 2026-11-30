@@ -257,7 +257,7 @@ struct NanoMuseCodingView: View {
         List {
             Section {
                 if computer == nil {
-                    Text(AppLocalized("No computer with a coding agent is online. Run nanoMuse on the computer where Cursor, Codex or Claude Code is installed, signed in with this account."))
+                    Text(AppLocalized("No computer with a coding agent is online. Run Stelby on the computer where Cursor, Codex or Claude Code is installed, signed in with this account."))
                         .font(.subheadline)
                     if let hint = NanoMuseCloud.account?.hint, !hint.isEmpty {
                         Text(String(format: AppLocalized("This phone is signed in as %@; the computer must use the same account."), hint))

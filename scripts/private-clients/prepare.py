@@ -5,9 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +26,10 @@ def checked_origin(value: str) -> str:
         raise ValueError("中继地址不能包含路径、查询参数或片段")
     if parsed.port not in (None, 443):
         raise ValueError("私人安装包仅接受标准 HTTPS 端口")
-    if not re.fullmatch(r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", parsed.hostname):
+    if not re.fullmatch(
+        r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?",
+        parsed.hostname,
+    ):
         raise ValueError("中继主机名必须是标准域名或 IPv4 地址")
     return "https://" + parsed.netloc.lower()
 
@@ -63,7 +66,7 @@ def main() -> None:
             ("nanomuse/llm/session.py", OFFICIAL_HOST, host, 1),
             (
                 "harness/desktop/src/main.ts",
-                'process.platform === "win32" && process.arch === "x64" && app.isPackaged && !screenshotFlag',
+                'process.platform === "win32" && process.arch === "x64" && app.isPackaged && !screenshotFlag && process.env.NANOMUSE_ENABLE_OFFICIAL_UPDATES === "1"',
                 'process.platform === "win32" && process.arch === "x64" && app.isPackaged && !screenshotFlag && process.env.NANOMUSE_ENABLE_OFFICIAL_UPDATES === "1" /* 私人构建默认关闭官方自动更新。 */',
                 1,
             ),
@@ -78,12 +81,17 @@ def main() -> None:
     for name, old, new, count in replacements:
         replace_expected(ROOT / name, old, new, count)
     manifest = {
-        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "source_commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip(),
         "platform": args.platform,
         "relay_url": origin,
         "credentials_embedded": False,
         "official_auto_update_disabled": args.platform == "windows",
-        "files": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name, *_ in replacements},
+        "files": {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name, *_ in replacements
+        },
     }
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

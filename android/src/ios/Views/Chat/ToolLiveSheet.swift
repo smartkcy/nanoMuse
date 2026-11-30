@@ -536,7 +536,7 @@ struct ToolLiveSheet: View {
                 // out to the step pill's trailing column (under the
                 // elapsed-duration "5s" text) so it lives next to where the
                 // user is already scanning timing info.
-                Text("nanoMuse Computer")
+                Text("Stelby Computer")
                     .font(.system(size: 15, weight: .semibold))
 
                 Spacer()
@@ -1981,16 +1981,16 @@ struct ToolLiveSheet: View {
 
     private var toolTitle: String {
         switch block.kind {
-        case .shellTool: return "nanoMuse is using Shell"
-        case .fileReadTool: return "nanoMuse is reading File"
-        case .fileWriteTool: return "nanoMuse is using Editor"
-        case .fileEditTool: return "nanoMuse is editing File"
-        case .browserTool: return "nanoMuse is using Browser"
-        case .readImageTool: return "nanoMuse is reading Image"
-        case .memoryTool: return "nanoMuse is using Memory"
-        case .info: return "nanoMuse"
-        case .text: return "nanoMuse"
-        case .thinking: return "nanoMuse"
+        case .shellTool: return "Stelby is using Shell"
+        case .fileReadTool: return "Stelby is reading File"
+        case .fileWriteTool: return "Stelby is using Editor"
+        case .fileEditTool: return "Stelby is editing File"
+        case .browserTool: return "Stelby is using Browser"
+        case .readImageTool: return "Stelby is reading Image"
+        case .memoryTool: return "Stelby is using Memory"
+        case .info: return "Stelby"
+        case .text: return "Stelby"
+        case .thinking: return "Stelby"
         }
     }
 

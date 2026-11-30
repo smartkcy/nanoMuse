@@ -13,14 +13,14 @@ const spec = (env = {}) => ({
   sandboxPolicy: undefined,
 })
 
-test('the exact Electron Windows ACL invocation goes through the nanoMuse trampoline', () => {
+test('the exact Electron Windows ACL invocation goes through the Stelby trampoline', () => {
   const original = spec({ Path: 'C:\\Windows', electron_run_as_node: 'old' })
   const adaptation = {
     platform: 'win32',
     electron: true,
-    execPath: 'C:\\nanoMuse\\nanoMuse.exe',
-    upstreamRunner: 'C:\\nanoMuse\\runner.js',
-    trampoline: 'C:\\nanoMuse\\windows-acl-runner.js',
+    execPath: 'C:\\Stelby\\Stelby.exe',
+    upstreamRunner: 'C:\\Stelby\\runner.js',
+    trampoline: 'C:\\Stelby\\windows-acl-runner.js',
   }
   const result = adaptWindowsAclExecution(
     original,
@@ -47,9 +47,9 @@ test('direct PowerShell and non-Electron or non-Windows invocations stay unchang
   const base = {
     platform: 'win32',
     electron: true,
-    execPath: 'C:\\nanoMuse\\nanoMuse.exe',
-    upstreamRunner: 'C:\\nanoMuse\\runner.js',
-    trampoline: 'C:\\nanoMuse\\windows-acl-runner.js',
+    execPath: 'C:\\Stelby\\Stelby.exe',
+    upstreamRunner: 'C:\\Stelby\\runner.js',
+    trampoline: 'C:\\Stelby\\windows-acl-runner.js',
   }
   for (const adaptation of [
     base,

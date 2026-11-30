@@ -87,7 +87,7 @@ final class NanoMuseDeadlineNotifications: ObservableObject {
            let trigger = pending?.trigger as? UNCalendarNotificationTrigger,
            trigger.nextTriggerDate() == plan.at { return }
         let content = UNMutableNotificationContent()
-        content.title = "nanoMuse"
+        content.title = "Stelby"
         content.body = AppLocalized("Open your Feed to review a goal deadline.")
         content.sound = .default
         content.userInfo = info

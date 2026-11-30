@@ -25,7 +25,7 @@ async function main(): Promise<void> {
     import.meta.resolve('@deepseek-ai/dsh-sandbox-windows-acl/runner'),
   )
   if (requestedRunner !== expectedRunner) {
-    throw new Error('nanoMuse trampoline received an unexpected ACL runner')
+    throw new Error('Stelby trampoline received an unexpected ACL runner')
   }
   await ensureWindowsConsoleHost()
   process.argv = [process.argv[0] as string, expectedRunner, ...process.argv.slice(3)]
@@ -34,6 +34,6 @@ async function main(): Promise<void> {
 
 void main().catch((cause: unknown) => {
   const detail = cause instanceof Error ? cause.message : String(cause)
-  process.stderr.write(`${RUNNER_SIGNATURE}: nanoMuse trampoline: ${detail}\n`)
+  process.stderr.write(`${RUNNER_SIGNATURE}: Stelby trampoline: ${detail}\n`)
   process.exitCode = RUNNER_FAILURE_EXIT
 })

@@ -89,6 +89,6 @@ export async function windowsSandboxTempEnvironment(options: TempOptions): Promi
     log(`sandbox TEMP: using ${JSON.stringify(root)} for the host; Windows settings and sandbox policy are unchanged`);
     return selected;
   }
-  log("sandbox TEMP: no usable directory; sandbox commands may remain blocked. Choose a writable Windows TEMP directory that accepts Low integrity labels, then fully quit and restart nanoMuse. Sandbox restrictions remain enabled.");
+  log("sandbox TEMP: no usable directory; sandbox commands may remain blocked. Choose a writable Windows TEMP directory that accepts Low integrity labels, then fully quit and restart Stelby. Sandbox restrictions remain enabled.");
   return env;
 }

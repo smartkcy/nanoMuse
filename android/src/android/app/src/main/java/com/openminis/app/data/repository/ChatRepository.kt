@@ -103,7 +103,7 @@ class ChatRepository(internal val dao: ChatDao) {
 
     suspend fun updateSessionTitleAndCategory(id: String, title: String, category: String?) {
         dao.updateSessionTitleAndCategory(id, title, category, System.currentTimeMillis())
-        io.github.nanomuse.sync.ConversationSync.changed() // nanoMuse
+        io.github.nanomuse.sync.ConversationSync.changed() // Stelby
     }
 
     suspend fun updateSessionModel(sessionId: String, modelId: String) {
@@ -121,7 +121,7 @@ class ChatRepository(internal val dao: ChatDao) {
         dao.deleteSession(id)
         // nanoMuse: local access metadata must not outlive a deleted conversation.
         io.github.nanomuse.guard.SessionAccess.deleted(id)
-        io.github.nanomuse.guard.Grants.clearSession(id) // nanoMuse
+        io.github.nanomuse.guard.Grants.clearSession(id) // Stelby
         io.github.nanomuse.sync.ConversationSync.changed() // nanoMuse: a tombstone goes to the other devices
     }
 

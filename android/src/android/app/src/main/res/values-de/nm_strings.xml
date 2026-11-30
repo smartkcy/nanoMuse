@@ -7,7 +7,7 @@
     <string name="nm_about_upstream">Basiert auf OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · geändert seit 2026-09-24 · Quellcode auf GitHub</string>
     <string name="nm_about_trademark">Nicht mit Meta verbunden</string>
-    <string name="nm_about_trademark_detail">Muse ist eine Marke von Meta Platforms, Inc. nanoMuse ist ein unabhängiges Freie-Software-Projekt.</string>
+    <string name="nm_about_trademark_detail">Muse ist eine Marke von Meta Platforms, Inc. Stelby ist ein unabhängiges Freie-Software-Projekt.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Dein Agent. Tippe, um Name, Bild oder Stil zu ändern.</string>
@@ -22,27 +22,27 @@
     <string name="nm_star_action">Auf GitHub bewerten</string>
     <string name="nm_star_later">Jetzt nicht</string>
     <string name="nm_star_done">Stern schon gegeben</string>
-    <string name="nm_star_signed_in">Willkommen. nanoMuse ist kostenlos, quelloffen und gemeinnützig: ein persönlicher Agent für alle, die ihn ausführen. Wenn dir das etwas wert ist, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</string>
+    <string name="nm_star_signed_in">Willkommen. Stelby ist kostenlos, quelloffen und gemeinnützig: ein persönlicher Agent für alle, die ihn ausführen. Wenn dir das etwas wert ist, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</string>
     <plurals name="nm_star_tasks">
-        <item quantity="one">Eine Aufgabe erledigt. Wenn nanoMuse geholfen hat, zeigt ein Stern auf GitHub den Leuten, die daran bauen, dass es das getan hat.</item>
-        <item quantity="other">%1$d Aufgaben erledigt. Wenn nanoMuse nützlich ist, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
+        <item quantity="one">Eine Aufgabe erledigt. Wenn Stelby geholfen hat, zeigt ein Stern auf GitHub den Leuten, die daran bauen, dass es das getan hat.</item>
+        <item quantity="other">%1$d Aufgaben erledigt. Wenn Stelby nützlich ist, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
     </plurals>
-    <string name="nm_star_days_used_week">Eine Woche mit nanoMuse. Wenn es sich einen Platz in deinem Tag verdient hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</string>
-    <string name="nm_star_days_used_month">Ein Monat mit nanoMuse. Wenn es Teil deiner Routine geworden ist, sagt ein Stern auf GitHub anderen, dass sich ein Versuch lohnt.</string>
+    <string name="nm_star_days_used_week">Eine Woche mit Stelby. Wenn es sich einen Platz in deinem Tag verdient hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</string>
+    <string name="nm_star_days_used_month">Ein Monat mit Stelby. Wenn es Teil deiner Routine geworden ist, sagt ein Stern auf GitHub anderen, dass sich ein Versuch lohnt.</string>
     <plurals name="nm_star_days_used">
-        <item quantity="one">Ein Tag mit nanoMuse. Wenn es geholfen hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
-        <item quantity="other">%1$d Tage mit nanoMuse. Wenn es sich einen Platz in deinem Tag verdient hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
+        <item quantity="one">Ein Tag mit Stelby. Wenn es geholfen hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
+        <item quantity="other">%1$d Tage mit Stelby. Wenn es sich einen Platz in deinem Tag verdient hat, hilft ein Stern auf GitHub der nächsten Person, es zu finden.</item>
     </plurals>
-    <string name="nm_star_goal_done">Ziel erreicht. Wenn nanoMuse dir dabei geholfen hat, sagt ein Stern auf GitHub das den Leuten, die daran bauen.</string>
-    <string name="nm_star_new_look">Ein neues Gesicht, für dich gezeichnet. Wenn dir gefällt, wohin nanoMuse geht, hilft ein Stern auf GitHub, dass mehr Leute es finden.</string>
-    <string name="nm_star_exhausted">Das kostenlose Guthaben ist aufgebraucht. Danke, dass du bis hierher gekommen bist. Wenn nanoMuse es verdient hat, hält ein Stern auf GitHub das Projekt für die nächste Person sichtbar.</string>
+    <string name="nm_star_goal_done">Ziel erreicht. Wenn Stelby dir dabei geholfen hat, sagt ein Stern auf GitHub das den Leuten, die daran bauen.</string>
+    <string name="nm_star_new_look">Ein neues Gesicht, für dich gezeichnet. Wenn dir gefällt, wohin Stelby geht, hilft ein Stern auf GitHub, dass mehr Leute es finden.</string>
+    <string name="nm_star_exhausted">Das kostenlose Guthaben ist aufgebraucht. Danke, dass du bis hierher gekommen bist. Wenn Stelby es verdient hat, hält ein Stern auf GitHub das Projekt für die nächste Person sichtbar.</string>
     <string name="nm_chat_menu_rename">Chat umbenennen</string>
 
     <!-- Foreground-service notification title while no tool is running -->
     <string name="nm_notif_working">%1$s arbeitet</string>
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
-    <string name="nm_intro_hello">Hallo, ich bin nanoMuse, der Assistent, der auf deinem Telefon wohnt. Lass mich dir ein paar Dinge abnehmen.</string>
+    <string name="nm_intro_hello">Hallo, ich bin Stelby, der Assistent, der auf deinem Telefon wohnt. Lass mich dir ein paar Dinge abnehmen.</string>
     <string name="nm_intro_how_i_work">Kurz dazu, wie ich arbeite:\n\n- Ich habe einen eigenen Computer (eine Linux-Sandbox und einen Browser), und kann damit Befehle ausführen, Websites öffnen und Formulare ausfüllen.\n- Ich kann die Dateien und Fotos lesen und ordnen, die du für mich einbindest, und mich um Erinnerungen und geplante Aufgaben kümmern.\n- Vor jedem Schritt, der zählt, frage ich dich zuerst.\n- Alles läuft auf diesem Telefon. Deine Nachrichten gehen an das Modell, das du eingerichtet hast; mit nanoMuse Cloud folgt dir dieses Gespräch auch auf deine anderen Geräte; in der Datenkontrolle lässt sich das abschalten.</string>
     <string name="nm_intro_ask_name">Bevor wir anfangen, wie soll ich dich nennen?</string>
 
@@ -199,7 +199,7 @@
     <string name="nm_risk_class_outbound">Senden</string>
     <string name="nm_risk_class_money">Bezahlen</string>
     <string name="nm_risk_class_install">Installieren</string>
-    <string name="nm_grants_header">Von nanoMuse gemerkte Freigaben</string>
+    <string name="nm_grants_header">Von Stelby gemerkte Freigaben</string>
     <string name="nm_grants_empty">Noch nichts gemerkt</string>
     <string name="nm_grants_revoke">Widerrufen</string>
     <string name="nm_grants_revoke_confirm">Diese Freigabe widerrufen? Beim nächsten Mal wirst du wieder gefragt.</string>
@@ -207,7 +207,7 @@
     <string name="nm_risk_remember_money_note">Mit deiner Bildschirmsperre bestätigt. Zahlungen in dieser einen App oder Website laufen dann ohne Karte; sie stehen ganz oben unter Einstellungen → Berechtigungen, wo du sie jederzeit widerrufen kannst.</string>
     <string name="nm_risk_remember_money_needs_lock">Um Zahlungen zu merken, richte zuerst eine Bildschirmsperre ein (Einstellungen → Sicherheit): Das Merken wird damit bestätigt.</string>
     <string name="nm_risk_lock_title">Bestätige, dass du es bist</string>
-    <string name="nm_risk_lock_subtitle">nanoMuse merkt sich Zahlungsfreigaben für %1$s und führt sie ohne Nachfrage aus.</string>
+    <string name="nm_risk_lock_subtitle">Stelby merkt sich Zahlungsfreigaben für %1$s und führt sie ohne Nachfrage aus.</string>
     <string name="nm_risk_remembered_toast">Gemerkt · zum Widerrufen siehe Einstellungen → Berechtigungen</string>
     <string name="nm_risk_tier_highest">Läuft ohne Nachfrage · Zahlungen</string>
     <string name="nm_risk_tier_confirm">Über die Karte gemerkt · Löschen und Senden</string>
@@ -279,7 +279,7 @@
     <string name="nm_sysfiles_open_memory">Gedächtnis öffnen</string>
     <string name="nm_sysfiles_footer">Diese Dateien gehören dem Agenten: wer er ist, was er über dich weiß, woran er sich erinnert, was er für dich schreibt und wann er aufwacht. Sie liegen im Speicher deines Telefons; der Agent liest und bearbeitet sie aus seiner Shell unter /var/minis/memory, und du kannst hier alles bearbeiten.</string>
     <string name="nm_sysfile_about_lead">Über diese Datei.</string>
-    <string name="nm_sysfile_about_soul">Das ist die Persönlichkeit des Agenten: die Werte und Gewohnheiten, an die er sich in jedem Gespräch zu halten versucht, sein Name und der Stil, in dem er antwortet. Sie beginnt mit einer Vorlage, die mit nanoMuse kommt; der Agent kann sie mit der Zeit verfeinern und sagt dir, wenn er das tut. Du kannst sie jederzeit bearbeiten. Dieser Hinweis ist nicht Teil der Datei.</string>
+    <string name="nm_sysfile_about_soul">Das ist die Persönlichkeit des Agenten: die Werte und Gewohnheiten, an die er sich in jedem Gespräch zu halten versucht, sein Name und der Stil, in dem er antwortet. Sie beginnt mit einer Vorlage, die mit Stelby kommt; der Agent kann sie mit der Zeit verfeinern und sagt dir, wenn er das tut. Du kannst sie jederzeit bearbeiten. Dieser Hinweis ist nicht Teil der Datei.</string>
     <string name="nm_sysfile_about_user">Der Agent führt diese Datei als seine Arbeitsnotizen über dich: dein Name, wie du angesprochen werden möchtest, deine Zeitzone und der Kontext, den er braucht, um nützlich zu sein, etwa woran du gerade arbeitest. Er füllt sie mit der Zeit aus euren Gesprächen und liest sie zu Beginn jedes Gesprächs. Sie zeigt sein aktuelles Verständnis und kann darum unvollständig oder veraltet sein. Du kannst hier alles bearbeiten, und der Agent richtet sich nach dem, was du schreibst. Dieser Hinweis ist nicht Teil der Datei.</string>
     <string name="nm_sysfile_about_memory">Dauerhafte Notizen, die der Agent über Gespräche hinweg behält: das, was es wert ist, behalten zu werden, in seinen eigenen Worten, plus alles, was du aus einem anderen Assistenten importiert hast. Das tägliche Tagebuch liegt daneben im Gedächtnisordner. Wird zu Beginn jedes Gesprächs gelesen, wenn das Gedächtnis an ist. Dieser Hinweis ist nicht Teil der Datei.</string>
     <string name="nm_sysfile_about_feed">Ein Absatz, der den Feed lenkt: wovon du mehr willst, was er auslassen soll, wie lang Beiträge sein sollen. Die tägliche Feed-Routine liest ihn vor dem Schreiben. Dieser Hinweis ist nicht Teil der Datei.</string>
@@ -391,7 +391,7 @@
     <string name="nm_a11y_own_clip_preview">Vorschau deines Clips</string>
 
     <!-- First run (Muse-style welcome; the steps are OpenMinis' provider and model screens) -->
-    <string name="nm_setup_title">Willkommen bei nanoMuse</string>
+    <string name="nm_setup_title">Willkommen bei Stelby</string>
     <string name="nm_setup_step_models">Modelle wählen</string>
     <string name="nm_setup_step_models_sub">Die Modelle deines Anbieters werden für dich aufgelistet; wähle bis zu drei</string>
     <string name="nm_setup_step_start">Lerne %1$s kennen</string>
@@ -407,7 +407,7 @@
     <string name="nm_settings_no_model">Noch kein Modell</string>
     <string name="nm_settings_no_model_sub">Füge einen Anbieter hinzu und wähle seine Modelle</string>
     <string name="nm_settings_change_model">Ändern</string>
-    <string name="nm_settings_version">nanoMuse %1$s (%2$d)</string>
+    <string name="nm_settings_version">Stelby %1$s (%2$d)</string>
     <string name="nm_version_title">Version</string>
     <string name="nm_version_checking">Suche nach der neuesten Version…</string>
     <string name="nm_version_have">Neueste Version %1$s, du hast sie</string>
@@ -487,7 +487,7 @@
     <string name="nm_avatar_share_title">Meinen Avatar teilen</string>
     <string name="nm_avatar_share_subtitle">Wähle eine Karte. Sie geht über das Teilen-Menü des Systems hinaus.</string>
     <string name="nm_avatar_share_system">Teilen</string>
-    <string name="nm_avatar_share_bubble">Hallo, ich bin %1$s, ein persönlicher KI-Agent. Das ist nanoMuse: quelloffen, läuft auf deinem Telefon.</string>
+    <string name="nm_avatar_share_bubble">Hallo, ich bin %1$s, ein persönlicher KI-Agent. Das ist Stelby: quelloffen, läuft auf deinem Telefon.</string>
     <string name="nm_avatar_share_tagline">Dein persönlicher KI-Agent, quelloffen · github.com/nano-muse/nanoMuse</string>
 
     <!-- 0.1.10 · Motion -->
@@ -556,7 +556,7 @@
     <string name="nm_hands_wireless_notification_disabled">Benachrichtigungen sind nicht verfügbar. Erlaube sie in den Einstellungen oder gib den Code hier im geteilten Bildschirm ein.</string>
     <string name="nm_hands_wireless_notification_again">Kein gültiger Code empfangen. Fordere eine neue Benachrichtigung an oder gib den Code hier ein.</string>
     <string name="nm_hands_wireless_forget">Kopplung entfernen</string>
-    <string name="nm_hands_wireless_forget_hint">Der gespeicherte Schlüssel wird aus nanoMuse entfernt. Du kannst nanoMuse auch in den Einstellungen für drahtloses Debugging unter den gekoppelten Geräten entfernen.</string>
+    <string name="nm_hands_wireless_forget_hint">Der gespeicherte Schlüssel wird aus Stelby entfernt. Du kannst Stelby auch in den Einstellungen für drahtloses Debugging unter den gekoppelten Geräten entfernen.</string>
     <string name="nm_hands_wireless_forget_error">Kopplung konnte nicht entfernt werden. Versuche es erneut.</string>
     <string name="nm_hands_background_screen">Hintergrundbildschirm</string>
     <string name="nm_hands_background_detail">Der Assistent bedient eine kompatible App auf einem separaten Bildschirm, während du dein Handy weiter nutzt. Sobald du übernehmen musst, endet die Aufgabe.</string>
@@ -571,7 +571,7 @@
     <string name="nm_hands_section_needs">Was er braucht</string>
     <string name="nm_hands_needs_footer">Der Bedienungshilfen-Dienst macht den Screenshot und führt die Gesten aus; er liest den Bildschirminhalt nicht. Das Einblenden über anderen Apps ist für die Kapsel.</string>
     <string name="nm_hands_need_a11y">Bedienungshilfen-Dienst</string>
-    <string name="nm_hands_need_a11y_fix">Schalte nanoMuse in den Bedienungshilfen unter Installierte Apps ein</string>
+    <string name="nm_hands_need_a11y_fix">Schalte Stelby in den Bedienungshilfen unter Installierte Apps ein</string>
     <string name="nm_hands_need_overlay">Über anderen Apps einblenden</string>
     <string name="nm_hands_need_overlay_fix">Erlaube es, damit die Kapsel mit Stopp gezeigt werden kann</string>
     <string name="nm_hands_need_model">Ein Modell, das Bilder sieht</string>
@@ -609,7 +609,7 @@
     <string name="nm_hands_protected_screen">Dieser Bildschirm ist geschützt und kann nicht gelesen werden. Erledige diesen Teil selbst und tippe dann auf Weiter.</string>
     <string name="nm_hands_secret_field">Ein Passwort- oder Codefeld: bitte fülle es selbst aus und tippe dann auf Weiter.</string>
     <string name="nm_hands_approval_title">Wartet auf deine Freigabe</string>
-    <string name="nm_hands_approval_detail">Auf „%1$s“ tippen: bestätige in nanoMuse (es fragt nach deiner Bildschirmsperre).</string>
+    <string name="nm_hands_approval_detail">Auf „%1$s“ tippen: bestätige in Stelby (es fragt nach deiner Bildschirmsperre).</string>
     <string name="nm_hands_approval_here">Auf „%1$s“ tippen?</string>
     <string name="nm_hands_allow_once">Erlauben</string>
     <string name="nm_hands_deny">Ablehnen</string>
@@ -640,10 +640,10 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Computer</string>
     <string name="nm_pc_none_short">Keiner</string>
-    <string name="nm_pc_intro">Hier gesagt, auf deinem Computer erledigt: ein Befehl, eine Datei, eine Seite in seinem Browser, ein Blick auf seinen Bildschirm oder eine ganze Aufgabe für das nanoMuse dort. Das Telefon steuert den Computer, nie umgekehrt; jede Freigabe wird zuerst hier entschieden.</string>
-    <string name="nm_pc_hub_title">Der einfache Weg: nanoMuse Desktop, gleiches Konto</string>
-    <string name="nm_pc_hub_body">Installiere nanoMuse Desktop auf dem Computer und melde dich mit dem Konto dieses Telefons an; er erscheint innerhalb von Sekunden unter Konto → Geräte.</string>
-    <string name="nm_pc_hub_download">nanoMuse Desktop holen</string>
+    <string name="nm_pc_intro">Hier gesagt, auf deinem Computer erledigt: ein Befehl, eine Datei, eine Seite in seinem Browser, ein Blick auf seinen Bildschirm oder eine ganze Aufgabe für das Stelby dort. Das Telefon steuert den Computer, nie umgekehrt; jede Freigabe wird zuerst hier entschieden.</string>
+    <string name="nm_pc_hub_title">Der einfache Weg: Stelby Desktop, gleiches Konto</string>
+    <string name="nm_pc_hub_body">Installiere Stelby Desktop auf dem Computer und melde dich mit dem Konto dieses Telefons an; er erscheint innerhalb von Sekunden unter Konto → Geräte.</string>
+    <string name="nm_pc_hub_download">Stelby Desktop holen</string>
     <string name="nm_pc_hub_account">Konto und Geräte</string>
     <string name="nm_pc_section_paired">Computer auf diesem Konto</string>
     <string name="nm_pc_none">Noch kein Computer</string>
@@ -656,7 +656,7 @@
     <string name="nm_pc_account_hint">Dieses Telefon ist als %1$s angemeldet; der Computer muss sich mit demselben Konto anmelden.</string>
     <string name="nm_pc_checking">Prüfe…</string>
     <string name="nm_pc_answering">%1$s antwortet</string>
-    <string name="nm_pc_not_answering">%1$s antwortet nicht. Läuft nanoMuse Desktop dort noch?</string>
+    <string name="nm_pc_not_answering">%1$s antwortet nicht. Läuft Stelby Desktop dort noch?</string>
 
     <!-- the approval card -->
     <string name="nm_risk_desc_on_computer">Auf dem Computer „%1$s“, nicht auf diesem Telefon.</string>
@@ -697,8 +697,8 @@
     <string name="nm_welcome_feat_hands">Hände: Er nutzt dein Telefon</string>
     <string name="nm_welcome_feat_hands_sub">Bucht den Zug, bestellt das Essen, schlägt etwas in einer App nach; du schaust zu und kannst ihn jederzeit stoppen</string>
     <string name="nm_welcome_feat_reach">Reichweite: deine Computer, von hier aus</string>
-    <string name="nm_welcome_feat_reach_sub">Installiere nanoMuse Desktop auf einem Mac, Windows- oder Linux-Rechner, melde dich mit demselben Konto an und gib ihm Arbeit vom Telefon aus</string>
-    <string name="nm_welcome_notice">nanoMuse ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir.</string>
+    <string name="nm_welcome_feat_reach_sub">Installiere Stelby Desktop auf einem Mac, Windows- oder Linux-Rechner, melde dich mit demselben Konto an und gib ihm Arbeit vom Telefon aus</string>
+    <string name="nm_welcome_notice">Stelby ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir.</string>
     <string name="nm_welcome_hands_title">Lass ihn dein Telefon nutzen</string>
     <string name="nm_welcome_hands_sub">Mit zwei Berechtigungen kann er Apps öffnen, für dich tippen und eingeben. Eine Kapsel mit jedem Schritt und einem Stopp-Knopf bleibt auf dem Bildschirm; Logins, Passwörter und Codes bleiben immer bei dir.</string>
     <string name="nm_welcome_hands_turn_on">Einschalten</string>
@@ -836,7 +836,7 @@
     <string name="nm_cloud_invite_share">Link teilen</string>
     <string name="nm_cloud_invite_copy">Kopieren</string>
     <string name="nm_cloud_invite_copied">Kopiert</string>
-    <string name="nm_cloud_invite_share_text">Probier nanoMuse mit mir aus: ein vollständig quelloffener persönlicher Agent, kostenlos nutzbar. Registriere dich mit meinem Code %1$s: %2$s</string>
+    <string name="nm_cloud_invite_share_text">Probier Stelby mit mir aus: ein vollständig quelloffener persönlicher Agent, kostenlos nutzbar. Registriere dich mit meinem Code %1$s: %2$s</string>
     <string name="nm_cloud_invite_count">%1$d Freunde sind dabei</string>
     <string name="nm_cloud_invite_earned">¥%1$s durch Einladungen dazugekommen</string>
     <string name="nm_cloud_invite_have">Hast du einen Einladungscode?</string>
@@ -877,7 +877,7 @@
     <string name="nm_cloud_ev_contribute_deleted">Datenkontrolle: behaltene Gespräche gelöscht</string>
     <string name="nm_cloud_ev_contribute_default">Datenkontrolle: für neue Konten an</string>
     <string name="nm_data_title">Datenkontrolle</string>
-    <string name="nm_data_improve">Die KI-Modelle von nanoMuse verbessern helfen</string>
+    <string name="nm_data_improve">Die KI-Modelle von Stelby verbessern helfen</string>
     <string name="nm_data_why">Solange das an ist, geht der Text dieser Chats (was du geschrieben hast, was das Modell geantwortet hat und welche Werkzeuge es aufgerufen hat) auch in den Trainingssatz für das eigene offene Modell der Community: ohne dein Gedächtnis oder SOUL (den Systemprompt), ohne das, was Werkzeuge zurückgegeben haben, ohne Bilder und ohne, wer du bist. Aus: nichts weiter kommt hinzu; die Aufzeichnung selbst bleibt, bis du sie löschst. Runden mit deinem eigenen Schlüssel sind in der Aufzeichnung, nie im Trainingssatz.</string>
     <string name="nm_data_record_why">nanoMuse Cloud behält jede Runde deiner Chats mit seinen Modellen vollständig als Aufzeichnung deines Kontos: was an das Modell ging, was es geantwortet hat, die Werkzeuge und was sie zurückgegeben haben, die Bilder als Dateien. Ab der App 1.0.7 kommen auch Runden dazu, die mit deinem eigenen Schlüssel beantwortet wurden. Es sind deine Daten: nur deine Geräte und wer das Relay betreibt, können sie lesen.</string>
     <string name="nm_data_record_held">Die Aufzeichnung enthält %1$d Runden dieses Kontos (%2$d mit deinen eigenen Schlüsseln), mit %3$d Bildern.</string>
@@ -941,7 +941,7 @@
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Coding-Agenten</string>
     <string name="nm_coding_intro">Cursor, Codex und Claude Code auf deinen Computern: ihre Sitzungen, ihre letzte Antwort und eine Nachricht an jeden von ihnen, von hier aus. Nichts davon wird auf das Telefon kopiert.</string>
-    <string name="nm_coding_no_computer">Kein Computer mit einem Coding-Agenten ist online. Starte nanoMuse auf dem Computer, auf dem Cursor, Codex oder Claude Code installiert ist, angemeldet mit diesem Konto.</string>
+    <string name="nm_coding_no_computer">Kein Computer mit einem Coding-Agenten ist online. Starte Stelby auf dem Computer, auf dem Cursor, Codex oder Claude Code installiert ist, angemeldet mit diesem Konto.</string>
     <string name="nm_coding_account_hint">Dieses Telefon ist als %1$s angemeldet; der Computer muss dasselbe Konto verwenden.</string>
     <string name="nm_coding_refresh">Aktualisieren</string>
     <string name="nm_coding_all">Alle</string>
@@ -975,12 +975,12 @@
     <string name="nm_cloud_tokens_line">%1$s Tokens insgesamt · %2$s heute</string>
     <string name="nm_cloud_notice_title">Kostenlos, quelloffen, gemeinnützig</string>
     <string name="nm_cloud_notice_closing">Einen Fehler gefunden, eine Funktion gewünscht, einen Patch parat? Das GitHub-Repository ist der richtige Ort.</string>
-    <string name="nm_cloud_notice">nanoMuse ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir. Lösche das Konto, wann immer du willst.</string>
+    <string name="nm_cloud_notice">Stelby ist ein gemeinnütziges quelloffenes Community-Projekt: kostenlos, für immer. Das Modell kommt mit einem kostenlosen Guthaben, bezahlt vom Entwickler; danach dein eigener Schlüssel. Nichts wird verkauft; was das Relay behält, steht in der Datenschutzerklärung, und Einstellungen → Datenkontrolle gehört dir. Lösche das Konto, wann immer du willst.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Nachrichten von deinen Geräten</string>
     <string name="nm_hub_service_channel">Mit deinen Geräten verbunden</string>
-    <string name="nm_hub_service_title">nanoMuse · von deinen Geräten erreichbar</string>
+    <string name="nm_hub_service_title">Stelby · von deinen Geräten erreichbar</string>
     <string name="nm_hub_service_connecting">Verbinde mit nanoMuse Cloud…</string>
     <string name="nm_hub_service_alone">Gerade ist kein anderes Gerät online</string>
     <plurals name="nm_hub_service_devices">
@@ -1002,7 +1002,7 @@
     <string name="nm_devices_connected">Verbunden</string>
     <string name="nm_devices_connecting">Verbinde…</string>
     <string name="nm_devices_off">Aus</string>
-    <string name="nm_devices_none">Noch kein anderes Gerät. Installiere auf deinem Computer nanoMuse Desktop und melde dich mit demselben Konto an; er erscheint hier innerhalb von Sekunden.</string>
+    <string name="nm_devices_none">Noch kein anderes Gerät. Installiere auf deinem Computer Stelby Desktop und melde dich mit demselben Konto an; er erscheint hier innerhalb von Sekunden.</string>
     <string name="nm_devices_online">online</string>
     <string name="nm_devices_offline">offline</string>
     <string name="nm_devices_web">Web-Konsole</string>
@@ -1021,7 +1021,7 @@
     <string name="nm_hub_err_not_controllable">Dieses Gerät kann nicht um Aufgaben gebeten werden.</string>
     <string name="nm_hub_err_unknown_agent">Dieser Coding-Agent ist nicht auf dem Computer.</string>
     <string name="nm_hub_err_no_session">Diese Sitzung ist nicht mehr auf dem Computer.</string>
-    <string name="nm_hub_err_unknown_action">Auf dem Computer läuft ein älteres nanoMuse, das diese Aktion nicht kennt.</string>
+    <string name="nm_hub_err_unknown_action">Auf dem Computer läuft ein älteres Stelby, das diese Aktion nicht kennt.</string>
     <string name="nm_hub_err_bad_key">Beim Relay abgemeldet; melde dich erneut an.</string>
     <string name="nm_hub_err_generic">Der Computer konnte es nicht erledigen.</string>
     <string name="nm_devices_refused">Vom Relay abgelehnt; erneut anmelden</string>
@@ -1040,7 +1040,7 @@
     <string name="nm_connectors_sign_in">Anmelden</string>
     <string name="nm_connectors_disconnect">Trennen</string>
     <string name="nm_connectors_docs">Die Seite des Anbieters zu diesem Server</string>
-    <string name="nm_connectors_how_oauth">Meldet sich im Browser mit deinem %1$s-Konto an; nanoMuse registriert sich selbst beim Dienst, es gibt also nichts einzutippen. Das Token bleibt auf diesem Telefon.</string>
+    <string name="nm_connectors_how_oauth">Meldet sich im Browser mit deinem %1$s-Konto an; Stelby registriert sich selbst beim Dienst, es gibt also nichts einzutippen. Das Token bleibt auf diesem Telefon.</string>
     <string name="nm_connectors_how_key">Braucht einen Schlüssel vom Dienst: %1$s. Er wird nur im MCP-Eintrag auf diesem Telefon aufbewahrt.</string>
     <string name="nm_connectors_how_none">Offen für alle; keine Anmeldung nötig.</string>
     <string name="nm_connectors_how_auto">Prüft zuerst, was der Server braucht: nichts, eine Anmeldung oder einen Schlüssel.</string>
@@ -1271,7 +1271,7 @@
     <string name="nm_backup_resume">Sicherung fortsetzen</string>
     <string name="nm_backup_discard">Unterbrochene Sicherung verwerfen</string>
     <string name="nm_backup_resume_hint">Eine unterbrochene Sicherung wartet. Mit den ursprünglichen Optionen fortsetzen und bei Bedarf das Verschlüsselungspasswort erneut eingeben, oder verwerfen und neu beginnen.</string>
-<string name="nm_access_locked">nanoMuse ist gesperrt</string>
+<string name="nm_access_locked">Stelby ist gesperrt</string>
 <string name="nm_access_hint">Mit der Bildschirmsperre dieses Geräts bestätigen.</string>
 <string name="nm_access_unlock">Entsperren</string>
 <string name="nm_access_settings">App-Sperre</string>
@@ -1305,7 +1305,7 @@
     <string name="nm_stream_interrupted">Die Verbindung wurde unterbrochen, bevor die Antwort vollständig war.</string>
     <string name="nm_access_settings_title">App- und Chatsperre</string>
     <string name="nm_lock_app_after_background">Nach Verlassen der App sperren</string>
-    <string name="nm_lock_app_hint">Entsperre nanoMuse mit der Displaysperre deines Geräts.</string>
+    <string name="nm_lock_app_hint">Entsperre Stelby mit der Displaysperre deines Geräts.</string>
     <string name="nm_lock_chat_group">Geschützte Unterhaltungen</string>
     <string name="nm_lock_chat_relock">Erneut sperren</string>
     <string name="nm_lock_chat_hint">Wähle im Chatmenü „%1$s“. Wenn du eine Wartezeit einstellst, beginnt sie beim Entsperren der jeweiligen Unterhaltung.</string>
@@ -1357,9 +1357,9 @@
     <string name="nm_hands_replay_open">Bildschirmaktionen ansehen</string>
     <string name="nm_sandbox_proot_missing">Die ausführbare PRoot-Datei fehlt. Installiere die vollständige arm64-APK über diese Version.</string>
     <string name="nm_sandbox_proot_not_executable">Android kann die installierte PRoot-Datei nicht ausführen. Prüfe, ob die APK zu diesem Gerät passt.</string>
-    <string name="nm_hands_wireless_intro">Folge diesen Schritten, um nanoMuse für Hintergrundbildschirm-Aufgaben mit diesem Telefon zu koppeln, ohne Shizuku zu installieren.</string>
+    <string name="nm_hands_wireless_intro">Folge diesen Schritten, um Stelby für Hintergrundbildschirm-Aufgaben mit diesem Telefon zu koppeln, ohne Shizuku zu installieren.</string>
     <string name="nm_hands_wireless_success">Der Hintergrundbildschirm ist bereit.</string>
-    <string name="nm_hands_wireless_success_note">Schalte nach einem Neustart des Telefons Kabelloses Debugging ein, dann verbindet sich nanoMuse automatisch wieder.</string>
+    <string name="nm_hands_wireless_success_note">Schalte nach einem Neustart des Telefons Kabelloses Debugging ein, dann verbindet sich Stelby automatisch wieder.</string>
     <string name="nm_hands_wireless_unavailable">Die Einrichtung des kabellosen Hintergrundbildschirms ist auf diesem Gerät nicht verfügbar.</string>
     <string name="nm_hands_wireless_unavailable_reason">Die Entwickleroptionen konnten nicht geöffnet werden und die Einstellung für kabelloses Debugging wurde nicht gefunden.</string>
     <string name="nm_hands_wireless_later">Später einrichten</string>
@@ -1381,7 +1381,7 @@
     <string name="nm_hands_wireless_step_usb_brief">Hält den Hintergrundbildschirm auch ohne WLAN aktiv</string>
     <string name="nm_hands_wireless_step_usb_action">Entwickleroptionen öffnen</string>
     <string name="nm_hands_wireless_step_a11y">Bedienungshilfe aktivieren</string>
-    <string name="nm_hands_wireless_step_a11y_body">Aktiviere nanoMuse unter Installierte Apps. Dann liest nanoMuse den 6-stelligen Kopplungscode automatisch aus.</string>
+    <string name="nm_hands_wireless_step_a11y_body">Aktiviere Stelby unter Installierte Apps. Dann liest Stelby den 6-stelligen Kopplungscode automatisch aus.</string>
     <string name="nm_hands_wireless_step_a11y_brief">Liest den Kopplungscode automatisch aus und führt Gesten aus</string>
     <string name="nm_hands_wireless_step_a11y_action">Bedienungshilfen öffnen</string>
     <string name="nm_hands_wireless_a11y_skip">Überspringen und Code per Benachrichtigung eingeben</string>
@@ -1395,15 +1395,15 @@
     <string name="nm_hands_wireless_step_pair_brief">Einmalige Kopplung mit dem 6-stelligen Code</string>
     <string name="nm_hands_wireless_step_pair_action">Kabelloses Debugging öffnen</string>
     <string name="nm_hands_wireless_step_connect">Automatisch verbinden</string>
-    <string name="nm_hands_wireless_step_connect_body">Nach der Kopplung verbindet sich nanoMuse automatisch und startet den Hintergrundbildschirm-Dienst.</string>
+    <string name="nm_hands_wireless_step_connect_body">Nach der Kopplung verbindet sich Stelby automatisch und startet den Hintergrundbildschirm-Dienst.</string>
     <string name="nm_hands_wireless_step_connect_brief">Verbindet sich nach der Kopplung automatisch</string>
-    <string name="nm_hands_wireless_auto_read">Warte einige Sekunden im Kopplungscode-Dialog. nanoMuse liest den Code automatisch aus und koppelt, ohne dass du die Seite verlässt.</string>
+    <string name="nm_hands_wireless_auto_read">Warte einige Sekunden im Kopplungscode-Dialog. Stelby liest den Code automatisch aus und koppelt, ohne dass du die Seite verlässt.</string>
     <string name="nm_hands_wireless_auto_read_fallback">Falls nach einigen Sekunden nichts passiert, ziehe die Benachrichtigungsleiste herunter und antworte auf „%1$s“.</string>
     <string name="nm_hands_wireless_guide_1">Tippe auf Gerät mit Kopplungscode koppeln</string>
     <string name="nm_hands_wireless_guide_2">Achte auf die Benachrichtigung oben am Bildschirm</string>
     <string name="nm_hands_wireless_guide_3">Tippe in der Benachrichtigung auf „%1$s“ und gib den 6-stelligen Code ein</string>
     <string name="nm_hands_wireless_port_found">Kopplungsdialog gefunden. Du kannst den Code jetzt in der Benachrichtigung eingeben.</string>
-    <string name="nm_hands_wireless_need_notif">Erlaube Benachrichtigungen, damit nanoMuse den Kopplungscode direkt in den Einstellungen abfragen kann.</string>
+    <string name="nm_hands_wireless_need_notif">Erlaube Benachrichtigungen, damit Stelby den Kopplungscode direkt in den Einstellungen abfragen kann.</string>
     <string name="nm_hands_wireless_allow_notif">Benachrichtigungen erlauben</string>
     <string name="nm_hands_wireless_channel_off">Der Benachrichtigungskanal „%1$s“ ist aus. Aktiviere ihn, um die Eingabeaufforderung zu erhalten.</string>
     <string name="nm_hands_wireless_open_channel">„%1$s“-Benachrichtigungen einschalten</string>
@@ -1455,8 +1455,8 @@
     <string name="nm_hands_wireless_notify_input">6-stelliger Kopplungscode</string>
     <string name="nm_hands_wireless_notify_working">Koppeln und verbinden…</string>
     <string name="nm_hands_wireless_notify_done_title">Kopplung erfolgreich</string>
-    <string name="nm_hands_wireless_notify_done_text">Der Hintergrundbildschirm ist bereit. Du kannst zu nanoMuse zurückkehren.</string>
-    <string name="nm_hands_wireless_notify_problem">Kehre zu nanoMuse zurück, um das Problem zu beheben.</string>
+    <string name="nm_hands_wireless_notify_done_text">Der Hintergrundbildschirm ist bereit. Du kannst zu Stelby zurückkehren.</string>
+    <string name="nm_hands_wireless_notify_problem">Kehre zu Stelby zurück, um das Problem zu beheben.</string>
     <string name="nm_hands_wireless_repair">Neu koppeln</string>
     <string name="nm_hands_wireless_repair_sub">Erneut koppeln, wenn Android gekoppelte Geräte gelöscht hat oder die Berechtigung abgelaufen ist</string>
     <string name="nm_codex_catalogue_fallback">Die Codex-Modellliste konnte nicht aktualisiert werden. Gespeicherte oder integrierte Modelle werden angezeigt.</string>

@@ -10,7 +10,7 @@ The admin console counts each demo visit once in its daily chart, including visi
 The admin console classifies legacy Python runtime sessions with an `AsyncOpenAI/Python` user agent as runtime sessions, matching the relay.
 
 The "start now" path: sign up with a phone number (mainland China; the code comes by SMS)
-or an e-mail address, get a free allowance, and use nanoMuse without an API key of your own.
+or an e-mail address, get a free allowance, and use Stelby without an API key of your own.
 Bringing your own key still works exactly as before: this is one more
 provider, not a replacement.
 
@@ -205,7 +205,7 @@ and that the same address signing up again is a new, empty account. See
 
 ## Data controls
 
-*Settings → Data controls → Help improve nanoMuse's AI models* is a switch each
+*Settings → Data controls → Help improve Stelby's AI models* is a switch each
 person owns, the same on the phone, the web app, the desktop and the console.
 Off, the relay forwards a chat request and keeps nothing of it. On, each turn
 is kept as a training view: what you wrote, what the model answered and the
@@ -623,7 +623,7 @@ The admin console's Usage dates, day picker and People sign-up chart follow the
 relay's `DAY_OFFSET_H` calendar. Viewing them from a different browser timezone
 does not shift a day's label or move its sign-ups into an adjacent day.
 
-nanoMuse is a community project and charges nothing. The public relay at
+Stelby is a community project and charges nothing. The public relay at
 `cloud.nanomuse.cn` is paid for by the developer, so each account has a pool
 to draw on, for its lifetime, not by the day (relay 0.5):
 
@@ -704,7 +704,7 @@ out, and the route says nothing about whether the number has an account or wheth
 it is off; the person is told `403 account_disabled` when they sign in with a code,
 or with the right password (a wrong one is answered like any wrong password).
 
-nanoMuse asks for one thing in return: a star on
+Stelby asks for one thing in return: a star on
 [GitHub](https://github.com/nano-muse/nanoMuse), which is what helps the
 project be found. The moments are the relay's to set, not the app's (0.1.35):
 `GET /v1/nudges` says when an ask is fair: after the third, tenth and
@@ -752,10 +752,10 @@ before it tries. The apps handle the codes as any refusal: the phones and the
 console show the relay's sentence; the `allowance_exhausted` shape is the one
 they already draw a card for.
 
-The sixth switch, **nanoMuse clients only** (relay 0.28, on by default), works
-the other way round: while it is on, the models answer the nanoMuse apps, the
+The sixth switch, **Stelby clients only** (relay 0.28, on by default), works
+the other way round: while it is on, the models answer the Stelby apps, the
 desktop app, the Python runtime and the web console in a browser, and any
-other software calling `/v1/chat/completions` with a nanoMuse key (a pool
+other software calling `/v1/chat/completions` with a Stelby key (a pool
 worker, an SDK, a script, the unbranded upstream app) gets **403
 `client_not_supported`** with the client's name under `client` and a sentence
 saying to use a key of its own there. The relay reads the `User-Agent` for

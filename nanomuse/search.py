@@ -87,7 +87,7 @@ TIMEOUT = 20.0
 YOU_USER_AGENT = "youdotcom-integration/nano-muse-nanomuse"
 PARALLEL_MCP_URL = "https://search.parallel.ai/mcp"
 # Keenable's keyless endpoint wants the calling app's name; it goes on every Keenable request.
-KEENABLE_TITLE = "nanoMuse"
+KEENABLE_TITLE = "Stelby"
 MCP_PROTOCOL_VERSION = "2025-06-18"
 
 
@@ -203,7 +203,7 @@ class WebSearchProvider:
                 query, max_results, region
             ), f"{self.label} failed ({reason}); results from DuckDuckGo"
 
-    async def probe(self, query: str = "nanoMuse personal agent") -> dict[str, Any]:
+    async def probe(self, query: str = "Stelby personal agent") -> dict[str, Any]:
         """One search against the configured provider, no fallback — for the test button."""
         loop = asyncio.get_running_loop()
         started = loop.time()
@@ -332,7 +332,7 @@ class WebSearchProvider:
                 params=params,
                 headers={
                     "Accept": "application/json",
-                    "User-Agent": "nanoMuse",
+                    "User-Agent": "Stelby",
                     "X-Api-Key": self.api_key(),
                 },
             )
@@ -490,7 +490,7 @@ class WebSearchProvider:
                 headers={
                     "Accept": "application/json",
                     "Authorization": f"Bearer {api_key}",
-                    "User-Agent": "nanoMuse",
+                    "User-Agent": "Stelby",
                 },
             )
         if resp.status_code == 402:

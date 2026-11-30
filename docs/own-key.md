@@ -1,10 +1,10 @@
 # Bring your own key
 
 
-nanoMuse is free and non-profit. The model behind it costs money, and the
+Stelby is free and non-profit. The model behind it costs money, and the
 developer pays for a starting allowance per account (the app shows the relay's
 current figures). When it is gone, there are two ways on that need nothing
-from nanoMuse: a key of your own at a model provider, or a plan you already
+from Stelby: a key of your own at a model provider, or a plan you already
 pay for (ChatGPT, Claude, Kimi) signed in from the app.
 
 Every client reads the same list of providers, with what each one covers:
@@ -14,7 +14,7 @@ configured provider covers is simply not offered, with one sentence saying
 which providers would; nothing breaks.
 
 Your sign-in, your invite code and your devices are not affected: the account
-stays, only the model provider changes. Nothing you say passes through nanoMuse
+stays, only the model provider changes. Nothing you say passes through Stelby
 Cloud once your own key or plan is in use.
 
 ## Where you are decides who comes first
@@ -74,7 +74,7 @@ short videos.
 | LLMTR | ● | | | | outside mainland China | [llmtr.com](https://llmtr.com/dashboard/keys) |
 | Ollama / LM Studio / vLLM (on your machine) | ● | | | | both | no key |
 
-Only Bailian has a dot under *Clips* because nanoMuse's clip generation speaks
+Only Bailian has a dot under *Clips* because Stelby's clip generation speaks
 Bailian's video API; the other vendors' video models sit behind their own task
 APIs, not wired this round. Under *Pictures*, OpenRouter goes through its
 Image API with models such as `openai/gpt-image-2`; Gemini uses
@@ -88,7 +88,7 @@ there, checked against each vendor's documentation in October 2026.
 ## Making a key
 
 The same three steps everywhere: sign up → create an API key in the console →
-paste it into nanoMuse. **The key is for nanoMuse only; never send it to anyone
+paste it into Stelby. **The key is for Stelby only; never send it to anyone
 or paste it into a chat.**
 
 - **Alibaba Cloud Bailian.** Sign in to [bailian.console.aliyun.com](https://bailian.console.aliyun.com/) with an Alibaba Cloud account (identity verification is required), accept *Enable Model Studio* on first entry, then create a key on the [API-KEY page](https://bailian.console.aliyun.com/?apiKey=1); it starts with `sk-`. A new account comes with free tokens for a while. Set a usage alert in the console.
@@ -100,7 +100,7 @@ or paste it into a chat.**
 - **MiniMax.** Mainland edition at [platform.minimaxi.com](https://platform.minimaxi.com/user-center/basic-information/interface-key), base URL `https://api.minimaxi.com/v1`; the global base URL is `https://api.minimax.io/v1`.
 - **OpenRouter.** Sign in at [openrouter.ai](https://openrouter.ai/) with Google, GitHub or an e-mail address, add credit under *Credits*, create a key under *Keys*; it starts with `sk-or-v1-`. *Settings → Limits* puts a monthly cap on a key.
 - **OpenAI.** [platform.openai.com](https://platform.openai.com/api-keys), base URL `https://api.openai.com/v1`.
-- **Anthropic.** [platform.claude.com](https://platform.claude.com/settings/keys). nanoMuse speaks Anthropic's own API; no compatibility layer is needed.
+- **Anthropic.** [platform.claude.com](https://platform.claude.com/settings/keys). Stelby speaks Anthropic's own API; no compatibility layer is needed.
 - **Google Gemini.** [aistudio.google.com/apikey](https://aistudio.google.com/apikey), base URL `https://generativelanguage.googleapis.com/v1beta/openai`.
 - **xAI, Groq, Mistral.** A key from each console; base URLs `https://api.x.ai/v1`, `https://api.groq.com/openai/v1`, `https://api.mistral.ai/v1`.
 - **OpenCode Zen.** A key from [opencode.ai/auth](https://opencode.ai/auth); pay per request from a balance, a few models are free. Base URL `https://opencode.ai/zen/v1`. Only the models on the OpenAI shape are reached, so chat and no hands: the vision model OpenCode lists, `deepseek-v4-flash-vision-exp`, is an id DeepSeek has retired on its own platform. OpenCode publishes no plan sign-in, only a key, so there is nothing to sign in with here.
@@ -116,7 +116,7 @@ or paste it into a chat.**
 - **Synap.** A key from [synap402.com/account.html#keys](https://synap402.com/account.html#keys); pay as you go, for open-weight models (Qwen3 Coder, Qwen3.5, GLM, DeepSeek V4, gpt-oss, Gemma and others), with per-token prices in the public `https://synap402.com/v1/models` list ([current prices](https://synap402.com/pricing.html)). Base URL `https://synap402.com/v1`. The default model is `qwen3-coder-30b`; any id from that list can be set instead. Chat only here, on the OpenAI shape.
 - **LLMTR.** A key from [llmtr.com/dashboard/keys](https://llmtr.com/dashboard/keys); prepaid, and one key reaches models from several labs. Base URL `https://llmtr.com/v1`. Model ids carry the vendor's name, as `https://llmtr.com/v1/models` lists them (public, no key needed); the default model is `qwen/qwen3.8-flash`, and any id from that list can be set instead. Chat only here, on the OpenAI shape.
 
-**Paste it into nanoMuse.**
+**Paste it into Stelby.**
 
 - Phone: *Set it up* on the allowance card opens the provider form pre-filled; or *Settings → Providers → Add*, pick the provider, paste the key, save.
 - Desktop: *Set it up* on the allowance card opens *Settings → nanoMuse Cloud* at the provider's row; or paste the key on that provider's row under *Ways on* there. The address is already filled in.
@@ -159,7 +159,7 @@ that has not been written to yet takes the pick as well: the main chat right
 after a sign-in (the account starts with an empty one), or a new chat you
 opened and left. So what the Chat row names is what answers the next message
 you send, in the main chat and in a new one, whichever source you came from:
-a plan you signed in with (ChatGPT, Claude, Kimi), a key of yours or nanoMuse
+a plan you signed in with (ChatGPT, Claude, Kimi), a key of yours or Stelby
 Cloud; a sign-in never steps in front of a pick. The same
 on the phones and the desktop. A group of yours picked in a chat's own picker
 (a row of the `•••` menu, or a model under it) becomes the default as it is,
@@ -231,7 +231,7 @@ endpoint. A key saved before this build gets the control at the next start.
 **Switching nanoMuse Cloud off.** While signed in, the Models page has one
 switch, *Use nanoMuse Cloud models*. Off, the Cloud leaves the pickers and the
 automatic order, no side call (a chat's title, memory or the hands)
-runs on it, and the only thing that spends your allowance is the *Use nanoMuse
+runs on it, and the only thing that spends your allowance is the *Use Stelby
 Cloud this time* button, each time you tap it. You stay signed in: sync, your
 devices and the account page keep working. The Cloud provider cannot be deleted
 the way one of yours can (deleting it was the same as signing out); signing out
@@ -353,7 +353,7 @@ Anything that speaks the OpenAI API works; choose *Custom*:
 | API key | the key made in the provider's console (a local server may leave it empty) |
 | Model | pick from the list after saving; if the endpoint does not list its models, the form asks for their ids (comma-separated) and saves with those |
 
-What a custom endpoint covers is yours to say: nanoMuse takes it for chat, and
+What a custom endpoint covers is yours to say: Stelby takes it for chat, and
 the hands, picture and clip models count once their ids are filled in.
 
 **Several at once.** On the desktop app and in the web console the custom

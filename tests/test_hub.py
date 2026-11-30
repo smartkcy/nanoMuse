@@ -686,7 +686,7 @@ def hub_server(
     async def fake_models(self: CloudClient) -> list[dict[str, Any]]:
         return [{"id": "qwen3.8-27b"}, {"id": "other"}]
 
-    def fake_notify(text: str, title: str = "nanoMuse") -> dict[str, Any]:
+    def fake_notify(text: str, title: str = "Stelby") -> dict[str, Any]:
         assert text and title
         return {"ok": True, "shown": True}
 
@@ -885,7 +885,7 @@ def test_hosted_sign_in_does_not_reload_an_unrelated_model(
 def test_hosted_runtime_starts_signed_in_from_the_environment(
     settings: Settings, relay: FakeRelay, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """nanoMuse Web: the gateway hands the container the account key; the runtime comes up
+    """Stelby Web: the gateway hands the container the account key; the runtime comes up
     signed in, on the hub under the given name, with the relay as its model and no first run."""
     settings.server.token = "secret-token"
     settings.cloud.base_url = relay.base_url
