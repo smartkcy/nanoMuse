@@ -1,108 +1,32 @@
-name: Private server clients
+name: abei iOS local source build
 
 on:
   push:
     branches: [codex/private-client-build-20261130]
     paths:
       - .github/workflows/private-client-build.yml
-      - scripts/private-clients/**
+      - scripts/private-clients/restore-ios-source.py
   workflow_dispatch:
-    inputs:
-      platform:
-        description: Build both platforms or retry one platform
-        type: choice
-        options: [all, windows, ios]
-        default: all
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: private-clients-${{ github.ref }}-${{ inputs.platform || 'windows' }}
+  group: abei-private-ios
   cancel-in-progress: false
 
 env:
   PRIVATE_RELAY_URL: ${{ vars.NANOMUSE_PRIVATE_RELAY }}
 
 jobs:
-  windows:
-    if: inputs.platform != 'ios'
-    runs-on: windows-latest
-    timeout-minutes: 100
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: 22
-      - name: Build and check the original plugin
-        shell: bash
-        working-directory: harness/dsh-nanomuse
-        run: |
-          npm install --global pnpm@11.29.0
-          pnpm install --frozen-lockfile
-          pnpm build
-          pnpm typecheck
-          pnpm test
-      - name: Check the original desktop shell
-        shell: bash
-        working-directory: harness/desktop
-        run: |
-          npm ci
-          npm run typecheck
-          npm test
-      - name: Apply private build settings
-        shell: bash
-        run: python scripts/private-clients/prepare.py --platform windows --relay-url "$PRIVATE_RELAY_URL" --manifest build/private-windows-manifest.json
-      - name: Rebuild the configured plugin
-        shell: bash
-        working-directory: harness/dsh-nanomuse
-        run: |
-          pnpm build
-          pnpm typecheck
-      - name: Check the configured desktop shell before packaging
-        shell: bash
-        working-directory: harness/desktop
-        run: npm run typecheck
-      - name: Stage the locally built plugin and harness
-        shell: bash
-        working-directory: harness/desktop
-        run: |
-          node scripts/prepare-dsh.mjs
-          node scripts/check-hooks.mjs
-      - name: Package and check the Windows runtime
-        shell: bash
-        run: |
-          python -m pip install -e ".[hands]" pyinstaller
-          python scripts/desktop-app/build-runtime.py --check --target harness/desktop/runtime
-      - name: Build the Windows installer
-        shell: bash
-        working-directory: harness/desktop
-        run: npm run dist
-      - name: Collect checksums
-        shell: pwsh
-        run: |
-          $installer = Get-ChildItem harness/desktop/dist/*-win-x64.exe | Select-Object -First 1
-          if (-not $installer) { throw 'Windows installer missing' }
-          Get-FileHash $installer.FullName -Algorithm SHA256 | ConvertTo-Json | Set-Content -Encoding utf8 build/windows-sha256.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: private-windows-installer
-          path: |
-            harness/desktop/dist/*-win-x64.exe
-            build/private-windows-manifest.json
-            build/windows-sha256.json
-          retention-days: 14
-          if-no-files-found: error
-
   ios:
-    if: github.event_name == 'workflow_dispatch' && inputs.platform != 'windows'
     runs-on: macos-26
     timeout-minutes: 150
     env:
       GO_VERSION: '1.25'
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: abei-ios-source-20261130-230742
+      SOURCE_SHA256: aa5034d037423640cbd28f2583ddc240480f35f79c487bc6f74516fed586e45a
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -117,6 +41,10 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: android/deps/rclone-mobile/go.sum
+      - name: Restore the verified local iOS source snapshot
+        run: |
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" --pattern abei-ios-source.tar.gz --dir build/source
+          python scripts/private-clients/restore-ios-source.py build/source/abei-ios-source.tar.gz "$SOURCE_SHA256"
       - name: Apply private build settings
         run: python scripts/private-clients/prepare.py --platform ios --relay-url "$PRIVATE_RELAY_URL" --manifest build/private-ios-manifest.json
       - name: Native build tools
@@ -156,6 +84,10 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= \
             -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee build/xcodebuild-private.log
           grep -q '\*\* BUILD SUCCEEDED \*\*' build/xcodebuild-private.log
+          if grep -E '/NanoMuse/[^:]+:[0-9]+:[0-9]+: warning:' build/xcodebuild-private.log; then
+            echo 'Native application warnings must be resolved before delivery.'
+            exit 1
+          fi
       - name: Package an unsigned IPA
         run: |
           set -euo pipefail
@@ -163,8 +95,8 @@ jobs:
           test -d "$APP"
           mkdir -p build/ipa/Payload
           ditto "$APP" build/ipa/Payload/Minis.app
-          ditto -c -k --keepParent build/ipa/Payload build/nanoMuse-private-unsigned.ipa
-          shasum -a 256 build/nanoMuse-private-unsigned.ipa > build/ios-sha256.txt
+          ditto -c -k --keepParent build/ipa/Payload build/abei-private-unsigned.ipa
+          shasum -a 256 build/abei-private-unsigned.ipa > build/ios-sha256.txt
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
           file "$APP/Minis"
@@ -173,8 +105,9 @@ jobs:
         with:
           name: private-ios-unsigned-ipa
           path: |
-            build/nanoMuse-private-unsigned.ipa
+            build/abei-private-unsigned.ipa
             build/private-ios-manifest.json
+            build/ios-source-manifest.json
             build/ios-sha256.txt
             android/src/ios/build/xcodebuild-private.log
           retention-days: 14
