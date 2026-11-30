@@ -1,0 +1,62 @@
+name: Private client installer delivery
+
+on:
+  push:
+    branches: [codex/private-client-build-20261130]
+    paths: [.github/workflows/private-client-delivery.yml]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRIVATE_RELAY_URL: ${{ vars.NANOMUSE_PRIVATE_RELAY }}
+      DELIVERY_TAG: private-clients-20261130-865354f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download the successful platform artifacts
+        run: |
+          gh run download 46384114285 --repo "$GITHUB_REPOSITORY" --name private-windows-installer --dir build/windows-artifact
+          gh run download 46382445852 --repo "$GITHUB_REPOSITORY" --name private-ios-unsigned-ipa --dir build/ios-artifact
+      - name: Verify and collect the exact source-built files
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path('build')
+          output = root / 'private-delivery'
+          output.mkdir()
+          for platform, pattern, target in [
+              ('windows', '*-win-x64.exe', 'nanoMuse-1.0.10-private-win-x64.exe'),
+              ('ios', 'nanoMuse-private-unsigned.ipa', 'nanoMuse-1.0.10-private-unsigned.ipa'),
+          ]:
+              source = root / (platform + '-artifact')
+              files = list(source.rglob(pattern))
+              manifests = list(source.rglob('private-' + platform + '-manifest.json'))
+              if len(files) != 1 or len(manifests) != 1:
+                  raise SystemExit('Expected one installer and one source manifest')
+              manifest = json.loads(manifests[0].read_text(encoding='utf-8-sig'))
+              if manifest['relay_url'] != os.environ['PRIVATE_RELAY_URL'] or manifest['credentials_embedded']:
+                  raise SystemExit('Private build settings did not match')
+              digest = hashlib.sha256(files[0].read_bytes()).hexdigest()
+              if platform == 'windows':
+                  check = json.loads(next(source.rglob('windows-sha256.json')).read_text(encoding='utf-8-sig'))['Hash'].lower()
+              else:
+                  check = next(source.rglob('ios-sha256.txt')).read_text().split()[0].lower()
+              if check != digest:
+                  raise SystemExit('Installer checksum mismatch')
+              shutil.copy2(files[0], output / target)
+              shutil.copy2(manifests[0], output / manifests[0].name)
+              (output / (platform + '-sha256.txt')).write_text(digest + '  ' + target + '\n')
+          PY
+      - name: Save a draft delivery for the repository owner
+        run: |
+          gh release create "$DELIVERY_TAG" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+            --title 'nanoMuse private server test installers' \
+            --notes 'Source-built Windows installer and unsigned iPhone IPA. The IPA requires personal signing before installation. Each installer has a source manifest and checksum.'
+          gh release upload "$DELIVERY_TAG" --repo "$GITHUB_REPOSITORY" build/private-delivery/*
