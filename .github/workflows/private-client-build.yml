@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: private-clients-${{ github.ref }}
+  group: private-clients-${{ github.ref }}-${{ inputs.platform || 'windows' }}
   cancel-in-progress: false
 
 env:
