@@ -645,18 +645,15 @@ private fun PermissionRow(icon: ImageVector, title: String, subtitle: String, ok
     }
 }
 
-/** The notice: a title line (tapping it opens the full notice on the site) and a paragraph, on the grey pill fill so it reads as a card. */
+/** 展示当前应用说明；保留卡片内容，移除已删除的上游说明链接引用。 */
 @Composable
 private fun NoticeCard(title: String, body: String) {
-    val context = LocalContext.current
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MuseTones.fill,
-        modifier = Modifier.fillMaxWidth().clickable {
-            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(io.github.nanomuse.ui.cloud.NOTICE_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        },
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(title, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, color = onSurface)
