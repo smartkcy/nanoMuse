@@ -83,6 +83,7 @@ jobs:
           python -m pip install -e ".[hands]" pyinstaller
           python scripts/desktop-app/build-runtime.py --check --target harness/desktop/runtime
       - name: Build the Windows installer
+        id: installer
         shell: bash
         working-directory: harness/desktop
         run: npm run dist
@@ -99,14 +100,17 @@ jobs:
           for mood in idle working waiting happy; do
             grep -Eq "dsh-nanomuse[/\\\\]assets[/\\\\]dragon-$mood\.mp4" nsis-check/list.txt || exit 1
           done
-          grep -Fq "$PRIVATE_RELAY_URL" dist/win-unpacked/resources/dsh/node_modules/dsh-nanomuse/lib/cloud.js
+          grep -RFq "$PRIVATE_RELAY_URL" dist/win-unpacked/resources/dsh/node_modules/dsh-nanomuse/lib
+          grep -Fq "$PRIVATE_RELAY_URL" dist/win-unpacked/resources/dsh/node_modules/dsh-nanomuse/cordis.patch.yml
       - name: Collect checksums
+        if: always() && steps.installer.outcome == 'success'
         shell: pwsh
         run: |
           $installer = Get-ChildItem harness/desktop/dist/abei-*-win-x64.exe | Select-Object -First 1
           if (-not $installer) { throw 'Windows installer missing' }
           Get-FileHash $installer.FullName -Algorithm SHA256 | ConvertTo-Json | Set-Content -Encoding utf8 build/windows-sha256.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && steps.installer.outcome == 'success'
         with:
           name: abei-private-windows-installer
           path: |
