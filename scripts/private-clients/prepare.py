@@ -45,7 +45,7 @@ def replace_expected(path: Path, old: str, new: str, count: int) -> None:
 def main() -> None:
     """按平台生成私人构建设置和可追溯清单，不处理任何登录凭据。"""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--platform", choices=("windows", "ios"), required=True)
+    parser.add_argument("--platform", choices=("windows", "ios", "android"), required=True)
     parser.add_argument("--relay-url", required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true")
@@ -55,6 +55,22 @@ def main() -> None:
     replacements: list[tuple[str, str, str, int]]
     if args.platform == "ios":
         replacements = [("android/src/ios/NanoMuse/NanoMuseCloud.swift", OFFICIAL_URL, origin, 1)]
+    elif args.platform == "android":
+        # 登录中继与媒体凭据白名单必须使用同一个私服，避免媒体请求漏带登录信息。
+        replacements = [
+            (
+                "android/src/android/app/src/main/java/io/github/nanomuse/cloud/NanoMuseCloud.kt",
+                OFFICIAL_URL,
+                origin,
+                1,
+            ),
+            (
+                "android/src/android/app/src/main/java/io/github/nanomuse/media/MediaModels.kt",
+                OFFICIAL_HOST,
+                host,
+                1,
+            ),
+        ]
     else:
         replacements = [
             ("harness/dsh-nanomuse/cordis.patch.yml", OFFICIAL_URL, origin, 1),

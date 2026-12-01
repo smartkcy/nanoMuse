@@ -1,0 +1,207 @@
+name: abei APK and Windows installer
+
+on:
+  push:
+    branches: [codex/abei-apk-exe-20261201]
+    paths:
+      - .github/workflows/abei-apk-exe.yml
+      - scripts/private-clients/prepare.py
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Build both packages or retry one platform
+        type: choice
+        options: [all, windows, android]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abei-packages-${{ github.ref }}-${{ inputs.platform || 'all' }}
+  cancel-in-progress: false
+
+env:
+  PRIVATE_RELAY_URL: ${{ vars.NANOMUSE_PRIVATE_RELAY }}
+
+jobs:
+  windows:
+    if: inputs.platform != 'android'
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - name: Build and check the original plugin
+        shell: bash
+        working-directory: harness/dsh-nanomuse
+        run: |
+          npm install --global pnpm@11.29.0
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm typecheck
+          pnpm test
+      - name: Check the original desktop shell
+        shell: bash
+        working-directory: harness/desktop
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+      # 静态资源不随源码提交；打包时重新生成，防止安装包携带旧品牌网页。
+      - name: Build and check the current web app
+        shell: bash
+        working-directory: web
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Apply private build settings
+        shell: bash
+        run: python scripts/private-clients/prepare.py --platform windows --relay-url "$PRIVATE_RELAY_URL" --manifest build/private-windows-manifest.json
+      - name: Rebuild the configured plugin
+        shell: bash
+        working-directory: harness/dsh-nanomuse
+        run: |
+          pnpm build
+          pnpm typecheck
+      - name: Check and stage the configured desktop shell
+        shell: bash
+        working-directory: harness/desktop
+        run: |
+          npm run typecheck
+          node scripts/prepare-dsh.mjs
+          node scripts/check-hooks.mjs
+      - name: Package and check the Windows runtime
+        shell: bash
+        run: |
+          python -m pip install -e ".[hands]" pyinstaller
+          python scripts/desktop-app/build-runtime.py --check --target harness/desktop/runtime
+      - name: Build the Windows installer
+        shell: bash
+        working-directory: harness/desktop
+        run: npm run dist
+      - name: Boot the packaged harness in an isolated profile
+        shell: bash
+        working-directory: harness/desktop
+        run: node scripts/smoke.mjs --app dist/win-unpacked
+      - name: Verify installer payload and private relay
+        shell: bash
+        working-directory: harness/desktop
+        run: |
+          7z e -y -r -onsis-check dist/*.exe app-64.7z > /dev/null
+          7z l nsis-check/app-64.7z > nsis-check/list.txt
+          for mood in idle working waiting happy; do
+            grep -Eq "dsh-nanomuse[/\\\\]assets[/\\\\]dragon-$mood\.mp4" nsis-check/list.txt || exit 1
+          done
+          grep -Fq "$PRIVATE_RELAY_URL" dist/win-unpacked/resources/dsh/node_modules/dsh-nanomuse/lib/cloud.js
+      - name: Collect checksums
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem harness/desktop/dist/abei-*-win-x64.exe | Select-Object -First 1
+          if (-not $installer) { throw 'Windows installer missing' }
+          Get-FileHash $installer.FullName -Algorithm SHA256 | ConvertTo-Json | Set-Content -Encoding utf8 build/windows-sha256.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: abei-private-windows-installer
+          path: |
+            harness/desktop/dist/abei-*-win-x64.exe
+            build/private-windows-manifest.json
+            build/windows-sha256.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+  android:
+    if: inputs.platform != 'windows'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      NDK_VERSION: 27.2.12479018
+      GOTOOLCHAIN: auto
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.26'
+          cache-dependency-path: android/deps/rclone-mobile/go.sum
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          packages: platforms;android-36 build-tools;35.0.0 cmake;3.22.1 ndk;${{ env.NDK_VERSION }}
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+      - name: Test the shared mobile HTTPS reader
+        working-directory: android/deps/rclone-mobile
+        run: go test -mod=readonly ./publicwatch
+      - name: Identify native dependency inputs
+        id: native
+        run: echo "rev=$(git rev-parse HEAD:android/deps/proot)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: native-cache
+        with:
+          path: |
+            android/src/android/app/libs/rclone.aar
+            android/src/android/app/src/main/assets/proot-aarch64
+            android/src/android/app/src/main/assets/alpine-minirootfs.tar.gz
+            android/src/android/app/src/main/jniLibs/arm64-v8a/libproot.so
+          key: android-native-${{ runner.os }}-${{ env.NDK_VERSION }}-${{ steps.native.outputs.rev }}-${{ hashFiles('scripts/android/*.sh', 'scripts/android/native_alignment.py', 'android/deps/*.sh', 'android/scripts/prepare_android_sandbox.sh', 'android/deps/rclone-mobile/**') }}
+      - name: Build proot, Alpine and rclone from source
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
+          export GOROOT="$(go env GOROOT)" GOPATH="$(go env GOPATH)"
+          export PATH="$GOPATH/bin:$PATH"
+          bash scripts/android/build-natives.sh
+      # 先保存原生依赖；后续 Gradle 重试不必重复构建 Go 和 PRoot。
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            android/src/android/app/libs/rclone.aar
+            android/src/android/app/src/main/assets/proot-aarch64
+            android/src/android/app/src/main/assets/alpine-minirootfs.tar.gz
+            android/src/android/app/src/main/jniLibs/arm64-v8a/libproot.so
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Check Android tests against the source defaults
+        working-directory: android/src/android
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
+          ./gradlew :app:testDebugUnitTest --tests 'io.github.nanomuse.*' \
+            --tests 'com.openminis.app.provider.*' --tests 'com.openminis.app.sandbox.*' \
+            :app:compileDebugAndroidTestKotlin --console=plain --no-daemon
+      - name: Apply private Android settings
+        run: python3 scripts/private-clients/prepare.py --platform android --relay-url "$PRIVATE_RELAY_URL" --manifest build/private-android-manifest.json
+      - name: Build the release APK
+        working-directory: android/src/android
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
+          ./gradlew :app:assembleRelease --console=plain --no-daemon
+      - name: Inspect APK metadata, alignment and checksum
+        run: |
+          APK=android/src/android/app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" > build/android-badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          sha256sum "$APK" > build/android-sha256.txt
+          cat build/android-badging.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: abei-private-android-apk
+          path: |
+            android/src/android/app/build/outputs/apk/release/app-release.apk
+            build/private-android-manifest.json
+            build/android-badging.txt
+            build/android-sha256.txt
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
