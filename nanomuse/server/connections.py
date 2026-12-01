@@ -514,17 +514,33 @@ class Connections:
     # ------------------------------------------------------------------ view
     CLOUD_PRESET = "nanomuse_cloud"
 
+    def _require_cloud_sign_in(self, current: dict[str, Any], patch: dict[str, Any]) -> None:
+        """保存官方模型选择前校验账号；清除配置或关闭能力仍允许在未登录时执行。"""
+        if not any(
+            patch.get(key) not in (None, "")
+            for key in ("provider", "model", "base_url", "api_key", "endpoint")
+        ):
+            return
+        effective = {**current, **{key: value for key, value in patch.items() if value is not None}}
+        official = (
+            effective.get("api_key") == "{{vault:NANOMUSE_CLOUD_KEY}}"
+            or effective.get("provider") == self.CLOUD_PRESET
+        )
+        hub = getattr(self.svc, "hub", None)
+        if official and (hub is None or not hub.signed_in):
+            raise ValueError("Sign in to Official model source first.")
+
     def _providers(self) -> dict[str, dict[str, Any]]:
-        """The catalogue, plus nanoMuse Cloud as a provider of its own while the account is
+        """The catalogue, plus Official model source as a provider of its own while the account is
         signed in: the account's chat models, no key to paste (the account key is the key),
-        so the form says "nanoMuse Cloud" rather than a bare URL under "other endpoint"."""
+        so the form says "Official model source" rather than a bare URL under "other endpoint"."""
         hub = getattr(self.svc, "hub", None)
         if hub is None or not hub.signed_in or not self.settings.cloud.models:
             # signed out, or the account's models switched off (``[cloud] models``)
             return PROVIDERS
         return {
             self.CLOUD_PRESET: {
-                "label": "nanoMuse Cloud",
+                "label": "Official model source",
                 "subtitle": "your account's model, with a free allowance",
                 "group": "cloud",
                 "provider": "openai",
@@ -711,7 +727,9 @@ class Connections:
 
     # ------------------------------------------------------------------ model
     def set_llm(self, body: dict[str, Any]) -> dict[str, Any]:
-        """The chat model. ``endpoint`` names one of the list (#294): the slot takes its
+        """保存聊天模型；官方来源必须先登录，校验通过前不写入密钥或配置。
+
+        The chat model. ``endpoint`` names one of the list (#294): the slot takes its
         address and its key by reference, and ``provider``, ``base_url`` and ``api_key`` in
         the body are ignored; the other fields apply as always."""
         llm = dict(self.data.get("llm") or {})
@@ -743,6 +761,7 @@ class Connections:
             llm["base_url"] = ""
         if llm.get("tool_mode") not in (None, "", "auto", "native", "prompt"):
             raise ValueError("tool_mode must be 'auto', 'native' or 'prompt'")
+        self._require_cloud_sign_in(llm, body)
         if body.get("proxy") is not None:
             # this provider's requests through one proxy, never nanoMuse Cloud; "" clears
             llm["proxy"] = normalize_proxy(str(body["proxy"]))
@@ -1460,7 +1479,9 @@ class Connections:
         }
 
     def set_gui(self, body: dict[str, Any]) -> dict[str, Any]:
-        """The switch for operating the phone, and the operator's model.
+        """保存屏幕操作模型；官方来源校验登录，单独关闭能力不受此限制。
+
+        The switch for operating the phone, and the operator's model.
 
         ``enabled`` adds or removes the ``phone_*`` tools on the spot; the model fields are
         optional and default to the main model's endpoint and key. ``provider`` is a
@@ -1486,6 +1507,7 @@ class Connections:
             gui["provider"] = self._check_slot_provider(
                 str(gui["provider"]), gui.get("base_url") or "", "vision"
             )
+        self._require_cloud_sign_in(gui, body)
         api_key = body.get("api_key")
         if api_key:
             self.vault.set(GUI_KEY, str(api_key).strip())
@@ -1563,7 +1585,9 @@ class Connections:
         }
 
     def set_media(self, slot: str, body: dict[str, Any]) -> dict[str, Any]:
-        """Where pictures (``image``) or clips (``video``) come from, chosen in the app:
+        """保存图像或视频模型，写入配置和密钥前拒绝未登录的官方来源选择。
+
+        Where pictures (``image``) or clips (``video``) come from, chosen in the app:
         ``provider`` (a catalogue id, or ``openai`` / ``openai_responses`` with a
         ``base_url``), ``model`` (empty: the catalogue's default), ``base_url`` (for a host
         the catalogue does not list) and ``api_key`` (into the vault; empty: the chat
@@ -1593,6 +1617,7 @@ class Connections:
             # a bare URL: the host must not be one the catalogue knows cannot do this
             self._check_slot_provider("openai", media["base_url"], slot)
         vault_name = _MEDIA_KEYS[slot]
+        self._require_cloud_sign_in(media, body)
         api_key = body.get("api_key")
         if api_key and self.vault.has_placeholders(str(api_key)):
             # a reference to a key already in the vault (the account's, say): kept as written

@@ -34,6 +34,10 @@ export function CloudCard({
   const signedIn = !!account?.signed_in;
 
   const makeModel = async () => {
+    if (!signedIn) {
+      toast(t("Sign in to select the official model source."));
+      return;
+    }
     setBusy("model");
     setError(null);
     try {

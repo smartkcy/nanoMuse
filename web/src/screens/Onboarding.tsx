@@ -33,6 +33,10 @@ export function Onboarding() {
   const t = useT();
 
   const pickCloudModel = async () => {
+    if (!state.hub?.account.signed_in) {
+      toast(t("Sign in to select the official model source."));
+      return;
+    }
     setCloudBusy(true);
     try {
       await api.cloudUseAsModel();

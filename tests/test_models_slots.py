@@ -31,6 +31,28 @@ RELAY_MODELS: list[dict[str, Any]] = [
 ]  # fmt: skip
 
 
+@pytest.mark.parametrize("slot", ["llm", "gui", "image", "video"])
+def test_official_source_cannot_be_selected_without_sign_in(settings, slot: str) -> None:
+    """未登录时，直接提交官方密钥引用也不能保存模型或改动原配置。"""
+    client, service = _make(settings)
+    with client:
+        before = client.get("/api/connections").json()
+        names = service.app.vault.names()
+        response = client.put(
+            "/api/connections/" + slot,
+            json={
+                "provider": "openai",
+                "base_url": model_url(RELAY),
+                "api_key": "{{vault:NANOMUSE_CLOUD_KEY}}",
+                "model": "example-model",
+            },
+        )
+        assert response.status_code == 400
+        assert response.json()["detail"] == "Sign in to Official model source first."
+        assert client.get("/api/connections").json()[slot] == before[slot]
+        assert service.app.vault.names() == names
+
+
 def _make(settings: Settings) -> tuple[TestClient, MuseService]:
     settings.server.token = "secret-token"
     service = MuseService(settings, llm=MockLLM([]))

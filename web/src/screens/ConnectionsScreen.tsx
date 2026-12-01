@@ -148,6 +148,7 @@ export function ModelCard({
   const { toast, state } = useStore();
   const t = useT();
   const [open, setOpen] = useState(!!compact);
+  const signedIn = state.hub?.account?.signed_in === true;
   const presets = data.providers;
   // the custom endpoints of the runtime's list (#294); a runtime without one offers the single
   // "custom" slot as before
@@ -266,10 +267,11 @@ export function ModelCard({
   const adding = preset === ADD_ENDPOINT;
   const effectiveUrl =
     preset === "custom" || !p?.base_url ? baseUrl : p.base_url;
+  const officialLocked = p?.cloud === true && !signedIn;
 
   // ask the endpoint what it serves; the typed model is never replaced by the answer
   useEffect(() => {
-    if (!open || adding) return;
+    if (!open || adding || officialLocked) return;
     let alive = true;
     const handle = setTimeout(
       () => {
@@ -326,9 +328,11 @@ export function ModelCard({
       clearTimeout(handle);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, preset, effectiveUrl, key]);
+  }, [open, preset, effectiveUrl, key, officialLocked]);
 
   const pick = (id: string) => {
+    // 登录状态可能在编辑期间失效，点击回调也必须拒绝官方来源。
+    if (presetOf(id)?.cloud && !signedIn) return;
     setPreset(id);
     const next = presetOf(id);
     if (!next) return;
@@ -395,6 +399,10 @@ export function ModelCard({
           };
 
   const save = async () => {
+    if (officialLocked) {
+      toast(t("Sign in to select the official model source."));
+      return;
+    }
     setSaving(true);
     setTest(null);
     try {
@@ -549,9 +557,12 @@ export function ModelCard({
                       <button
                         key={id}
                         type="button"
+                        data-testid={`model-source-${id}`}
+                        disabled={q.cloud === true && !signedIn}
                         onClick={() => pick(id)}
                         className={cx(
                           "rounded-2xl px-3 py-1.5 text-left border leading-tight",
+                          q.cloud && !signedIn && "cursor-not-allowed opacity-50",
                           preset === id
                             ? "border-accent bg-accent/10 text-accent"
                             : "border-border text-muted",
@@ -565,11 +576,11 @@ export function ModelCard({
                           )}
                         >
                           {id === ADD_ENDPOINT && <Plus size={13} />}
-                          {q.label}
+                          {q.cloud ? t("Official model source") : q.label}
                         </span>
-                        {subtitle && (
+                        {((q.cloud && !signedIn) || subtitle) && (
                           <span className="block text-[10.5px] opacity-80">
-                            {subtitle}
+                            {q.cloud && !signedIn ? t("Sign in to select the official model source.") : subtitle}
                           </span>
                         )}
                       </button>
@@ -918,7 +929,8 @@ export function ModelCard({
       <div className="flex gap-2 pt-1">
         <button
           type="button"
-          disabled={saving || !model.trim() || (needsUrl && !baseUrl.trim())}
+          data-testid="model-source-save"
+          disabled={saving || officialLocked || !model.trim() || (needsUrl && !baseUrl.trim())}
           onClick={() => void save()}
           className={primaryBtn}
         >
@@ -1303,6 +1315,7 @@ export function MediaSlotCard({
   const current = currentChoice(info, cloudBaseUrl);
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState(current);
+  const officialLocked = choice === CLOUD_ID && !signedIn;
   const [model, setModel] = useState(info.model);
   const [baseUrl, setBaseUrl] = useState(info.base_url);
   const [key, setKey] = useState("");
@@ -1332,7 +1345,7 @@ export function MediaSlotCard({
 
   // the endpoint's picture or clip models, when it lists any
   useEffect(() => {
-    if (!open || !choice || (choice !== CLOUD_ID && !endpointUrl)) {
+    if (!open || !choice || officialLocked || (choice !== CLOUD_ID && !endpointUrl)) {
       setModels({ list: [], more: [], source: "catalogue" });
       return;
     }
@@ -1363,7 +1376,7 @@ export function MediaSlotCard({
       clearTimeout(handle);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, choice, endpointUrl, key]);
+  }, [open, choice, endpointUrl, key, officialLocked]);
 
   const title = slot === "image" ? t("Making pictures") : t("Making clips");
   const subtitle = slot === "image" ? t("Portraits of your Muse.") : t("Short clips of your Muse.");
@@ -1382,6 +1395,7 @@ export function MediaSlotCard({
       if (!choice) {
         await api.setMedia(slot, { provider: "", model: "", base_url: "", api_key: "" });
       } else if (choice === CLOUD_ID) {
+        if (officialLocked) throw new Error(t("Sign in to select the official model source."));
         await api.setMedia(slot, { provider: "openai", base_url: cloudBaseUrl, model: model.trim(), api_key: CLOUD_KEY_REF });
       } else if (own) {
         // an endpoint of the list lends the slot its address and key, by id
@@ -1502,7 +1516,7 @@ export function MediaSlotCard({
       {chosen?.group === "chat" && <p className="text-[12px] text-muted">{t("Uses the chat model's key.")}</p>}
       {own && <p className="text-[12px] text-muted">{t("Uses the key saved with this endpoint.")}</p>}
       <div className="flex gap-2 pt-1">
-        <button type="button" disabled={saving || needsKey || (choice === CUSTOM_ID && !baseUrl.trim())} onClick={() => void save()} className={primaryBtn}>
+        <button type="button" disabled={saving || officialLocked || needsKey || (choice === CUSTOM_ID && !baseUrl.trim())} onClick={() => void save()} className={primaryBtn}>
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} {t("Save")}
         </button>
       </div>

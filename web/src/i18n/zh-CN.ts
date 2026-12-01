@@ -4,6 +4,8 @@
  * Run `npm test` — the i18n test lists the strings that still lack a translation.
  */
 const zhCN: Record<string, string> = {
+  "Official model source": "官方模型源",
+  "Sign in to select the official model source.": "登录后才能选择官方模型源。",
   "Invalid watch target": "请检查关注来源的地址或标识。",
   "Expected a public HTTPS URL": "请输入公开的 HTTPS 地址。",
   "Expected a public feed URL": "请输入公开的网站或订阅源地址，地址中不能包含登录信息、查询参数或片段。",
