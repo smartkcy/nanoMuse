@@ -1,4 +1,4 @@
-// The desktop's splash: the app's own logo (the N mark on its white tile, docs/brand.md) in a
+// The desktop's splash: the approved abei logo tile (docs/brand.md) in a
 // quiet ring, the wordmark, one status line — no picture of any character and no reading of
 // the person's face; the error state keeps the layout.
 // Read as text — the page is opened in no browser here.
@@ -26,7 +26,7 @@ test('the splash is the logo in a ring, the wordmark and a status line — no dr
   assert.match(html, /img-src 'self' file: data:/)
 })
 
-test('the logo is the brand tile: a 256 px PNG with transparent corners, and the dragon file is gone', () => {
+test('the logo is the approved opaque brand tile: a 256 px RGB PNG, and the dragon file is gone', () => {
   const logo = join(resources, 'logo.png')
   assert.ok(existsSync(logo))
   const png = readFileSync(logo)
@@ -34,7 +34,7 @@ test('the logo is the brand tile: a 256 px PNG with transparent corners, and the
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.equal(png.readUInt32BE(16), 256)
   assert.equal(png.readUInt32BE(20), 256)
-  assert.equal(png[25], 6, 'RGBA — the corners outside the rounded tile are transparent')
+  assert.equal(png[25], 2, 'RGB: the approved abei tile keeps its solid background')
   assert.ok(!existsSync(join(resources, 'icon.png')), 'resources/icon.png was the dragon; nothing may ship it')
 })
 

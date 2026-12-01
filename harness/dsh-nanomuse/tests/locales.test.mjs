@@ -17,16 +17,11 @@ let zh
 
 /** Entries whose Chinese is, on purpose, the English: names, a URL, a field label the vendors use. */
 const SAME_ON_PURPOSE = new Set([
-  'title',
-  'nav',
-  'brand',
-  'railLabel',
   'navHarness',
   'handsAct',
   'cnCustomUrl',
   'fsMacTitle',
   'style_muse',
-  'abVersionBundle',
   'ownKeyKeyField',
   'ownKeyChatGptRow',
   'nwProxyPlaceholder',
@@ -53,6 +48,15 @@ after(async () => {
 
 test('en and zh have the same keys', () => {
   assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort())
+})
+
+test('the app and official model source use the selected names in both languages', () => {
+  assert.equal(en.brand, 'abei')
+  assert.equal(zh.brand, '阿备')
+  for (const key of ['title', 'nav']) {
+    assert.equal(en[key], 'Official model source')
+    assert.equal(zh[key], '官方模型源')
+  }
 })
 
 test('every {hole} of an English string is in its Chinese twin', () => {
