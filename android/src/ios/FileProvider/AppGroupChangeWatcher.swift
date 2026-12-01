@@ -44,6 +44,8 @@ final class AppGroupChangeWatcher {
 
     /// Start watching the three exposed roots. Idempotent — calling twice is a no-op.
     func start() {
+        // nanoMuse: 沙箱回退模式不启动系统文件扩展监听，避免无权限时反复注册和通知。
+        guard NanoMuseStorage.fileProviderAvailable else { return }
         guard !started else { return }
         started = true
 
