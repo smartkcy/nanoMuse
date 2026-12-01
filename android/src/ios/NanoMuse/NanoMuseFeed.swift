@@ -458,7 +458,7 @@ enum NanoMuseFeedFlow {
         guard isFeedSession(session) else { return nil }
         let store = NanoMuseFeedStore.shared
         let recent = memoryEnabled ? store.recentVisibleTitles(limit: 24) : []
-        var s = "## This conversation writes the user's feed (Stelby)\n"
+        var s = "## This conversation writes the user's feed (abei)\n"
         s += "The Feed tab shows short posts you write for the user, like Muse's feed. The user's standing instruction for it:\n"
         s += "> " + store.preferences.replacingOccurrences(of: "\n", with: "\n> ") + "\n\n"
         if memoryEnabled {
@@ -884,7 +884,7 @@ struct NanoMuseFeedSettingsSheet: View {
                         get: { chatOutreach }, set: { NanoMuseChatOutreach.shared.setEnabled($0) }
                     )).tint(NanoMuseTones.action)
                 } footer: {
-                    Text(AppLocalized("Between 09:00 and 20:00, Stelby can ask about a goal due today or a new commitment you mentioned in your main chat. You can turn these check-ins off here."))
+                    Text(AppLocalized("Between 09:00 and 20:00, abei can ask about a goal due today or a new commitment you mentioned in your main chat. You can turn these check-ins off here."))
                 }
                 Section {
                     NavigationLink(AppLocalized("Public sources")) { NanoMusePublicWatchSettings() }
@@ -989,5 +989,5 @@ struct NanoMuseFeedFenceCard: View {
 
 extension Notification.Name {
     /// Switch the Muse shell to a room: object is "feed" | "goals" | "ideas" | "library".
-    static let nanoMuseOpenRoom = Notification.Name("Stelby.openRoom")
+    static let nanoMuseOpenRoom = Notification.Name("abei.openRoom")
 }

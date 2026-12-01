@@ -87,8 +87,8 @@ test('the relay: too many requests, a sign-in no longer valid, a 5xx', () => {
   assert.equal(failureText(t, failed('429')), en.errBusy)
   assert.equal(failureText(t, failed('signed_out')), en.errSignedOut)
   assert.equal(failureText(t, failed('401')), en.errSignedOut)
-  assert.equal(failureText(t, failed('http_503')), 'nanoMuse Cloud ran into a problem (503). Try again in a minute.')
-  assert.equal(failureText(t, failed('502')), 'nanoMuse Cloud ran into a problem (502). Try again in a minute.')
+  assert.equal(failureText(t, failed('http_503')), 'Official model source ran into a problem (503). Try again in a minute.')
+  assert.equal(failureText(t, failed('502')), 'Official model source ran into a problem (502). Try again in a minute.')
 })
 
 test("the relay's sign-in refusals read in the person's language, not as the wire's English", () => {

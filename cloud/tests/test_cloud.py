@@ -1789,14 +1789,16 @@ async def test_addresses_come_with_where_they_are(tmp_path):
 def test_code_mail_has_text_and_html_in_both_languages():
     from nanomuse_cloud.senders import compose_code_mail
 
-    msg = compose_code_mail("no-reply@mail.nanomuse.cn", "someone@example.com", "123456", 10)
-    assert msg["From"] == "nanoMuse <no-reply@mail.nanomuse.cn>" and msg["To"] == "someone@example.com"
+    msg = compose_code_mail("no-reply@mail.example.com", "someone@example.com", "123456", 10)
+    assert msg["From"] == "Stelby <no-reply@mail.example.com>" and msg["To"] == "someone@example.com"
     assert "123456" in msg["Subject"]
     parts = {p.get_content_type(): p.get_content() for p in msg.iter_parts()}
     assert set(parts) == {"text/plain", "text/html"}
-    assert "验证码是 123456" in parts["text/plain"] and "Your nanoMuse code is 123456" in parts["text/plain"]
+    assert "验证码是 123456" in parts["text/plain"] and "Your Stelby code is 123456" in parts["text/plain"]
     assert "1 2 3 4 5 6" in parts["text/html"] and "10 分钟" in parts["text/html"] and "10 minutes" in parts["text/html"]
     assert "<script" not in parts["text/html"]
+    assert "Stelby" in msg["Subject"]
+    assert all("nanoMuse" not in part and "nanomuse.cn" not in part for part in parts.values())
 
 
 def test_provider_picture_urls_are_only_fetched_from_the_provider():

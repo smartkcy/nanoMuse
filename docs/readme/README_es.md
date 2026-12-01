@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../assets/brand/stelby-cover.png" alt="Stelby: un agente personal de código abierto para todos tus dispositivos">
+  <img src="../../assets/brand/stelby-cover.png" alt="abei: un agente personal de código abierto para todos tus dispositivos">
 </p>
 
-> Stelby es una versión derivada de [nanoMuse](https://github.com/nano-muse/nanoMuse) con nombre e icono propios. Los enlaces de publicación de abajo instalan la aplicación original. Compila Stelby desde este código; consulta [la guía de marca](../brand.md).
+> abei es una versión derivada de [nanoMuse](https://github.com/nano-muse/nanoMuse) con nombre e icono propios. Los enlaces de publicación de abajo instalan la aplicación original. Compila abei desde este código; consulta [la guía de marca](../brand.md).
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -32,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**Stelby es un agente personal de código abierto para todos tus dispositivos.** Un solo agente con nombre y aspecto propios, al estilo del [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) de Meta: hace cosas en vez de responder preguntas, sigue trabajando con la app cerrada, se acuerda de ti y se detiene a preguntar antes de cualquier cosa que no podrías deshacer.
+**abei es un agente personal de código abierto para todos tus dispositivos.** Un solo agente con nombre y aspecto propios, al estilo del [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) de Meta: hace cosas en vez de responder preguntas, sigue trabajando con la app cerrada, se acuerda de ti y se detiene a preguntar antes de cualquier cosa que no podrías deshacer.
 
 *nano* significa el conjunto completo, lo bastante pequeño para que lo ejecutes y lo despliegues tú mismo: la app del teléfono, la de escritorio, la consola web y el relay que las une están en este repositorio, bajo GPL-3.0-or-later. **[Gratuito, de código abierto y sin ánimo de lucro. Construyámoslo juntos.](../../CONTRIBUTING.md)** Al iniciar sesión recibes un crédito gratuito de uso de modelos en el relay de la comunidad (lo paga el desarrollador); cuando se agota, [usa tu propia clave](../own-key.md). El mismo relay funciona en un servidor tuyo, así que nada tiene que salir de casa. Última versión: **1.0.10 Bridge**, [notas de la versión](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [pruébalo en el navegador](https://demo.nanomuse.dev/).
 
 > [!NOTE]
-> **Stelby sigue evolucionando**
+> **abei sigue evolucionando**
 >
-> Un agente personal no debería vivir solo en la nube de otro, así que Stelby es la alternativa de código abierto y bajo coste: en tus propios dispositivos, con el modelo que tú elijas y un relay que puedes alojar tú mismo. Queremos construirlo con desarrolladores y usuarios de todo el mundo, para que cada persona tenga de verdad un agente personal propio. Abre un [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) o envía un [pull request](../../CONTRIBUTING.md); cualquiera de los dos ayuda a que Stelby mejore.
+> Un agente personal no debería vivir solo en la nube de otro, así que abei es la alternativa de código abierto y bajo coste: en tus propios dispositivos, con el modelo que tú elijas y un relay que puedes alojar tú mismo. Queremos construirlo con desarrolladores y usuarios de todo el mundo, para que cada persona tenga de verdad un agente personal propio. Abre un [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) o envía un [pull request](../../CONTRIBUTING.md); cualquiera de los dos ayuda a que abei mejore.
 
 https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
@@ -60,7 +60,7 @@ Todas las versiones: [releases](https://github.com/nano-muse/nanoMuse/releases).
 
 | | |
 |---|---|
-| **Navegador** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): un Stelby en un teléfono simulado, tras iniciar sesión. Es una demo; las apps de abajo son las de verdad |
+| **Navegador** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): un abei en un teléfono simulado, tras iniciar sesión. Es una demo; las apps de abajo son las de verdad |
 | **Android** 8.0+, arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk): todas las versiones se firman con la misma clave y se instalan sobre la anterior |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc): una beta que pasó la revisión beta de Apple; el enlace la instala · [iOS](../ios.md) |
 | **macOS** 12+ | [Apple Silicon](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg). Sin notarizar: la primera vez, clic derecho → *Abrir* |
@@ -93,7 +93,7 @@ Todas las descargas vienen de la [última versión](https://github.com/nano-muse
 
 ## Cómo funciona
 
-Cada dispositivo ejecuta su propio agente: el teléfono dentro del APK (Alpine Linux bajo proot, una shell, un navegador, MCP), el ordenador dentro de Stelby Desktop (DeepSeek Harness con el runtime Python para las manos). Con la sesión iniciada se encuentran en el relay y pueden pedirse cosas; el texto de las conversaciones viaja por él, los archivos y las capturas se quedan donde se hicieron.
+Cada dispositivo ejecuta su propio agente: el teléfono dentro del APK (Alpine Linux bajo proot, una shell, un navegador, MCP), el ordenador dentro de abei Desktop (DeepSeek Harness con el runtime Python para las manos). Con la sesión iniciada se encuentran en el relay y pueden pedirse cosas; el texto de las conversaciones viaja por él, los archivos y las capturas se quedan donde se hicieron.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android, el escritorio (Mac, Windows, Linux), iPhone y iPad y la aplicación web alrededor de una misma cuenta: el relay da de alta a los dispositivos en la cuenta y lleva la conversación entre ellos" width="92%">
@@ -103,7 +103,7 @@ Cada dispositivo ejecuta su propio agente: el teléfono dentro del APK (Alpine L
 
 ## Comparado con Muse y OpenMinis
 
-| | Meta Muse | OpenMinis | Stelby |
+| | Meta Muse | OpenMinis | abei |
 |---|---|---|---|
 | Dónde corre el agente | Una VM en la nube por usuario | El teléfono en el que está instalado | Tu teléfono, tu ordenador o un servidor tuyo, una cuenta para todos |
 | Apps sin API | Fuera de alcance; la VM nunca toca tus dispositivos | Una CLI de accesibilidad en Android | La pantalla como mano en el teléfono y el ordenador: capturas, las API primero, tú tomas el control en los inicios de sesión. No en iOS, donde el sistema no lo permite |
@@ -179,7 +179,7 @@ Todas las personas con un cambio integrado en `main`, según la lista de colabor
 
 ## ⭐️ Cita
 
-Si Stelby te resulta útil, te agradecemos que cites el artículo.
+Si abei te resulta útil, te agradecemos que cites el artículo.
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
@@ -195,7 +195,7 @@ Si Stelby te resulta útil, te agradecemos que cites el artículo.
 
 ## Agradecimientos
 
-Stelby se apoya en el trabajo de otros; [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) recoge las licencias.
+abei se apoya en el trabajo de otros; [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) recoge las licencias.
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis): el agente en el dispositivo sobre el que está construida la app del teléfono, con [proot](https://github.com/nano-muse/proot) y [Alpine Linux](https://alpinelinux.org/) para el sandbox.
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): el harness de agentes del que la app de escritorio es un plugin.
@@ -205,13 +205,13 @@ Stelby se apoya en el trabajo de otros; [THIRD_PARTY_NOTICES.md](../../THIRD_PAR
 
 ## Aviso
 
-Stelby es un proyecto comunitario independiente, no afiliado a Meta Platforms, Inc. ni respaldado por ella; Muse es su marca registrada. El dragón es del proyecto.
+abei es un proyecto comunitario independiente, no afiliado a Meta Platforms, Inc. ni respaldado por ella; Muse es su marca registrada. El dragón es del proyecto.
 
 ## Licencia
 
 [GPL-3.0-or-later](../../LICENSE). La app del teléfono se basa en OpenMinis 1.13 (GPL-3.0), modificada desde el 2026-09-24; véase [NOTICE](../../NOTICE). Las versiones anteriores de la línea Python eran MIT (etiqueta `pre-openminis`).
 
 <p align="center">
-  <em>Gracias por visitar ✨ Stelby.</em><br><br>
+  <em>Gracias por visitar ✨ abei.</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

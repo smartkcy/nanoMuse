@@ -1,6 +1,6 @@
 # The desktop window, screen by screen
 
-> What the Stelby desktop on DeepSeek Harness looks like and does, page by page: the
+> What the abei desktop on DeepSeek Harness looks like and does, page by page: the
 > window, the first run, the profile and the face, computer use, Settings, the rooms and
 > the hamburger menu. Interface only; the plan and the record of the work are in
 > [harness.md](harness.md).
@@ -114,16 +114,16 @@ skipped on a fresh install and never shown twice:
    cut off before. *More ways* folds out the rest of the catalogue, the servers on this
    computer (Ollama, LM Studio, vLLM) and any OpenAI-compatible endpoint by hand. *Skip for
    now* until a key is saved or a sign-in finished; *Continue* then.
-5. **Allow Stelby to use your computer?** (macOS only): *Accessibility* and *Screen
+5. **Allow abei to use your computer?** (macOS only): *Accessibility* and *Screen
    Recording* rows, each with *Allow* that asks the system through the desktop shell and
    turns into a green check as the system grants it (polled, and again when the window gets
    focus or the page becomes visible; one hook, `permissions.ts`, behind every place that
    shows a permission); once *Allow* has been pressed the button reads *Open System
-   Settings*. The entry to switch on is **Stelby Computer Use**, the small helper that
+   Settings*. The entry to switch on is **abei Computer Use**, the small helper that
    takes the pictures and moves the mouse for the app ([desktop.md](desktop.md#macos-permissions));
    the rows name it, and the helper restarts by itself once the grant is given, so the app
    does not. A build without the helper (before 0.1.38) is the app itself: the shell makes one
-   capture attempt before it opens the pane, so Stelby is on the pane's list, and when the
+   capture attempt before it opens the pane, so abei is on the pane's list, and when the
    permission is granted while the app runs a dialog says macOS applies it only to freshly
    started apps, with *Restart now* (`relaunch` over the bridge). *Try it* rows (a test
    screenshot, a mouse move) and the
@@ -229,7 +229,7 @@ headline. For a step of the hands, a strip above the card adds *Always in this c
 first part). The same question, *Allow once*, *Always in this chat*, *Always in <app>*,
 *Deny* (the host's `ApprovalDesk` sits first in
 the `approval/request` waterfall and answers for the card), is on the **capsule**, the
-small always-on-top pill the shell shows when the Stelby window is not in front, so
+small always-on-top pill the shell shows when the abei window is not in front, so
 you can answer from wherever you are.
 *Always in <app>* writes a `computer_app:<app>` grant: the hands' tools in that app are
 allowed without asking until you revoke the grant, on the agent page or under Settings →
@@ -245,7 +245,7 @@ The grant names the app, not the person or the words: in that chat, the hands ma
 anything to anyone in that app. Settings → **Computer use** shows the two macOS
 permissions with *Allow* and *Open System Settings* (through the desktop shell; the
 first time the hands are about to start, the shell asks for them in order with a word on
-why, the phone's and Codex's way: Accessibility, then Screen Recording for Stelby
+why, the phone's and Codex's way: Accessibility, then Screen Recording for abei
 Desktop, which since 0.1.36 is the binary that captures and clicks; the bundled
 `nanomuse` runtime only needs them when it runs without the shell), *Keep the screen
 awake while it works* (the shell holds a power-save
@@ -265,7 +265,7 @@ Questions keep *Open*. Stop (the square) still cancels the turn.
 **The operator.** The hands themselves are the shell's (`src/operator.ts`, a port of
 UI-TARS-desktop's `NutJSOperator` on `@computer-use/nut-js`): the screenshot through
 Electron's `desktopCapturer` at the display's size (on a Mac, through the helper
-*Stelby Computer Use* and ScreenCaptureKit instead; see [desktop.md](desktop.md#macos-permissions)),
+*abei Computer Use* and ScreenCaptureKit instead; see [desktop.md](desktop.md#macos-permissions)),
 the pointer moved straight to the
 point and left there 100 ms before the click, drags, scrolls, typing through the
 clipboard for anything beyond ASCII, the hotkey table (`ctrl` is ⌘ on a Mac). The
@@ -308,7 +308,7 @@ says which session has the screen in `hands.run`; the glow and the capsule used 
 the calls in flight and went dark between every two), and it goes 400 ms after the turn
 ends, after *Stop*, or after five minutes without a call. The glow cannot take focus or a
 click, and it, the
-capsule and the Stelby window itself while the hands have the screen all have
+capsule and the abei window itself while the hands have the screen all have
 `setContentProtection(true)`, so none of them is in the screenshots the runtime takes;
 on Linux, where content protection does nothing, the glow and the capsule step out of the
 way for the instant of the capture instead. The phone's long-press ring has no desktop
@@ -321,7 +321,7 @@ in a 36 px ring of three hues (the action blue, violet, cyan) breathing with fou
 bars, **Step N** and what the hands are doing (*looking at the screen*, *clicked "Save"*,
 *typed "hello"*; the last step's words stay while the model thinks about the next),
 **I'll take it** and a red **Stop**. It slides in over 320 ms when the
-hands start, stays for the whole run like the glow, is shown only while the Stelby
+hands start, stays for the whole run like the glow, is shown only while the abei
 window is not the one in front (the chat
 shows the same in the trajectory card), and goes 220 ms after the run ends. When the
 hands are about to click or drag under it, it moves to the bottom of the work area first
@@ -367,7 +367,7 @@ here.
 
 Settings → Skills lists the skills for the selected chat, including disabled skills. You can search their names and descriptions and inspect their source, provider and instruction-file path as plain text. The page does not edit or delete skill files, so tools that share `~/.agents/skills` keep their own configuration.
 
-Choose **This workspace** to change only the workspace displayed on the page, or **All workspaces** to apply a setting throughout Stelby. Skills are enabled by default. Global disabling takes precedence: enable the skill under All workspaces before changing its workspace setting. A global enable does not remove an existing workspace disable. Without a selected workspace, only global settings are available; the global list may omit skills supplied by individual chats, even though its settings apply by name throughout Stelby. Workspace paths are resolved through symbolic links and use the nearest Git project root, matching filesystem skill discovery; subdirectories of the same project share a setting.
+Choose **This workspace** to change only the workspace displayed on the page, or **All workspaces** to apply a setting throughout abei. Skills are enabled by default. Global disabling takes precedence: enable the skill under All workspaces before changing its workspace setting. A global enable does not remove an existing workspace disable. Without a selected workspace, only global settings are available; the global list may omit skills supplied by individual chats, even though its settings apply by name throughout abei. Workspace paths are resolved through symbolic links and use the nearest Git project root, matching filesystem skill discovery; subdirectories of the same project share a setting.
 
 Settings apply to the effective skill name, including same-named copies from different sources. Disabled skills remain visible in this manager, but are excluded from the agent's skill catalog and blocked by its skill loader. These controls affect subsequent skill discovery and loading. They do not delete shared files or revoke tool permissions; use Settings → Permissions for authorization rules. Instructions already loaded into a conversation remain in its history. Workspace controls require a live agent context using the managed skill registry. A chat that has not run, or a custom preset with an unsupported skill service, is shown read-only; opening the chat alone does not establish support. You can still select All workspaces to manage global preferences. Workspace changes are checked against the selected session and its canonical path on the server. If settings cannot be read, the page disables changes and explains the limitation. An incomplete catalog is marked so missing entries are not mistaken for disabled skills.
 
@@ -385,13 +385,13 @@ page it opened, named for the page you came from; a pick in the sidebar starts f
   harness's own row in our card), **Appearance** (the harness's light / dark / system
   switch; the accent follows the face), **App behavior** when the desktop shell is there:
   *Open at login* (a login item; a freedesktop autostart entry on Linux), *Show in the
-  menu bar* / *system tray* (an icon with *Open Stelby*, *New chat*, *Quit*), *Quick
+  menu bar* / *system tray* (an icon with *Open abei*, *New chat*, *Quit*), *Quick
   chat with ⌥ Space* (Ctrl+Alt+Space elsewhere: the window comes up with a fresh chat
   and the composer focused; pressed while it is in front, it steps aside), all kept in
   `desktop.json` under the app's home; **Shortcuts** (*Quick Chat* with its combination:
   *Change* records the next one you press, Esc cancels, *Default* puts the platform's back,
-  and a line says so when another app already holds it; and the keyboard reference); **About** (Stelby, built on DeepSeek Harness, the licence, and two version
-  lines that are always there: *Stelby Desktop <app> · harness <bundle>: installed*
+  and a line says so when another app already holds it; and the keyboard reference); **About** (abei, built on DeepSeek Harness, the licence, and two version
+  lines that are always there: *abei Desktop <app> · harness <bundle>: installed*
   and *Latest 0.1.x: you have it* / *0.1.x is out · Update* / *Could not check · tap to
   try again*; the check reads `nanomuse.cn/dl/index.json` first and GitHub's releases
   second, once a day); and *Developer*: *Show DeepSeek
@@ -417,7 +417,7 @@ page it opened, named for the page you came from; a pick in the sidebar starts f
   follows the provider new chats answer through (its catalogue default for the job) when
   that is one of your own, else nanoMuse Cloud while signed in only when its live menu
   offers the job, else the first of your providers that can. Version 1.0.10 uses the [Cloud web tools](cloud.md) for hosted pictures and character video.
-- **Account** (under *Advanced*), the Stelby account: sign in or the masked
+- **Account** (under *Advanced*), the abei account: sign in or the masked
   identifier, the allowance, the look, *Open Devices*, a line that opens Settings → Models
   with what chat and the hands use now, and the block the own keys share with the account:
   - **Ways on**: your account's row first while signed in (what it covers right now, from
@@ -520,7 +520,7 @@ page it opened, named for the page you came from; a pick in the sidebar starts f
   *key* or *address* rows.
 - **Computer use**: the system permissions (macOS), keep awake, the risk note.
 - **File system access**: the folders the agent uses (home, the Library, Downloads,
-  Stelby's own files; each opens in the file manager, the page grants nothing), the
+  abei's own files; each opens in the file manager, the page grants nothing), the
   rules (reading anything you name; writing under the chat's permission preset, which is
   *workspace-write* unless the Agents page says otherwise: the chat's folder freely, the
   main chat's being `~/nanoMuse`, and outside it a change is refused unless the agent asks
@@ -554,7 +554,7 @@ page it opened, named for the page you came from; a pick in the sidebar starts f
   other devices' side chats come here*; see [every-device.md](every-device.md)), the
   account's record (what the relay keeps of the account's turns in full, those on your own
   keys and the pictures among them, how long this relay keeps a turn; relay 0.29, see
-  [cloud.md](cloud.md#the-record)), *Help improve Stelby's AI models* (the relay's switch,
+  [cloud.md](cloud.md#the-record)), *Help improve abei's AI models* (the relay's switch,
   with how many turns joined the training set) and one *Delete* that removes the record and
   the training turns together, as on every other app. From 1.0.7 this computer takes part in
   the record itself: its chat requests to the account carry `X-NanoMuse-Device` and
@@ -575,8 +575,8 @@ page it opened, named for the page you came from; a pick in the sidebar starts f
   back to the welcome sheet, the way a fresh install starts.
 
 Wallet, secure storage and message channels are not there: the Cloud has no wallet;
-members have an allowance ([cloud.md](cloud.md#allowance)). Stelby keeps no
-passwords for the agent. Check-ins arrive in Stelby chat and can appear in system notifications.
+members have an allowance ([cloud.md](cloud.md#allowance)). abei keeps no
+passwords for the agent. Check-ins arrive in abei chat and can appear in system notifications.
 
 <a id="rail-rooms"></a>
 
@@ -590,7 +590,7 @@ A chat can hold several unfinished commitments. You can discuss something else a
 
 Chat check-ins are on by default with the daily routine. While the desktop app is running, a dated commitment you mentioned can prompt a message in its original chat on the agreed day, even if you have never opened Feed. You can turn check-ins off in Feed settings. Updating the app keeps your saved choice. If you turn them back on, only commitments mentioned from that point can prompt a message. The chat is marked unread and keeps the question as context for your reply. Delivery is limited to one per day between 09:00 and 20:00. If desktop notifications are available, clicking the notification opens the chat.
 
-When adding a new MCP connection, its form offers to follow updates if the service lists exactly one readable text resource. This option starts checked and explains that your chat model can review updates. You can uncheck it before connecting. Multiple resources, a partial listing or an existing watch leave your selection alone. To select a particular resource yourself, open Feed settings, choose a connected service under *Follow updates from a connector*, and select one text resource it lists. The first read records a baseline. While the desktop is running, it checks about every thirty minutes during local daytime. Only new text and matching goal titles go to your current chat model for review. For example, if your project status changes to “The venue moved the rehearsal to a smaller room”, Stelby can quote the update in your main chat and offer to adjust the plan. Opening the chat lets you continue the conversation. Choose *Off* to stop monitoring. This setting works independently of the daily Feed. Resource messages and chat check-ins share the limit of one per local day between 09:00 and 20:00. This works with MCP services that publish text resources. A service offering tools alone has nothing to select.
+When adding a new MCP connection, its form offers to follow updates if the service lists exactly one readable text resource. This option starts checked and explains that your chat model can review updates. You can uncheck it before connecting. Multiple resources, a partial listing or an existing watch leave your selection alone. To select a particular resource yourself, open Feed settings, choose a connected service under *Follow updates from a connector*, and select one text resource it lists. The first read records a baseline. While the desktop is running, it checks about every thirty minutes during local daytime. Only new text and matching goal titles go to your current chat model for review. For example, if your project status changes to “The venue moved the rehearsal to a smaller room”, abei can quote the update in your main chat and offer to adjust the plan. Opening the chat lets you continue the conversation. Choose *Off* to stop monitoring. This setting works independently of the daily Feed. Resource messages and chat check-ins share the limit of one per local day between 09:00 and 20:00. This works with MCP services that publish text resources. A service offering tools alone has nothing to select.
 
 The four rooms are on the rail (Chats, Search,
 Feed, Ideas, Goals, Library, Devices), each one `main` panel of the harness's layout,
@@ -665,7 +665,7 @@ uniqueness when separate requests create tasks concurrently.
 
 Settings (with its shortcut; a dot on it and on the ••• button
 when a newer release is out), **Update to 0.1.x** when there is one (opens the release
-page), **About Stelby** (the version line *Stelby Desktop <app> · harness <bundle>*,
+page), **About abei** (the version line *abei Desktop <app> · harness <bundle>*,
 the licence, GitHub / Releases / Docs / Issues), Keyboard shortcuts, Schedules and
 the harness's other panels (Plugins and whatever else is installed), collapse / expand
 the chats column, *Report a problem*: under the desktop shell a screenshot of the

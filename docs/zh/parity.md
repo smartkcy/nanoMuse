@@ -1,6 +1,6 @@
 # 各客户端的功能对照
 
-Stelby 在手机（Android、iOS）、电脑和浏览器中提供同一个智能体。桌面版是 Electron 外壳中的 `dsh-nanomuse` 插件包，网页版 Stelby Web 由运行时提供。运行时是实际执行任务的程序；Electron 是将网页界面封装为桌面 App 的框架。
+阿备 在手机（Android、iOS）、电脑和浏览器中提供同一个智能体。桌面版是 Electron 外壳中的 `dsh-nanomuse` 插件包，网页版 阿备 Web 由运行时提供。运行时是实际执行任务的程序；Electron 是将网页界面封装为桌面 App 的框架。
 
 从 0.1.32 起，项目以各端功能的并集为目标，即某个客户端支持的功能，其他客户端也尽量补齐。平台限制和有意的设计差异除外，例如电脑不需要手机内置的迷你 Linux，iOS 也不允许直接控制其他 App。本页对照已有功能，并记录尚待决定的差异。后半部分保留各版本的讨论与结论，已完成项目会注明版本。
 
@@ -84,7 +84,7 @@ Stelby 在手机（Android、iOS）、电脑和浏览器中提供同一个智能
 | 通过反馈入口打开已预填信息的 GitHub issue | ✓ 设置 → 账号 | ✓ 关于 → 「报告问题」 | ✓ 角落菜单；在外壳里截图存到「下载」，issue 带着内容打开 | ✓ 设置 → 反馈 |
 | 同时显示已安装版本和最新版本，先查询 `nanomuse.cn/dl/index.json`，再查询 GitHub，缓存一天 | ✓ 0.1.35 设置 → 版本 | ✓ 0.1.35 设置 → 版本 | ✓ 0.1.35 关于，设置里一行 | ✓ 0.1.35 设置 |
 | 截图全黑时显示原因及解决方法，例如录屏权限或 Wayland 问题，不把黑图当作有效截图 | n/a | n/a | ✓ 0.1.33 | n/a |
-| 实时读取 macOS 权限状态，提供「打开系统设置」，并在录屏授权需重启时提示 | n/a | n/a | ✓ 0.1.33；0.1.35：只需打开一项，「试一下」行，录屏打开时弹重启对话框；0.1.38 起那一项是辅助应用「Stelby Computer Use」 *(26)* | n/a |
+| 实时读取 macOS 权限状态，提供「打开系统设置」，并在录屏授权需重启时提示 | n/a | n/a | ✓ 0.1.33；0.1.35：只需打开一项，「试一下」行，录屏打开时弹重启对话框；0.1.38 起那一项是辅助应用「阿备 Computer Use」 *(26)* | n/a |
 | 在设备内提供迷你 Linux 沙箱，即受限制的命令运行环境 | ✓ | ✓ 上游（iSH） | n/a（运行时有自己的沙箱） | n/a |
 
 ## 形象、功能页面与外观 {#face-rooms-look}
@@ -128,7 +128,7 @@ Stelby 在手机（Android、iOS）、电脑和浏览器中提供同一个智能
 8. **桌面技能与编程助手页面**。harness 已有技能功能，不再重复提供技能页。「设置 → 编程助手」已完成，先显示本机 CLI 和聊天，再列账号的其他电脑。桌面自身通过 `src/coding.ts` 声明并处理 `coding.*` hub 动作，因此只安装桌面 App 的电脑也可被手机识别为编程设备。
 9. **iOS 编程助手**。0.1.34 已通过 `NanoMuseCoding.swift` 和 hub 的 `coding.*` 动作完成。
 10. **iOS 屏幕操作**。系统不允许一个 App 直接操控另一个，可用入口是 App Intents 和快捷指令，因此不计划实现通用「手」。0.1.36 已在设置中加入「Hands：iPhone 上不可用」，说明原因及账号下电脑可以提供的能力。iPhone App 保持打开时，可接收其他设备的 `task` 调用，例如 `@iPhone …`。
-11. **iOS 主界面**。iPhone 的 Muse 外壳于 0.1.33 完成，0.1.34 起动态和目标由 `NanoMuseScheduler.swift` 实际调度，支持回前台补执行、`BGAppRefreshTask` 和到点的本地通知。iPad 也使用该外壳，外壳与顶部开关位于 Stelby 设置。工作室用自有百炼 key 生成，或使用运营者明确启用旧媒体代理的自建中继。限制是 iOS 后台刷新仅发提醒，不执行例程，界面会说明到点提醒用户打开。需要可靠执行时，应通过 hub 交给账号下的电脑。iPad 沿用放大的 iPhone 布局，0.1.35 已决定不单独做分栏。
+11. **iOS 主界面**。iPhone 的 Muse 外壳于 0.1.33 完成，0.1.34 起动态和目标由 `NanoMuseScheduler.swift` 实际调度，支持回前台补执行、`BGAppRefreshTask` 和到点的本地通知。iPad 也使用该外壳，外壳与顶部开关位于 阿备 设置。工作室用自有百炼 key 生成，或使用运营者明确启用旧媒体代理的自建中继。限制是 iOS 后台刷新仅发提醒，不执行例程，界面会说明到点提醒用户打开。需要可靠执行时，应通过 hub 交给账号下的电脑。iPad 沿用放大的 iPhone 布局，0.1.35 已决定不单独做分栏。
 12. **Android emoji 形象**。已能接收网页或桌面选择的 emoji 和颜色，重启、切换账号后仍保留。在手机上直接选择 emoji 是另一项待办。
 13. **主题色色块**。0.1.33 已从桌面移除，统一规则为强调色随形象变化。
 14. **Android 记忆页面**。手机将记忆放在设置中，其他客户端提供独立功能页。这是既定设计差异。
@@ -143,7 +143,7 @@ Stelby 在手机（Android、iOS）、电脑和浏览器中提供同一个智能
 23. **自有 key 的默认对话模型**。保存百炼或 OpenRouter key 后，候选由服务商 `/models` 决定。`deepseek-v4.1-flash` 不会自动置顶，目前只有 Cloud 模型组支持 `followPick`。建议在该模型可用时优先显示。
 24. **推理 token 计量**。中继将推理 token 计入补全 token。如果服务商单独报告推理数量，且大于补全数量，则两者相加；否则视为已包含。若服务商单独报告且数量较少，会产生少计。待决定保留此推断规则，还是按服务商分别处理。
 25. **桌面首次引导与首次对话**。0.1.35 已与手机一致：宿主保存 `firstrun.json`，新安装不跳过引导；App 先显示三句固定开场，不消耗 token，再询问称呼，并将模型 `nanomuse-naming` 代码块显示为起名卡片，移除 `take_name` / `ask_user_question`。既定差异是固定开场由客户端叠加、不保存为消息；称呼写入记忆而不修改 `GLOBAL.md`；首次引导的齿轮入口只在当前会话关闭引导。
-26. **macOS 权限**。0.1.35 重新核查后，TCC（macOS 权限管理系统）将内置运行时归入负责进程，因此当时只需开启「Stelby Desktop」。从 0.1.38 起，两项授权改归辅助 App「Stelby Computer Use」，见 [desktop.md](desktop.md#macos-permissions)。仍需在 Mac 验证新授权后的「试一下」、开启录屏后的重启提示、胶囊 `showInactive`（第 17 条）、窗口模式的不依赖 AX 点击与 Retina 映射（第 19 条），以及 0.1.36 后形象点击。形象下方没有拖动区，形象位于标题栏区域下方。完整步骤见 `docs/tasks/mac-check-0.1.36.md`，可由 Mac 上的智能体执行并反馈修复。
+26. **macOS 权限**。0.1.35 重新核查后，TCC（macOS 权限管理系统）将内置运行时归入负责进程，因此当时只需开启「阿备 Desktop」。从 0.1.38 起，两项授权改归辅助 App「阿备 Computer Use」，见 [desktop.md](desktop.md#macos-permissions)。仍需在 Mac 验证新授权后的「试一下」、开启录屏后的重启提示、胶囊 `showInactive`（第 17 条）、窗口模式的不依赖 AX 点击与 Retina 映射（第 19 条），以及 0.1.36 后形象点击。形象下方没有拖动区，形象位于标题栏区域下方。完整步骤见 `docs/tasks/mac-check-0.1.36.md`，可由 Mac 上的智能体执行并反馈修复。
 27. **网页形象短片**。短片目前由形象所在的 Android、iPhone 或桌面设备各自生成，网页版显示静态形象。待决定在运行时增加生成，还是保留网页静态显示。
 28. **Star 请求计数**。策略由中继 `/v1/admin/nudges` 和「控制台 → 请求点 Star」配置，无须更新 App，一天内到达各端。记录中的剩余差异包括：额度耗尽时 Android 每部手机请求一次，其他端相同；起名对话中更换形象可能使首次流程无法进入 `done`，从而不生成首日动态。
 29. **跨设备同一条对话**。0.1.36 已按 `docs/cloud.md` 的约定 C7 在中继 0.19 的 `/v1/sync/*` 保存聊天文字，登录后默认开启，各端「数据控制」可关闭或删除。每账号有一条主要聊天，设备自行执行的例程、目标、动态和受托任务不参与同步。0.1.37 的 C8 将各设备主要聊天按时间合并，远端轮次显示为「来自 Pixel 8」只读气泡，也交给模型读取。启用旁聊同步时，远端旁聊会成为本机聊天；用户消息发送即上传，回复在轮次结束上传，登录后回填历史。桌面将远端轮次追加到 dsh 日志，类型为 `user/message`，来源 `nanomuse-sync`，再由浏览器界面渲染。尚存限制：插件不支持删除，归档不会生成同步删除标记；远端删除的消息只隐藏，不从日志移除；关闭同步要等其他设备下次推拉时收到 `409` 才生效；iOS 的追加式存储会把迟到消息放在本地消息后。`@<device name>` 可请求另一设备执行，电脑需在线，手机需打开 App。iOS 直接发送 hub 提及，没有 `delegate` 工具，同时可自行响应 `task`。
@@ -156,7 +156,7 @@ Stelby 在手机（Android、iOS）、电脑和浏览器中提供同一个智能
 36. **桌面和网页语音**。听写依赖 Web Speech API，它是 Chrome 内的 Google 服务，Electron 不自带，因此桌面打开听写说明页，网页仅在支持它的浏览器中可用。两端目前均不朗读回复。提议经运行时 `/api/speech` 统一处理语音输入输出，使用自有 key 或中继的模型，例如百炼 `paraformer` / `cosyvoice`、OpenAI `whisper` / `tts`；手机继续用系统语音引擎。
 37. **网页数据导出**。桌面通过 `/data/export` 把智能体数据 zip 写入「下载」，网页早期只有形象分享和数据控制。该缺口现已解决：`nanomuse/server/data_export.py` 在内存中打包 `profile.json`、各功能页、通讯录、授权、`threads/`、`sessions/` 及说明各部分的 README。`GET /api/data/export` 直接返回文件，带 `Cache-Control: private, no-store`，异机浏览器也可下载，运行时磁盘不落文件。压缩包不包含 `vault.enc`、`vault.key`、`server_token`、`push-vapid.json`、设置、`logs/`、`workspace/`，单文件超过 64 MB 时跳过，与桌面一致。入口为「设置 → 数据控制 → 下载你的智能体数据」。
 38. **界面语言**。手机跟随系统，Android 为 17 种、iOS 为 9 种；网页可在 App 中选择自动、en、zh-CN；桌面通过 harness 语言设置支持英文、中文。提议按用户需求扩展桌面 `locales.ts`，先考虑 de（德语）和 ja（日语）；手机应用内语言覆盖由上游决定。
-39. **网页首次对话**。已与手机交互一致，由运行时保存状态。`nanomuse/server/firstrun.py` 管理阶段、附加提示词和存储，状态在资料旁的 `firstrun.json`；`nanomuse/fences.py` 解析代码块；路由为 `/api/firstrun*`，WebSocket 消息为 `firstrun`。`web/src/components/FirstConversation.tsx` 显示三句开场和起名卡片，引导清单已移除单独的「认识你的 Stelby」页。称呼同时写入资料和「Call them: …」记忆，运行时不使用 USER.md。身份表单仍在设置中供后续修改。约定补充保存点击「开始」时的 `lang`，保证模型附加提示中的开场与用户看到的一致。完整流程见 [web.md](web.md#the-first-run-and-the-chat-s-opening)。
+39. **网页首次对话**。已与手机交互一致，由运行时保存状态。`nanomuse/server/firstrun.py` 管理阶段、附加提示词和存储，状态在资料旁的 `firstrun.json`；`nanomuse/fences.py` 解析代码块；路由为 `/api/firstrun*`，WebSocket 消息为 `firstrun`。`web/src/components/FirstConversation.tsx` 显示三句开场和起名卡片，引导清单已移除单独的「认识你的 阿备」页。称呼同时写入资料和「Call them: …」记忆，运行时不使用 USER.md。身份表单仍在设置中供后续修改。约定补充保存点击「开始」时的 `lang`，保证模型附加提示中的开场与用户看到的一致。完整流程见 [web.md](web.md#the-first-run-and-the-chat-s-opening)。
 40. **四项模型用途设置，0.1.41**。Android、iOS 和桌面使用统一模型页，保存 key 后提供「用它来做什么」，自有模型对话或屏幕失败后提供「这次改用 nanoMuse Cloud」。网页在「连接」中提供同样四项，由 `PUT /api/connections/gui`、`/image`、`/video` 配置，均支持「自动」，1.0.1 起也支持失败轮次改用 Cloud。网页暂未提供用途卡片，自有 key 表单设置对话来源，图片和视频在各自行配置。1.0.10 可在 [Cloud 网页](cloud.md)使用托管文生图和人物视频。iOS 图片和视频目前仅支持 DashScope API，因此只列阿里云百炼等 DashScope 地址上的自有服务商。后续可按需求补网页用途卡片和 iPhone 的 OpenAI 图片接口。
 41. **在其他设备上开始对话（#815）**。Android、桌面版和 iPhone 均可在「新建对话」中选择目标设备，iPhone 的 Muse 聊天抽屉也提供「电脑」入口。每个对话按设备 ID 记住目标，即使目标离线也能保留独立草稿。Android 和桌面版可作为持久任务的执行设备，iPhone 可向支持此功能的设备发起任务。
 

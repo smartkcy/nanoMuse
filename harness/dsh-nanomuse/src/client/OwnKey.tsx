@@ -369,7 +369,7 @@ function AccountRow({ t, view }: { t: Translate; view: ProvidersView }): ReactNo
     h('span', { className: 'nm-way-icon', style: { color: 'var(--nm-green, #10b981)', background: 'color-mix(in srgb, #10b981 12%, transparent)' } }, h(IconGlobe, { size: 15 })),
     h('div', { className: 'nm-way-main', style: { flex: 1, minWidth: 0 } },
       h('div', { className: 'nm-way-title', style: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px' } },
-        h('span', { style: { fontWeight: 600 } }, 'nanoMuse Cloud'),
+        h('span', { style: { fontWeight: 600 } }, 'Official model source'),
         h('span', { style: { ...muted, fontSize: 12 } }, coverage(t, view.cloud.capabilities)),
         h('span', { style: { fontSize: 11, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, #10b981 15%, transparent)', color: 'var(--nm-green, #10b981)' } }, t('ownKeyConfigured'))
       ),
@@ -478,7 +478,7 @@ export const MODELS_SECTION = 'nanomuse-models'
  */
 export function ModelsLink({ t, view }: { t: Translate; view: ProvidersView }): ReactNode {
   // the slot names the row's id (`custom-2` for a second hand-made endpoint), which is the catalogue id for a vendor
-  const labelOf = (provider: string) => (provider === 'nanomuse' ? 'nanoMuse Cloud' : (view.configured.find((p) => p.id === provider) ?? view.configured.find((p) => p.provider === provider))?.label || provider)
+  const labelOf = (provider: string) => (provider === 'nanomuse' ? 'Official model source' : (view.configured.find((p) => p.id === provider) ?? view.configured.find((p) => p.provider === provider))?.label || provider)
   const line = (slot: { provider: string; model: string }) => (slot.model ? `${labelOf(slot.provider)} · ${slot.model}` : t('mdPick'))
   return h('div', { className: 'nm-card', style: { marginTop: 4 } },
     h('button', { type: 'button', className: 'nm-row nm-row-button', 'data-testid': 'nm-models-link', onClick: () => { settingsBus.openSection?.(MODELS_SECTION) } },
@@ -539,7 +539,7 @@ export function CloudChannelCard({ t, signedIn, onSignIn, onChoose }: { t: Trans
       h('span', { className: 'nm-model-channel-icon' }, h(IconGlobe, { size: 22 })),
       h('div', { className: 'nm-model-channel-main' },
         h('div', { className: 'nm-model-channel-title-row' },
-          h('span', { className: 'nm-model-channel-title' }, 'nanoMuse Cloud'),
+          h('span', { className: 'nm-model-channel-title' }, 'Official model source'),
           h('span', { className: 'nm-model-channel-tag nm-model-channel-tag-blue' }, t('frChannelCloudTag'))),
         h('span', { className: 'nm-model-channel-sub' }, t('frChannelCloudDesc'))),
       h('div', { className: 'nm-model-channel-side' },

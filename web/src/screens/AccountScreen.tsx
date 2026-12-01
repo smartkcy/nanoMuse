@@ -4,12 +4,12 @@ import { api } from "../api";
 import { passwordMinLength } from "../cloud-config";
 import { AllowanceWays } from "../components/AllowanceWays";
 import { PageBar } from "../components/BackBar";
+import { useCloudConfig } from "../components/CloudConfig";
 import { inputCls, primaryBtn, secondaryBtn } from "../components/Form";
 import { SignIn } from "../components/SignIn";
-import { StarNudgeOnce, useCloudConfig } from "../components/StarNudge";
-import { useT, intlLocale } from "../i18n";
-import { useStore } from "../store";
+import { intlLocale, useT } from "../i18n";
 import { ownKeyLine } from "../region";
+import { useStore } from "../store";
 import type { CloudAccount, CloudEvent, CloudMe, CloudSession, UsageRow } from "../types";
 import { cx, relativeSeconds } from "../util";
 
@@ -52,7 +52,7 @@ export function AccountScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <PageBar title={t("Account")} description={signedIn ? t("nanoMuse Cloud · one account for all your devices") : t("Sign in to nanoMuse Cloud")} />
+      <PageBar title={t("Account")} description={signedIn ? t("Official model source · one account for all your devices") : t("Sign in to Official model source")} />
 
       <div className="flex-1 overflow-y-auto px-4 pb-8 space-y-4">
         {!signedIn ? (
@@ -62,14 +62,12 @@ export function AccountScreen() {
                 allowance: (cfg.allowance_cny ?? 10).toFixed(0),
               })}
             </p>
-            <SignIn onSignedIn={() => toast(t("Signed in to nanoMuse Cloud."))} />
+            <SignIn onSignedIn={() => toast(t("Signed in to Official model source."))} />
           </Section>
         ) : (
           <>
             <Identity account={account} me={me} />
-            {me && (
-              <StarNudgeOnce moment="signed_in" />
-            )}
+
             {me && <Allowance me={me} onChanged={() => void load()} />}
             {me?.invite?.code && <Invite invite={me.invite} />}
             {me && <Usage me={me} />}
@@ -215,7 +213,7 @@ function DataControlsLink({ me }: { me: CloudMe }) {
           <DatabaseZap size={18} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-medium">{t("Help improve Stelby's AI models")}</span>
+          <span className="block text-[14px] font-medium">{t("Help improve abei's AI models")}</span>
           <span className="block text-[12.5px] text-muted">
             {ct.on ? t("On") : t("Off")}
             {ct.samples > 0 && ` · ${t("{n} turns kept so far", { n: String(ct.samples) })}`}
@@ -242,7 +240,7 @@ function Invite({ invite: inv }: { invite: NonNullable<CloudMe["invite"]> }) {
     }
   };
   const share = async () => {
-    const text = t("Try Stelby with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}", { code: inv.code, link });
+    const text = t("Try abei with me, a fully open-source personal agent, free to use. Sign up with my code {code}: {link}", { code: inv.code, link });
     const nav = navigator as Navigator & { share?: (data: { text: string }) => Promise<void> };
     if (nav.share) {
       try {
@@ -557,7 +555,7 @@ function SignOut({ account, onDone }: { account: CloudAccount | null; onDone: ()
   const run = async (what: "here" | "all" | "delete") => {
     const ask =
       what === "here"
-        ? t("Sign out of nanoMuse Cloud on this device? The hub and the Cloud model stop working here until you sign in again.")
+        ? t("Sign out of Official model source on this device? The hub and the Cloud model stop working here until you sign in again.")
         : what === "all"
           ? t("Sign out on every device, including this one?")
           : t("Delete the account? The relay forgets your identifier, your devices and your usage. This cannot be undone.");

@@ -57,10 +57,10 @@ class PromptDietTest {
             "CLI tools at /usr/local/bin with the `android-` prefix give you access to Android framework capabilities.\n" +
             "- android-alarm — schedule alarms/timers (`schedule <HH:MM>`).\n" +
             "- android-weather <latitude> <longitude> — Open-Meteo forecast.\n" +
-            "- minis-open <url-or-path>: Opens a resource inside Stelby without leaving the chat. " + "x".repeat(700) + "\n" +
+            "- minis-open <url-or-path>: Opens a resource inside abei without leaving the chat. " + "x".repeat(700) + "\n" +
             "- minis-sessions-cli: Manage chat sessions. Run --help for full options.\n" +
             "- minis-model-use: Invoke other LLM models pre-configured by the user. " + "x".repeat(1600) + "\n" +
-            "- minis-config: Read or change Stelby settings programmatically. " + "x".repeat(1500) + "\n" +
+            "- minis-config: Read or change abei settings programmatically. " + "x".repeat(1500) + "\n" +
             "- minis-scheduled: Create and manage scheduled tasks. " + "x".repeat(800) + "\n" +
             "- minis-new-thing: a CLI this diet does not know about.\n" +
             "Interactive terminal: minis://open_terminal opens a terminal. " + "x".repeat(500) +

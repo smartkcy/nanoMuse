@@ -443,7 +443,7 @@ async def test_operator_runs_on_the_computer(settings: Settings, fake_screen) ->
         [
             step("open", "Open the text editor", text="gedit"),
             step("left_click", "Click in the document", coordinate=[499, 499]),
-            step("type", "Type the note", text="hello from Stelby"),
+            step("type", "Type the note", text="hello from abei"),
             step("key", "Save with Ctrl+S", keys=["ctrl", "s"]),
             step("answer", "Report", text="Saved the note."),
         ]
@@ -467,7 +467,7 @@ async def test_operator_runs_on_the_computer(settings: Settings, fake_screen) ->
     assert outcome.status == "done" and outcome.message == "Saved the note." and outcome.steps == 5
     assert hands.calls[0] == ("open", "gedit")
     assert hands.calls[1] == ("click", 959.0, 539.5, "left", 1)  # 999-grid → 1920×1080
-    assert ("type", "hello from Stelby") in hands.calls and ("key", ("ctrl", "s")) in hands.calls
+    assert ("type", "hello from abei") in hands.calls and ("key", ("ctrl", "s")) in hands.calls
     # The screenshot-only click has no trusted node, and saving is independently sensitive.
     assert [r.summary for r in ui.requests] == [
         'computer_act: click "Click in the document" at (959,539.5) in Firefox (firefox)',

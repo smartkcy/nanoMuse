@@ -290,7 +290,7 @@ export function makeOnboarding(t: Translate, _actions: OnboardingActions) {
     if (!decided || !status || stage === null) return null
 
     const profile = live.streaming ? live.profile : status.profile
-    const name = profile?.name || 'Stelby'
+    const name = profile?.name || 'abei'
 
     const showcases = [
       { id: 'avatar', icon: '🎨', title: t('frTask1Title'), desc: t('frTask1Desc'), prompt: t('frTask1Prompt'), reqHint: t('frTaskReqAvatar') },

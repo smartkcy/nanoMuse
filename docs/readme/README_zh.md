@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../assets/brand/stelby-cover.png" alt="Stelby：开源的个人智能体，面向你的每一台设备">
+  <img src="../../assets/brand/stelby-cover.png" alt="阿备：开源的个人智能体，面向你的每一台设备">
 </p>
 
-> Stelby 基于 [nanoMuse](https://github.com/nano-muse/nanoMuse) 二次开发，使用独立的名称与图标。下方上游发布链接仍安装上游应用。请从本仓库源码构建 Stelby，参见[品牌说明](../zh/brand.md)。
+> abei 基于 [nanoMuse](https://github.com/nano-muse/nanoMuse) 二次开发，使用独立的名称与图标。下方上游发布链接仍安装上游应用。请从本仓库源码构建 abei，参见[品牌说明](../zh/brand.md)。
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -32,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**Stelby 是一个开源的个人智能体，面向你的每一台设备。** 一个有名字、有自己形象的智能体，和 Meta 的 [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 是同一类东西：不只回答问题，而是动手做事；App 关了也继续干；记得你；遇到无法撤销的操作会先停下来问你。
+**abei 是一个开源的个人智能体，面向你的每一台设备。** 一个有名字、有自己形象的智能体，和 Meta 的 [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 是同一类东西：不只回答问题，而是动手做事；App 关了也继续干；记得你；遇到无法撤销的操作会先停下来问你。
 
 *nano* 的意思是完整的一套，小到你自己就能跑、能部署：手机 App、桌面 App、网页控制台，还有把它们连在一起的中继，都在这个仓库里，GPL-3.0-or-later。**[免费、开源、非营利。一起把它做好。](../../CONTRIBUTING.md)** 登录就有一份免费的模型额度，走社区中继，钱是开发者出的；用完可以[换自己的 key](../own-key.md)。同一套中继也能跑在你自己的服务器上，数据不用出门。最新版本：**1.0.10 Bridge**，[发布说明](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [在线体验](https://demo.nanomuse.dev/)。
 
 > [!NOTE]
-> **Stelby 在持续进化**
+> **abei 在持续进化**
 >
-> 个人智能体不该只长在别人的云里，Stelby 想做一个开源、低成本的平替：装在自己的设备上，模型自己选，中继也能自己架。我们希望和全球的开发者、使用者一起，让每个人真正拥有自己的个人智能体。提个 [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) 或者发个 [PR](../../CONTRIBUTING.md) 都是在帮 Stelby 变得更好。
+> 个人智能体不该只长在别人的云里，abei 想做一个开源、低成本的平替：装在自己的设备上，模型自己选，中继也能自己架。我们希望和全球的开发者、使用者一起，让每个人真正拥有自己的个人智能体。提个 [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) 或者发个 [PR](../../CONTRIBUTING.md) 都是在帮 abei 变得更好。
 
 https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
@@ -60,7 +60,7 @@ https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
 | | |
 |---|---|
-| **浏览器** | [demo.nanomuse.dev](https://demo.nanomuse.dev/)：一台模拟手机上的 Stelby，登录后体验。这是演示；下面的客户端才是正式的 |
+| **浏览器** | [demo.nanomuse.dev](https://demo.nanomuse.dev/)：一台模拟手机上的 abei，登录后体验。这是演示；下面的客户端才是正式的 |
 | **Android** 8.0 以上，arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk)：每个版本同一把签名，覆盖安装即可升级 |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc)：测试版，已通过 Apple 的 beta 审核；从这个链接安装 · [iOS](../ios.md) |
 | **macOS** 12 以上 | [Apple 芯片](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg)。没有公证：第一次右键 → 打开 |
@@ -93,7 +93,7 @@ https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
 ## 怎么工作
 
-每台设备上都跑着自己的智能体：手机上在 APK 里（proot 下的 Alpine Linux、shell、浏览器、MCP），电脑上在 Stelby Desktop 里（DeepSeek Harness 加上负责「手」的 Python 运行时）。登录后它们在中继上相遇，可以互相拜托；对话的文字经中继传递，文件和截图留在产生它们的设备上。
+每台设备上都跑着自己的智能体：手机上在 APK 里（proot 下的 Alpine Linux、shell、浏览器、MCP），电脑上在 abei Desktop 里（DeepSeek Harness 加上负责「手」的 Python 运行时）。登录后它们在中继上相遇，可以互相拜托；对话的文字经中继传递，文件和截图留在产生它们的设备上。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android、桌面端（Mac、Windows、Linux）、iPhone 和 iPad、网页版围绕同一个账号：中继负责登录，并在设备之间同步对话" width="92%">
@@ -103,7 +103,7 @@ https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
 ## 和 Muse、OpenMinis 的对比
 
-| | Meta Muse | OpenMinis | Stelby |
+| | Meta Muse | OpenMinis | abei |
 |---|---|---|---|
 | 智能体跑在哪 | 每人一台云端 VM | 装了它的那台手机 | 你的手机、你的电脑，或者你自己的服务器，一个账号串起来 |
 | 没有 API 的 App | 碰不到；VM 不碰你的设备 | Android 上的一个无障碍 CLI | 手机和电脑上都把屏幕当手：看截图，先试 API，登录由你接管。iOS 上没有，系统不允许 |
@@ -179,7 +179,7 @@ https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
 ## ⭐️ 引用
 
-如果 Stelby 对你有帮助，欢迎引用我们的论文。
+如果 abei 对你有帮助，欢迎引用我们的论文。
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
@@ -195,7 +195,7 @@ https://github.com/user-attachments/assets/bf0ec2ae-59aa-4358-9dd0-c9d045ee7bee
 
 ## 致谢
 
-Stelby 站在别人的工作之上；条款见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+abei 站在别人的工作之上；条款见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis)：手机 App 所基于的端侧智能体，沙箱来自 [proot](https://github.com/nano-muse/proot) 和 [Alpine Linux](https://alpinelinux.org/)。
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)：桌面 App 作为插件运行在它上面。
@@ -205,13 +205,13 @@ Stelby 站在别人的工作之上；条款见 [THIRD_PARTY_NOTICES.md](../../TH
 
 ## 声明
 
-Stelby 是独立的社区项目，与 Meta Platforms, Inc. 无关，也未获其背书；Muse 是他们的商标。小龙是本项目自己的。
+abei 是独立的社区项目，与 Meta Platforms, Inc. 无关，也未获其背书；Muse 是他们的商标。小龙是本项目自己的。
 
 ## 许可
 
 [GPL-3.0-or-later](../../LICENSE)。手机 App 基于 OpenMinis 1.13（GPL-3.0），自 2026-09-24 起修改，见 [NOTICE](../../NOTICE)。Python 线更早的版本是 MIT（tag `pre-openminis`）。
 
 <p align="center">
-  <em>感谢来访 ✨ Stelby。</em><br><br>
+  <em>感谢来访 ✨ abei。</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

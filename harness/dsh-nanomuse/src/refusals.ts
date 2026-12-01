@@ -216,37 +216,37 @@ export function parseRelayFailure(message: string, code?: string): RelayRefusal 
 export function refusalSentence(refusal: RelayRefusal): string {
   switch (refusal.kind) {
     case 'exhausted':
-      return 'The free allowance is used up. Add a key of your own, sign in with a plan you already pay for, or invite a friend, all under Settings → nanoMuse Cloud. Your sign-in and your devices keep working.'
+      return 'The free allowance is used up. Add a key of your own, sign in with a plan you already pay for, or invite a friend, all under Settings → Official model source. Your sign-in and your devices keep working.'
     case 'allowance_paused':
-      return 'The free allowance is paused on this relay for now, not used up. Add a key of your own or sign in with a plan you already pay for, both under Settings → nanoMuse Cloud. Your sign-in, your devices and what is left stay as they are.'
+      return 'The free allowance is paused on this relay for now, not used up. Add a key of your own or sign in with a plan you already pay for, both under Settings → Official model source. Your sign-in, your devices and what is left stay as they are.'
     case 'too_large':
       return 'That message is too large for the model. Shorten it, leave out some attachments, or start a new chat.'
     case 'content_rejected':
       return "The model provider's content check declined this request. Try different words, or start a new chat if it keeps happening: the words it objects to can be earlier in the conversation."
     case 'signed_out':
-      return 'This sign-in is no longer valid. Sign in again under Settings → nanoMuse Cloud.'
+      return 'This sign-in is no longer valid. Sign in again under Settings → Official model source.'
     case 'disabled':
-      return refusal.message || 'This account cannot use nanoMuse Cloud right now.'
+      return refusal.message || 'This account cannot use Official model source right now.'
     case 'daily_cap':
       return refusal.message || "Today's share of the allowance is used up."
     case 'busy':
       return 'Too many requests at once. Wait a moment and try again.'
     case 'model':
-      return 'nanoMuse Cloud does not offer that model any more. Pick another under Settings → nanoMuse Cloud.'
+      return 'Official model source does not offer that model any more. Pick another under Settings → Official model source.'
     case 'relay_down':
-      return 'nanoMuse Cloud did not answer. Try again in a moment.'
+      return 'Official model source did not answer. Try again in a moment.'
     case 'unreachable':
-      return 'Could not reach nanoMuse Cloud. Check the connection and try again.'
+      return 'Could not reach Official model source. Check the connection and try again.'
     case 'service_paused':
-      return 'nanoMuse Cloud is paused by its operator for now; your sign-in and your data are kept. Try again later.'
+      return 'Official model source is paused by its operator for now; your sign-in and your data are kept. Try again later.'
     case 'sync_paused':
       return 'Conversation sync is paused on this relay for now; what is stored is kept and your devices keep working on their own.'
     case 'hub_paused':
       return 'The device hub is paused on this relay for now; each device keeps working on its own.'
     case 'cloud_off':
-      return 'nanoMuse Cloud models are switched off under Settings → Models, and this chat still runs on one, so nothing was sent. Pick another model for the chat, start a new chat, or use nanoMuse Cloud this time.'
+      return 'Official model source models are switched off under Settings → Models, and this chat still runs on one, so nothing was sent. Pick another model for the chat, start a new chat, or use Official model source this time.'
     case 'other':
-      return refusal.message || 'nanoMuse Cloud could not complete the request.'
+      return refusal.message || 'Official model source could not complete the request.'
   }
 }
 

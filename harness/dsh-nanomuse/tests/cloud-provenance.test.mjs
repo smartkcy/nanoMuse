@@ -120,7 +120,7 @@ async function cloud(origin, { staleDoor = false, again } = {}) {
   const fake = fakeContext()
   if (again) Object.assign(fake.settings, structuredClone(again.settings))
   await fake.ctx.credentials.set(TOKEN_REF, 'account-key')
-  if (staleDoor) fake.settings[LLM_ROW].providers[PROVIDER_ID] = { displayName: 'nanoMuse Cloud', api: 'openai-completions', baseURL: 'http://127.0.0.1:1/v1', apiKeyEnv: 'x', models: [{ id: 'deepseek-v4.1-flash' }] }
+  if (staleDoor) fake.settings[LLM_ROW].providers[PROVIDER_ID] = { displayName: 'Official model source', api: 'openai-completions', baseURL: 'http://127.0.0.1:1/v1', apiKeyEnv: 'x', models: [{ id: 'deepseek-v4.1-flash' }] }
   if (!again) await writeFile(statePath, JSON.stringify({ deviceId: 'pc-dsh-test01', account: { id: 'acct-1', channel: 'email', hint: 'a***@example.org', member: false, region: 'intl' }, models: ACCOUNT_MODELS, update: { checkedAt: Date.now() } }))
   const svc = new NanomuseCloud(fake.ctx, { baseURL: origin, deviceName: 'test-desktop', statePath })
   svc.hub.start = () => undefined
@@ -165,7 +165,7 @@ test('the provider row points at the door, a stale row is pointed at today\'s; a
   try {
     const row = out.settings[LLM_ROW].providers[PROVIDER_ID]
     assert.equal(row.baseURL, out.svc.relayDoor.openaiBase, 'the stale port was replaced')
-    assert.equal(row.displayName, 'nanoMuse Cloud', 'the rest of the row stayed')
+    assert.equal(row.displayName, 'Official model source', 'the rest of the row stayed')
     assert.match(row.baseURL, /^http:\/\/127\.0\.0\.1:\d+\/v1$/)
     assert.equal(out.loader.writes, 1, 'one write, once the loader was ready')
 
@@ -206,7 +206,7 @@ test('#701: init returns while a stale row still waits for the loader; the row i
   const fake = fakeContext()
   await fake.ctx.credentials.set(TOKEN_REF, 'account-key')
   // the row 1.0.7 wrote: the relay itself, no door
-  fake.settings[LLM_ROW].providers[PROVIDER_ID] = { displayName: 'nanoMuse Cloud', api: 'openai-completions', baseURL: `${r.origin}/v1`, apiKeyEnv: 'x', models: [{ id: 'deepseek-v4.1-flash' }] }
+  fake.settings[LLM_ROW].providers[PROVIDER_ID] = { displayName: 'Official model source', api: 'openai-completions', baseURL: `${r.origin}/v1`, apiKeyEnv: 'x', models: [{ id: 'deepseek-v4.1-flash' }] }
   await writeFile(join(home, 'cloud.json'), JSON.stringify({ deviceId: 'pc-dsh-test01', account: { id: 'acct-1', channel: 'email', hint: 'a***@example.org', member: false, region: 'intl' }, models: ACCOUNT_MODELS, update: { checkedAt: Date.now() } }))
   const svc = new NanomuseCloud(fake.ctx, { baseURL: r.origin, deviceName: 'test-desktop', statePath: join(home, 'cloud.json') })
   svc.hub.start = () => undefined

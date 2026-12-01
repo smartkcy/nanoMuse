@@ -1,49 +1,39 @@
-# Stelby 品牌
+# 阿备品牌
 
-Stelby 基于 [nanoMuse](https://github.com/nano-muse/nanoMuse) 二次开发，遵循 GPL-3.0-or-later。独立名称与图标用于区分本仓库和上游。英文短句为 “A little star by your side.”。
+中文名为「阿备」，英文名为小写「abei」。阿备基于 [nanoMuse](https://github.com/nano-muse/nanoMuse) 二次开发，保留 GPL-3.0-or-later 许可和上游署名。
 
-![Stelby 图标](../app-icon.png)
+![阿备图标](../app-icon.png)
 
-## 标志 {#the-mark}
+## 图标母图
 
-标志由暖黄色的圆润四角星、小圆孔和米白色环绕轨迹组成，使用深蓝底色。矢量母版为 `assets/brand/stelby-mark.svg`，由选定的生成概念图描摹、简化而来。`assets/brand/stelby-icon.svg` 和 `stelby-icon-1024.png` 是应用图标，`stelby-cover.png` 是 README 头图。
+唯一全彩母图为 `assets/brand/abei-icon-source.png`，1254×1254 RGB。它是用户确认的图案：深青背景、米白色小写 a 与笑脸、橙色叶片。正式图标仅按平台尺寸缩放，不重新描绘或改变颜色。
 
-应用图标代表软件本身。现有默认小龙与用户选择的形象仍代表对话中的助手。本次修改不替换已保存的名字或形象。
+网页 SVG 内嵌同一母图。iOS 图标为 1024×1024 不透明 RGB 方图，圆角交给系统处理。Android 自适应前景、通知栏和主题图标根据母图提取透明或单色轮廓。Windows 提供同图案的 PNG 与多尺寸 ICO。
 
-## 颜色 {#colour}
+旧的 `nanomuse-*`、`stelby-*` 文件名和原生资源 ID 作为兼容入口保留，内容全部更新为阿备图标。应用标识与用户的个人助手头像分别保存。
 
-| 设计变量 | 值 | 用途 |
-|---|---|---|
-| 深蓝 | `#252744` | 图标底色，以及黄色背景上的深色文字 |
-| 深色蓝 | `#191B32` | 深色图标外观 |
-| 星星 | `#FFD877` | 星星和深色主题强调色 |
-| 轨迹 | `#FFF8EA` | 轨迹和浅色细节 |
-| 浅色操作 | `#454972` | 浅色主题操作按钮和链接 |
-| 浅色选中 | `#EEEDF6` | 选中行和标签 |
+## 文字与模型源
 
-保持标志朝向和周围留白。通知栏与 Android 主题图标使用单色轮廓，彩色图标保留星星与轨迹的颜色区分。iOS 安装图标输出不透明方图，由系统裁切圆角。
+中文界面、权限文案及 iOS 中文桌面名称使用「阿备」，英文与其他语言使用「abei」。邮件发件人显示为「阿备 · abei」，中文正文使用阿备，英文正文使用 abei。页脚链接读取自部署地址。
 
-## 重新生成 {#regeneration}
+账户提供的模型统一显示为「官方模型源」；英文为 “Official model source”。用户必须登录才能选择它。
 
-在仓库根目录使用 Python 3.11 或更高版本，安装 Playwright 与 Chromium 后运行：
+## 生成
+
+使用 Python 3.11+，安装 Pillow、Playwright 和 Chromium 后运行：
 
 ```sh
 python scripts/rebrand.py
 python scripts/gen-brand-assets.py
 python scripts/gen-android-icons.py
 python scripts/gen-ios-icons.py
-python scripts/rebrand.py --check
-cd web && npm run check && npm run build
+python scripts/rebrand-stelby.py --check
 ```
 
-生成器同时更新桌面插件内联路径、iOS 登录和启动资源、旧版 Android 图标、通知矢量、桌面各尺寸图标与网页图标文件。既有 `nanomuse-*` 资源文件名保留为兼容入口。修改母版和生成器，不直接修改生成文件。
+`rebrand-stelby.py` 为兼容旧调用而保留脚本名，实际应用当前阿备品牌。生成资源不等于编译 EXE、APK 或 IPA；原生安装包需要另行明确构建。
 
-## 兼容与上游 {#compatibility-and-upstream}
+## 兼容性
 
-公开应用名称为 Stelby。Kotlin 包名、Gradle namespace、应用与 bundle ID、Python 包和 CLI 命令、URL scheme、协议头和既有存储路径保留原有标识，以继续读取已有数据并维护上游子树。这不会生成可与上游同时安装的独立应用。
+保留应用包名、bundle ID、Gradle namespace、Python 包、CLI、协议头、URL scheme、账号与数据目录，保证读取既有数据。配置中的模型和密钥沿用现有值。保留 LICENSE、NOTICE、第三方许可、源码链接和上游历史记录。
 
-中继服务名称仍为 nanoMuse Cloud，配置地址保持原样。尚未配置独立地址的源码、问题反馈、隐私和历史发布链接仍指向上游。README 下载链接安装的是上游发布版本，获取 Stelby 需要构建本仓库源码。
-
-Windows 默认关闭官方自动更新。设置 `NANOMUSE_ENABLE_OFFICIAL_UPDATES=1` 可显式启用既有上游更新渠道，但可能重新安装上游品牌版本。分发独立维护的更新前，应配置自己的发布渠道。
-
-保留 `LICENSE`、`NOTICE`、第三方许可与上游署名。更名不改变许可、版本号、账号数据和上游成果归属。
+Windows 默认关闭上游自动更新，以免安装回上游品牌版本。独立维护的更新应使用自己的发布渠道。

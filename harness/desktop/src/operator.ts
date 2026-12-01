@@ -152,7 +152,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
 /** What a Mac without Screen Recording is told — the one text, from `/info` and from a refused `/screenshot` alike. */
-export const SCREEN_PERMISSION_TEXT = "macOS: switch on Stelby Desktop under System Settings → Privacy & Security → Screen Recording, then quit and reopen the app.";
+export const SCREEN_PERMISSION_TEXT = "macOS: switch on abei Desktop under System Settings → Privacy & Security → Screen Recording, then quit and reopen the app.";
 /** A channel below this in every sampled pixel means a black picture (macOS without the permission). */
 const BLACK_LEVEL = 8;
 
@@ -259,7 +259,7 @@ export class Operator {
             ? helper
               ? HELPER_SCREEN_PERMISSION_TEXT
               : SCREEN_PERMISSION_TEXT
-            : `macOS: switch on ${helper ? "Stelby Computer Use" : "Stelby Desktop"} under System Settings → Privacy & Security → ${missing.join(" and ")}${p.screen || helper ? "" : ", then quit and reopen the app"}.`,
+            : `macOS: switch on ${helper ? "abei Computer Use" : "abei Desktop"} under System Settings → Privacy & Security → ${missing.join(" and ")}${p.screen || helper ? "" : ", then quit and reopen the app"}.`,
         };
       }
     }
@@ -639,7 +639,7 @@ export class Operator {
     try {
       return await helper.execute({ ...action, action: kind, ...(start ? { x: start.x, y: start.y } : {}), ...(end ? { x2: end.x, y2: end.y } : {}) });
     } catch (exc) {
-      if (exc instanceof MacHelperError) throw new OperatorError(exc.status === 403 ? `macOS: switch on Stelby Computer Use under System Settings → Privacy & Security → Accessibility.` : exc.message, exc.status === 403 ? 403 : exc.status >= 500 ? 503 : exc.status);
+      if (exc instanceof MacHelperError) throw new OperatorError(exc.status === 403 ? `macOS: switch on abei Computer Use under System Settings → Privacy & Security → Accessibility.` : exc.message, exc.status === 403 ? 403 : exc.status >= 500 ? 503 : exc.status);
       throw exc;
     }
   }

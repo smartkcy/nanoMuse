@@ -26,7 +26,6 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -102,16 +101,7 @@ fun AllowanceWaysCard(
     LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1500); copied = false } }
     // The star row shows when the policy makes this moment due (StarPrompt: once, past the
     // cooldown, under the cap) and goes once the person has been to GitHub from any ask.
-    val starAsk = remember(exhausted) {
-        val ask = io.github.nanomuse.community.StarPrompt.Ask(io.github.nanomuse.community.StarPrompt.Moment.EXHAUSTED)
-        when {
-            !exhausted -> false
-            io.github.nanomuse.community.StarPrompt.shownThisRun(ask) -> true // the card scrolled back into view
-            io.github.nanomuse.community.StarPrompt.due(context, ask) -> { io.github.nanomuse.community.StarPrompt.markShown(context, ask); true }
-            else -> false
-        }
-    }
-    var starred by remember { mutableStateOf(io.github.nanomuse.community.StarPrompt.starred(context)) }
+
     val link = info.inviteUrl.ifBlank { account?.inviteUrl.orEmpty() }.ifBlank {
         "https://nanomuse.cn/web/?invite=" + account?.inviteCode.orEmpty()
     }
@@ -256,7 +246,7 @@ fun AllowanceWaysCard(
                     Spacer(Modifier.width(5.dp))
                     Text(stringResource(R.string.nm_ways_invite_share), fontSize = 13.sp, color = MuseTones.action)
                 }
-                TextButton(onClick = { clipboard.setPlainText("Stelby", link); copied = true }) {
+                TextButton(onClick = { clipboard.setPlainText("abei", link); copied = true }) {
                     Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                     Spacer(Modifier.width(5.dp))
                     Text(stringResource(if (copied) R.string.nm_cloud_invite_copied else R.string.nm_ways_invite_copy), fontSize = 13.sp, color = MuseTones.action)
@@ -264,18 +254,7 @@ fun AllowanceWaysCard(
             }
 
             // ⑥ a star — asked only when the pool is spent, and only until the person went
-            if (starAsk && !starred) {
-                Way(Icons.Outlined.StarOutline, Color(0xFFF5A623), remember { io.github.nanomuse.community.StarPrompt.text(context, io.github.nanomuse.community.StarPrompt.Ask(io.github.nanomuse.community.StarPrompt.Moment.EXHAUSTED)) }, null) {
-                    TextButton(onClick = { io.github.nanomuse.community.StarPrompt.open(context); starred = true }) {
-                        Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
-                        Spacer(Modifier.width(5.dp))
-                        Text(stringResource(R.string.nm_star_action), fontSize = 13.sp, color = MuseTones.action)
-                    }
-                    TextButton(onClick = { io.github.nanomuse.community.StarPrompt.markStarred(context); starred = true }) {
-                        Text(stringResource(R.string.nm_star_done), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
+
         }
     }
 }

@@ -225,7 +225,7 @@ class TaskBudgetSettings(BaseModel):
 
 
 class AgentSettings(BaseModel):
-    name: str = "Stelby"
+    name: str = "abei"
     max_steps: int = 30
     # Where the agent's files live. A relative path is relative to the current directory, which is
     # what a terminal user expects. When nothing is configured, Settings resolves it: a `workspace/`
@@ -646,7 +646,7 @@ class HandsSettings(BaseModel):
 
 
 class CloudSettings(BaseModel):
-    """nanoMuse Cloud: the relay the phone signs in to with a phone-number or e-mail code. The
+    """Official model source: the relay the phone signs in to with a phone-number or e-mail code. The
     account key lives in the vault (``NANOMUSE_CLOUD_KEY``); ``base_url`` is the relay.
     Signed in, the relay can be the model provider and the hub is reachable."""
 

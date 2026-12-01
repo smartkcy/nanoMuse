@@ -1,6 +1,6 @@
 # 使用自己的 key {#换成自己的-key}
 
-Stelby 免费、非营利，但调用模型需要付费。开发者为每个账号承担一笔起始额度，具体金额以 App 显示的中继数据为准。中继是负责账号和设备间通信的服务器。额度用完后，可以直接使用模型服务商的 key（调用服务所需的密钥），或在 App 中登录已经付费的 ChatGPT、Claude、Kimi 等套餐，无需 Stelby 再提供额度。
+阿备 免费、非营利，但调用模型需要付费。开发者为每个账号承担一笔起始额度，具体金额以 App 显示的中继数据为准。中继是负责账号和设备间通信的服务器。额度用完后，可以直接使用模型服务商的 key（调用服务所需的密钥），或在 App 中登录已经付费的 ChatGPT、Claude、Kimi 等套餐，无需 阿备 再提供额度。
 
 所有客户端共用一份服务商目录，标明各家的能力：对话、屏幕操作（模型根据截图决定如何操作）、图片生成（用于形象工作室）、视频生成（用于形象短视频）。如果当前没有配置支持某功能的服务商，界面会暂不提供该功能，并说明哪些服务商支持它，其他功能照常使用。
 
@@ -51,13 +51,13 @@ Android、iPhone 和桌面版都在 设置 → 模型 配置；网页控制台�
 | LLMTR | ● | | | | 海外 | [llmtr.com](https://llmtr.com/dashboard/keys) |
 | Ollama / LM Studio / vLLM（本机） | ● | | | | 都可以 | 不需要 key |
 
-视频一栏只有百炼，是因为 Stelby 当前接入的是百炼视频 API（程序调用服务的接口）。其他厂商的视频模型使用各自的任务接口，本轮尚未接入。图片方面，OpenRouter 使用 Image API，例如 `openai/gpt-image-2`；Gemini 使用 `gemini-2.5-flash-image`。
+视频一栏只有百炼，是因为 阿备 当前接入的是百炼视频 API（程序调用服务的接口）。其他厂商的视频模型使用各自的任务接口，本轮尚未接入。图片方面，OpenRouter 使用 Image API，例如 `openai/gpt-image-2`；Gemini 使用 `gemini-2.5-flash-image`。
 
 表格来自仓库目录 [`nanomuse/llm/providers.json`](../../nanomuse/llm/providers.json)。客户端和中继都读取它，其中包括接口地址、默认模型及支持能力，相关信息已在 2026 年 10 月对照厂商文档核验。
 
 ## 创建 key {#making-a-key}
 
-基本流程都是：注册服务商账号，在控制台创建 API key，再填入 Stelby。**key 只应填在 Stelby 的配置中，不要发给他人，也不要粘贴进聊天**。
+基本流程都是：注册服务商账号，在控制台创建 API key，再填入 阿备。**key 只应填在 阿备 的配置中，不要发给他人，也不要粘贴进聊天**。
 
 - **阿里云百炼**。 用已完成实名认证的阿里云账号登录 [bailian.console.aliyun.com](https://bailian.console.aliyun.com/)，首次进入先选择「开通百炼服务」，再到 [API-KEY 页](https://bailian.console.aliyun.com/?apiKey=1) 创建 key，其开头为 `sk-`。新账号会在一定期限内获得免费 token，token 是模型输入和输出的计量单位。可在控制台设置用量告警。
 - **DeepSeek**。 在 [platform.deepseek.com](https://platform.deepseek.com/) 注册、充值并创建 key，基础地址为 `https://api.deepseek.com/v1`。
@@ -68,7 +68,7 @@ Android、iPhone 和桌面版都在 设置 → 模型 配置；网页控制台�
 - **MiniMax**。 中国大陆版在 [platform.minimaxi.com](https://platform.minimaxi.com/user-center/basic-information/interface-key) 创建 key，地址为 `https://api.minimaxi.com/v1`；国际版地址为 `https://api.minimax.io/v1`。
 - **OpenRouter**。 用 Google、GitHub 或邮箱登录 [openrouter.ai](https://openrouter.ai/)，在「Credits」充值，再到「Keys」创建 key，其开头为 `sk-or-v1-`。「Settings → Limits」可以为 key 设置每月用量上限。
 - **OpenAI**。 在 [platform.openai.com](https://platform.openai.com/api-keys) 创建 key，地址为 `https://api.openai.com/v1`。
-- **Anthropic**。 在 [platform.claude.com](https://platform.claude.com/settings/keys) 创建 key。Stelby 直接调用 Anthropic 原生 API，无需兼容层。
+- **Anthropic**。 在 [platform.claude.com](https://platform.claude.com/settings/keys) 创建 key。阿备 直接调用 Anthropic 原生 API，无需兼容层。
 - **Google Gemini**。 在 [aistudio.google.com/apikey](https://aistudio.google.com/apikey) 创建 key，地址为 `https://generativelanguage.googleapis.com/v1beta/openai`。
 - **xAI、Groq、Mistral**。 在各自控制台创建 key，地址依次为 `https://api.x.ai/v1`、`https://api.groq.com/openai/v1`、`https://api.mistral.ai/v1`。
 - **OpenCode Zen**。 从 [opencode.ai/auth](https://opencode.ai/auth) 获取 key，按请求从余额扣费，部分模型免费。地址为 `https://opencode.ai/zen/v1`。此处只接入 OpenAI 格式的模型，只支持对话。OpenCode 列出的视觉模型 `deepseek-v4-flash-vision-exp` 已被 DeepSeek 在自家平台停用，因此不提供屏幕操作。OpenCode 只提供 key，没有可供这里使用的套餐登录方式。
@@ -84,7 +84,7 @@ Android、iPhone 和桌面版都在 设置 → 模型 配置；网页控制台�
 - **Synap**。 从 [synap402.com/account.html#keys](https://synap402.com/account.html#keys) 获取 key，按量计费，提供开放权重模型（Qwen3 Coder、Qwen3.5、GLM、DeepSeek V4、gpt-oss、Gemma 等），按 token 计的价格见公开的 `https://synap402.com/v1/models` 列表（[当前价格](https://synap402.com/pricing.html)）。地址为 `https://synap402.com/v1`。默认模型是 `qwen3-coder-30b`，也可选列表内其他 id。此处只通过 OpenAI 格式提供对话。
 - **LLMTR**。 从 [llmtr.com/dashboard/keys](https://llmtr.com/dashboard/keys) 获取 key，预付费，一把 key 访问多家模型厂商。地址为 `https://llmtr.com/v1`。模型 id 带厂商名，以 `https://llmtr.com/v1/models` 为准（公开，不需要 key），默认是 `qwen/qwen3.8-flash`，也可选列表内其他 id。此处只通过 OpenAI 格式提供对话。
 
-**将 key 填入 Stelby**。
+**将 key 填入 阿备**。
 
 - 手机：额度卡片的「去设置」会打开预填好的服务商表单；也可到 设置 → 服务商 → 添加，选服务商，粘贴 key 并保存。
 - 桌面版：「去设置」会打开 设置 → nanoMuse Cloud 的对应服务商；也可在该页「可用的途径」下找到服务商，填入 key。地址已经预填。

@@ -57,6 +57,6 @@ jobs:
       - name: Save a draft delivery for the repository owner
         run: |
           gh release create "$DELIVERY_TAG" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
-            --title 'Stelby private server test installers' \
+            --title 'abei private server test installers' \
             --notes 'Source-built Windows installer and unsigned iPhone IPA. The IPA requires personal signing before installation. Each installer has a source manifest and checksum.'
           gh release upload "$DELIVERY_TAG" --repo "$GITHUB_REPOSITORY" build/private-delivery/*

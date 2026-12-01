@@ -32,7 +32,7 @@ enum NanoMuseMediaModels {
         NanoMuseCatalogue.bundled.first { $0.id == NanoMuseCatalogue.bailian }?.defaults["video"] ?? NanoMuseVideoGen.knownDashScopeModels[0]
     }
     /// Posted after a save here, so the face view and the studio re-read what is set.
-    static let changed = Notification.Name("Stelby.mediaModelsChanged")
+    static let changed = Notification.Name("abei.mediaModelsChanged")
 
     private enum Keys {
         static let videoInstance = "nanomuse.media.video.instance"
@@ -292,7 +292,7 @@ struct NanoMuseMediaModelsView: View {
                     Image(systemName: "bubble.left").foregroundStyle(.primary).frame(width: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(defaultGroup?.name ?? AppLocalized("No model yet"))
-                        Text(subtitle.isEmpty ? AppLocalized("Sign in to nanoMuse Cloud or add a provider") : subtitle)
+                        Text(subtitle.isEmpty ? AppLocalized("Sign in to Official model source or add a provider") : subtitle)
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

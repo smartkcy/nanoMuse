@@ -6,11 +6,11 @@
 
 旧版导入时已丢失的字段，需要用原文件或原网址更新才能恢复。更新会保留已有技能的启用状态和各对话的覆盖设置。
 
-`android/` 是 Stelby 的 Android 原生 App，基于 [OpenMinis](https://github.com/OpenMinis/OpenMinis) 1.13，使用 GPL-3.0 许可证。智能体直接在手机上运行，APK（Android 安装包）内包含 Linux shell（运行终端命令的环境）、浏览器、MCP 服务器（通过通用协议提供工具的服务）、技能和定时任务，再加入 Stelby 的身份、设计和功能。Stelby 自有代码位于 `io.github.nanomuse.*`，对 OpenMinis 文件的改动均标有 `// Stelby:`。
+`android/` 是 阿备 的 Android 原生 App，基于 [OpenMinis](https://github.com/OpenMinis/OpenMinis) 1.13，使用 GPL-3.0 许可证。智能体直接在手机上运行，APK（Android 安装包）内包含 Linux shell（运行终端命令的环境）、浏览器、MCP 服务器（通过通用协议提供工具的服务）、技能和定时任务，再加入 阿备 的身份、设计和功能。阿备 自有代码位于 `io.github.nanomuse.*`，对 OpenMinis 文件的改动均标有 `// 阿备:`。
 
 应用 id 为 `io.github.nanomuse.app`，系统用 `nanomuse://` 这一 URL scheme（唤起 App 的链接前缀）识别它，避免与同机安装的 OpenMinis 争用前缀。App 内仍使用上游的 `minis://…`，以兼容沙箱、系统提示词和模型。系统传入的 `nanomuse://` 会按 `minis://` 处理；App 打开自身链接时，直接指定 `MainActivity`，不交给系统选择处理程序，实现见 `io.github.nanomuse.deeplink.OwnScheme`。
 
-沙箱的 offload 抽象套接字用于 proot 与 App 通信，也采用专用名称 `io.github.nanomuse.app.native-offload`，而非上游的 `native-offload`。抽象套接字名称在整台设备共享，同名会让后启动的 App 失败。如果专用名称仍被 Stelby 的旧进程占用，服务端会改用带进程标识的名称，并通知 proot，见 `io.github.nanomuse.sandbox.OffloadSocketName`。相关选择见 [roadmap.md](roadmap.md)。早期 WebView 包装 Python 服务、提供两种 APK 的方案只作为历史记录保存在 [archive/android-python-line.md](../archive/android-python-line.md)，当前下载版本不再采用。
+沙箱的 offload 抽象套接字用于 proot 与 App 通信，也采用专用名称 `io.github.nanomuse.app.native-offload`，而非上游的 `native-offload`。抽象套接字名称在整台设备共享，同名会让后启动的 App 失败。如果专用名称仍被 阿备 的旧进程占用，服务端会改用带进程标识的名称，并通知 proot，见 `io.github.nanomuse.sandbox.OffloadSocketName`。相关选择见 [roadmap.md](roadmap.md)。早期 WebView 包装 Python 服务、提供两种 APK 的方案只作为历史记录保存在 [archive/android-python-line.md](../archive/android-python-line.md)，当前下载版本不再采用。
 
 每个版本只提供 `nanoMuse-<version>-arm64.apk`，适用于 arm64-v8a、Android 8.0 / API 26 及以上，`targetSdk` 为 35。各版本使用同一签名密钥，新 APK 可覆盖安装并保留数据。App 未上架 Play 商店。设置 → 版本 会对照已安装版本和最新版，先查询 `nanomuse.cn/dl/index.json`，再查询仓库 GitHub Releases，显示「最新 0.1.x，你用的就是它」或「0.1.x 已发布，点此更新」，并提供下载。
 
@@ -78,13 +78,13 @@ Shell 进度更新若把较长内容改为较短文字，会保留未被覆盖�
 | --- | --- |
 | **本机智能体** | 在隔离的 Alpine Linux 中使用 shell、文件、浏览器、MCP 服务器、Agent Skills 格式技能、记忆和定时任务。删除、发送、付款前先审批（请求你确认操作）。模型可用账号或自有来源。自有 key 的请求直接从手机发往服务商，不经过项目中继；1.0.7 起，完成后会将模型 id 和整轮内容补到账号记录，不上传 key，供其他设备读取，见 [cloud.md](cloud.md#the-record)。 |
 | **手（Hands）**（`hands/`） | 开启「手」及无障碍服务后，可根据手机截图在 App 中点击、输入、滑动。技能或 API、网页抓取、浏览器无法完成时，才使用这一步。在默认的前台模式中，覆盖在 App 上的「舞台」提示下一次点击的位置，「胶囊」是显示步骤和「停止」的浮动控制条。屏幕边缘光晕以 2.4 s 变亮、2.4 s 变暗，工作蓝色、等待琥珀色。第 9 轮起各客户端工作指示采用相同节奏，光不绕边缘移动或扫过屏幕，胶囊环与条也同步呼吸；系统减少动态效果时全部静止。发送、发布、删除时，胶囊直接显示「允许」「拒绝」，与聊天、通知是同一个请求，不用返回 App。付款须在聊天卡片验证锁屏，胶囊提供「打开」。胶囊只能回应自身请求，不能替其他聊天的 shell 或浏览器审批作答。等待卡片时点「停止」会拒绝并立即结束。密码和验证码由你输入。若屏幕不变、同一动作重复第三次，历史会提醒模型换方法；第六次以「做不到」结束并注明动作，避免持续调用直到三十分钟上限。此规则由 `HandsLoopWatch` 实现，运行时相同。截图与轨迹保存在会话 `attachments/hands/<run>/`，最新十次保留全部截图，更早仅留轨迹和最后一张聊天展示图，超过 200 次删除最早运行，见 `HandsTraces`。设计见 [gui.md](gui.md)，实现位于 `io.github.nanomuse.hands`。 |
-| **Reach**（`reach/`） | 从手机调用电脑的 shell、文件、屏幕，或将完整任务交给电脑的 Stelby。电脑安装桌面版并登录同一账号后，数秒内出现在 账号 → 设备，跨网络也可连接。0.1.24 起仅通过 hub 连接，原局域网 host 脚本已移除。设置 → 电脑 显示账号下电脑及手机当前账号，找不到电脑时通常是两端账号不同。请求发出前先在手机完成审批，见 [every-device.md](every-device.md)。 |
+| **Reach**（`reach/`） | 从手机调用电脑的 shell、文件、屏幕，或将完整任务交给电脑的 阿备。电脑安装桌面版并登录同一账号后，数秒内出现在 账号 → 设备，跨网络也可连接。0.1.24 起仅通过 hub 连接，原局域网 host 脚本已移除。设置 → 电脑 显示账号下电脑及手机当前账号，找不到电脑时通常是两端账号不同。请求发出前先在手机完成审批，见 [every-device.md](every-device.md)。 |
 | **hub（设备互联）**（`hub/`） | 同一账号所有已登录设备经中继连接。手机可查看电脑、发送任务、接收审批卡片，也可接受电脑请求。Android 前台服务使 App 进入后台后仍可连接，Android 13 及以上会为此请求通知权限，见 [hub.md](hub.md)。 |
 | **编程助手**（`ui/coding/`） | 在手机上查看、引导电脑中的 Cursor、Codex、Claude Code 会话，见 [coding-agents.md](coding-agents.md)。 |
 | **账号**（`ui/cloud/`） | 查看当前账号、密码、持有登录 key 的设备，以及按类型、模型分类的用量，并管理退出。额度耗尽或已用超过 80 % 时，账号页和失败轮次会列出自有 key、已付费套餐、邀请三类方式。服务商按地区排列：中国大陆优先百炼，依据简体中文界面、手机号登录或中继地区信息判断，其他地区优先 OpenRouter、OpenAI，各有能力说明。套餐包括 ChatGPT、Claude、Kimi、OpenRouter，详见[自己的 key](#your-own-key)。手机只显示和同步当前账号聊天。0.1.40 起，无论是否同步，每个聊天都有归属。退出时「在这台设备上保留这个账号的聊天」默认关，关闭会移除账号聊天、记忆、动态、目标、例程和形象，开启则单独保存，等待重新登录。删除账号会全部删除；`401 bad_key` 按保留处理，并在登录页持续提示；只有 `401 account_deleted` 直接删除。未登录时只显示未登录期间创建的聊天，见 [sync.md](sync.md)。 |
 | **接手浏览器**（`browser/`） | 登录、验证码、付款、人机验证等必须你亲自完成时，`browser_use` 的 `hand_over` 会在浏览器面板打开智能体原标签页，保留同一 WebView 和会话，智能体暂停。输入框上方「轮到你了」卡片说明所需操作，提供「打开页面」「完成，继续」，浏览器面板显示相同提示、按钮。工具等待「完成」，最长十五分钟，随后从页面现状继续。实现为 `io.github.nanomuse.browser.BrowserHandOver`。 |
 | **连接器**（`connectors/`、`ui/connectors/`） | 用于接入 Notion、Linear、GitHub、GitLab、Slack、Stripe、Miro 等服务。复用桌面版 76 个远程 MCP 服务器目录，打包为 `assets/nanomuse/connectors.json`。设置统一入口为「连接器」，页面末尾「你自己的服务器」进入上游 MCP 编辑器，可按地址、命令或导入 JSON 管理。公开服务点选即可加入，需要 key 则填写，OAuth 服务执行发现、动态客户端注册、Custom Tab 内 PKCE 验证。令牌写入条目 `Authorization` 头供沙箱 MCP 客户端使用，启动时刷新。GitHub、Slack、Discord、HubSpot、Render、Bitrise、PagerDuty、Box 等不支持动态注册的服务标记 `clientIdRequired`，需要你在厂商开发页创建 OAuth client ID，并按服务商要求填写 client secret，面板会显示并允许复制 App 回调地址。连接结果是相同 id 的 MCP 条目，也可在自有服务器编辑器管理。连接清单经中继 profile 共享给其他设备，只含 id、名称、地址、认证方式、来源设备、时间，不含令牌。页面「在你的其他设备上」显示如「已在 <device> 上连接，在这里登录即可在这台手机上使用」，点开同一配置面板。 |
-| **聊天中的进度** | 智能体工作时，形象下方说明当前步骤，例如「Stelby 正在用 Shell」「正在写回复」「在做了：订餐桌」，不写情绪。0.1.37 起，工具标签、电脑面板、浮动步骤条默认开启，可在 设置 → 外观 →「显示智能体的步骤」关闭。完成后标签显示如「Stelby 用过 Shell · 完成」，点 ×、滑动或返回均可关闭面板。 |
+| **聊天中的进度** | 智能体工作时，形象下方说明当前步骤，例如「阿备 正在用 Shell」「正在写回复」「在做了：订餐桌」，不写情绪。0.1.37 起，工具标签、电脑面板、浮动步骤条默认开启，可在 设置 → 外观 →「显示智能体的步骤」关闭。完成后标签显示如「阿备 用过 Shell · 完成」，点 ×、滑动或返回均可关闭面板。 |
 
 默认情况下，聊天、胶囊导航栏、菜单、抽屉使用统一底色，深色为纯黑，浅色为纯白。用户消息在深色模式为白底黑字，浅色模式为黑底白字。智能体消息使用稍有区分的底色 `#1C1C1E` / `#F2F2F7`。发送和「回到最新」按钮在深色模式为白底黑箭头，浅色反向。除链接外，聊天不使用蓝色。顶栏采用渐隐层，内容滚过时融入背景，翻看旧消息时顶部再加一层渐隐。配色由 `scripts/rebrand.py` 写入上游 `com/openminis/app/ui/theme/ChatColors.kt`。
 
@@ -126,9 +126,9 @@ Claude 登录要求每次请求开头包含 Anthropic 规定的标识，该值�
 
 形象工作室开始新一轮候选图生成时，会替换上一组。旧请求稍后完成或失败，都不会再改动新组的图片格和文件。「重新生成」立即发起新请求，不必等待旧图保存完成。
 
-**无法连接服务商**。 `net/ProviderReach.kt`、`ui/chat/ProviderReachCard.kt` 会把连接失败显示为说明卡片，而非红色错误横幅。可识别 OkHttp 的 `failed to connect to chatgpt.com/… (port 443)`、`Unable to resolve host`、TLS 或超时错误，以及 OpenAI 的地区不支持。卡片说明情况，建议使用本机 VPN、设置 → 网络 的代理或其他自有 key 服务商，并提供「重试」，原错误放在「详情」。上游 `mapHttpError` 会丢弃 401/403/429 响应体，`ReachSignal` 通过 `OpenAIProvider` 的一处 `// Stelby:` 改动短暂保留，再以 `nm_reach:` 标准行写入消息，因此登录过期能显示「重新登录」，套餐时间段额度用尽能显示「ChatGPT 套餐暂时没有剩余了」、OpenAI 原因及恢复时间。普通 key 的「Invalid API key」保持上游处理。中继 `daily_cap` 429 与 `allowance_exhausted` 一样进入额度卡片，说明今日份额已用完，次日恢复。卡片也列出本机模型方案，包括电脑上的 Ollama、LM Studio、vLLM；已登录时还列出你的电脑，聊天输入 `@` 加设备名即可交给它执行。
+**无法连接服务商**。 `net/ProviderReach.kt`、`ui/chat/ProviderReachCard.kt` 会把连接失败显示为说明卡片，而非红色错误横幅。可识别 OkHttp 的 `failed to connect to chatgpt.com/… (port 443)`、`Unable to resolve host`、TLS 或超时错误，以及 OpenAI 的地区不支持。卡片说明情况，建议使用本机 VPN、设置 → 网络 的代理或其他自有 key 服务商，并提供「重试」，原错误放在「详情」。上游 `mapHttpError` 会丢弃 401/403/429 响应体，`ReachSignal` 通过 `OpenAIProvider` 的一处 `// 阿备:` 改动短暂保留，再以 `nm_reach:` 标准行写入消息，因此登录过期能显示「重新登录」，套餐时间段额度用尽能显示「ChatGPT 套餐暂时没有剩余了」、OpenAI 原因及恢复时间。普通 key 的「Invalid API key」保持上游处理。中继 `daily_cap` 429 与 `allowance_exhausted` 一样进入额度卡片，说明今日份额已用完，次日恢复。卡片也列出本机模型方案，包括电脑上的 Ollama、LM Studio、vLLM；已登录时还列出你的电脑，聊天输入 `@` 加设备名即可交给它执行。
 
-**中继拒绝请求**。 `cloud/RelayRefusal.kt` 和 `ui/chat/RelayRefusalCard.kt` 用手机当前语言显示具体说明及适当按钮，不只展示状态码、JSON 或「Rate limited」。`AllowanceSignal.noteHttpError` 在响应体完整时经 `OpenAIProvider` 同一处 `// Stelby:` 接入读取，以 `nm_relay:` 标准行存入消息。`413 too_large`，包括中继代理的普通 413，会说明消息太大，可缩短、移除附件或新建聊天，并提供「新聊天」。`400 content_rejected`，包括自有 key 返回 `DataInspectionFailed`，会说明服务商内容审核拒绝请求，建议改写，反复出现时新建聊天，因为触发内容也可能在旧消息中；提供「新聊天」「重试」。`ChatViewModel.shouldSplitOnError` 不对这种错误拆分重试，因为缩小请求仍包含相同内容。`401 bad_key` / `account_deleted` 提供「登录」；`403 not_invited` / `account_disabled` / `signup_closed` 提供「打开设置」；`429 too_many_in_flight` / `locked` / `rate_limited` / `provider_busy` 提供「重试」，并使用 `retry_after` 等待时间；`404 model_not_offered` 提供「打开设置」；`503 service_paused`、`sync_paused`、`hub_paused`、其他 5xx 或空响应提供「重试」。`429 allowance_exhausted`、`daily_cap` 继续显示额度卡片，中继 0.22 返回 `paused: true` 时，说明额度暂停发放而非耗尽，剩余额度保留。提示由 `NanoMuseCloud.describe` 提供，与登录、账号页一致，覆盖 17 种语言的 `nm_cloud_err_*`。测试为 `RelayRefusalTest`、`GuidanceTest`。
+**中继拒绝请求**。 `cloud/RelayRefusal.kt` 和 `ui/chat/RelayRefusalCard.kt` 用手机当前语言显示具体说明及适当按钮，不只展示状态码、JSON 或「Rate limited」。`AllowanceSignal.noteHttpError` 在响应体完整时经 `OpenAIProvider` 同一处 `// 阿备:` 接入读取，以 `nm_relay:` 标准行存入消息。`413 too_large`，包括中继代理的普通 413，会说明消息太大，可缩短、移除附件或新建聊天，并提供「新聊天」。`400 content_rejected`，包括自有 key 返回 `DataInspectionFailed`，会说明服务商内容审核拒绝请求，建议改写，反复出现时新建聊天，因为触发内容也可能在旧消息中；提供「新聊天」「重试」。`ChatViewModel.shouldSplitOnError` 不对这种错误拆分重试，因为缩小请求仍包含相同内容。`401 bad_key` / `account_deleted` 提供「登录」；`403 not_invited` / `account_disabled` / `signup_closed` 提供「打开设置」；`429 too_many_in_flight` / `locked` / `rate_limited` / `provider_busy` 提供「重试」，并使用 `retry_after` 等待时间；`404 model_not_offered` 提供「打开设置」；`503 service_paused`、`sync_paused`、`hub_paused`、其他 5xx 或空响应提供「重试」。`429 allowance_exhausted`、`daily_cap` 继续显示额度卡片，中继 0.22 返回 `paused: true` 时，说明额度暂停发放而非耗尽，剩余额度保留。提示由 `NanoMuseCloud.describe` 提供，与登录、账号页一致，覆盖 17 种语言的 `nm_cloud_err_*`。测试为 `RelayRefusalTest`、`GuidanceTest`。
 
 **设置 → 网络**。 `net/OwnProviderProxy.kt`、`ui/net/NetworkScreen.kt`、`minis://settings/network` 提供自有服务商 HTTP 代理，可填主机、端口及可选用户名、密码，默认关闭，仅保存在此手机。普通设置存在 `SharedPreferences`，密码单独加密存入 `nanomuse_proxy_secrets` 的 `EncryptedSharedPreferences`，与服务商 key 的方式相同。1.0.3 保存在普通文件的密码会在首次读取时迁移。`MinisApp.onCreate` 将它设为进程默认 `ProxySelector`，每个 OkHttp 客户端每次请求都查询：目录主机、`chatgpt.com`、`auth.openai.com`、已配置服务商自定义 Base URL 使用代理；中继和局域网地址不使用，其他主机沿用系统设置。因此 hub、中继、沙箱镜像不受影响。服务商客户端使用 `OwnProviderProxy.authenticator` 处理代理密码。「测试」通过当前代理请求 `https://chatgpt.com/`，报告状态及毫秒耗时，测试为 `ProviderReachTest`、`OwnProviderProxyTest`。
 
@@ -195,7 +195,7 @@ Lint 静态检查使用比 AGP 8.7.3 自带版本更新的版本，由 `gradle.p
 
 `rclone.aar` 通过 Go 构建，模块默认经 `https://proxy.golang.org,direct` 下载。中国大陆网络可先执行 `export GOPROXY=https://goproxy.cn,direct`，`env.sh` 会保留你已导出的设置。
 
-`scripts/rebrand.py` 定义 `VERSION_NAME`、`VERSION_CODE` 并将 Stelby 名称应用到 OpenMinis 代码树；原生组件构建见 `android/BUILDING.md`。未配置发布签名时，release 也会用 debug 密钥签名，可以安装，但无法更新正式签名的 App。要发布自己的签名版本，先创建密钥并保存在仓库外：
+`scripts/rebrand.py` 定义 `VERSION_NAME`、`VERSION_CODE` 并将 阿备 名称应用到 OpenMinis 代码树；原生组件构建见 `android/BUILDING.md`。未配置发布签名时，release 也会用 debug 密钥签名，可以安装，但无法更新正式签名的 App。要发布自己的签名版本，先创建密钥并保存在仓库外：
 
 ```bash
 keytool -genkeypair -keystore ~/.nanomuse-release/nanomuse.jks -alias nanomuse \
@@ -295,7 +295,7 @@ Gradle 会在 Ubuntu 的 `$HOME/.android/debug.keystore` 创建 debug 签名密�
 | `backup/` | 在上游 设置 → 备份与恢复（`minis://settings/backup`）扩展备份。「对话里的文件」默认开启，关闭后只导出消息，文件以墓碑记录即仅有条目、无实际内容的方式列入，各其他类别不变，可将 1.5 GB 包缩成几 MB，适配限制上传大小的服务器，见 [#561](https://github.com/nano-muse/nanoMuse/issues/561)。`BackupHints` 将目标 `413` 解释为服务器上传上限。沙箱 `nanomuse-backup run` 使用页面保存的选项和全部启用目标执行一次备份，`BackupRun` 写入历史，`status`、`history`、`choices` 可读取，便于定时任务备份。加密开启时拒绝命令行备份，因为口令只在页面输入、不进入 shell；未启用目标时也拒绝，见 [#560](https://github.com/nano-muse/nanoMuse/issues/560)。 |
 | `connectors/`、`ui/connectors/` | `ConnectorsCatalogue` 读取连接器资源目录；`McpAuthDiscovery` 发现授权及注册；`Connectors` 连接、刷新令牌；`SharedConnectors` 发布本机连接清单到 profile 并读取其他设备清单。另提供 设置 → 连接器 页面。 |
 | `ui/cloud/` | 提供登录页、账号页和设备设置。 |
-| `res/values*/nm_strings.xml` | 保存 Stelby 全部界面文字，共十七种语言：英语、简体中文、繁體中文、德语、西班牙语、菲律宾语、法语、印尼语、日语、韩语、马来语、波兰语、巴西葡萄牙语、罗马尼亚语、俄语、泰语、土耳其语。各文件键保持一致，英语中标记 `translatable="false"` 的中继地址示例、`nanoMuse Cloud` 产品名除外。缺少翻译时使用英语。 |
+| `res/values*/nm_strings.xml` | 保存 阿备 全部界面文字，共十七种语言：英语、简体中文、繁體中文、德语、西班牙语、菲律宾语、法语、印尼语、日语、韩语、马来语、波兰语、巴西葡萄牙语、罗马尼亚语、俄语、泰语、土耳其语。各文件键保持一致，英语中标记 `translatable="false"` 的中继地址示例、`nanoMuse Cloud` 产品名除外。缺少翻译时使用英语。 |
 
 ## 继续中断的备份 {#export-resume}
 
@@ -343,7 +343,7 @@ Android 等待设备任务的上限为十五分钟，与中继期限相同。发
 
 ## 应用锁 {#app-lock}
 
-在「设置 → 应用与对话锁」中打开「应用锁」，以后打开 Stelby 时需要验证设备锁屏。开启后，你可以选择 App 切到后台多久，再回来时需要重新解锁。更改设置时也需要验证设备锁屏。
+在「设置 → 应用与对话锁」中打开「应用锁」，以后打开 阿备 时需要验证设备锁屏。开启后，你可以选择 App 切到后台多久，再回来时需要重新解锁。更改设置时也需要验证设备锁屏。
 
 解锁只在当前进程有效。两种布局、外部分享入口、安全模式诊断都受同一访问检查保护。重新锁定会关闭原生诊断窗口，从导出文件选择器返回后，也必须重新获得访问权限才写诊断数据。这是 App 内访问控制，不加密存储，后台任务仍继续。
 
@@ -367,13 +367,13 @@ Android 等待设备任务的上限为十五分钟，与中继期限相同。发
 
 ## 后台独立屏幕 {#hands-background-screen}
 
-打开**设置 → 动手操作屏幕**，开启**允许操作屏幕**，再选择**后台独立屏幕**。助手可以在独立屏幕上操作一个兼容的应用，你可以继续在手机上使用其他应用。此模式默认关闭，需要 Android 14 或更高版本，且手机支持在副屏上打开应用。请开启无障碍服务和悬浮窗权限，选好能看图的模型。操作期间请保持手机亮屏并解锁。启动目标应用前，Stelby 会检查副屏是否有独立的输入焦点、普通键盘输入是否留在主屏，以及副屏输入法是否已禁用。如果设备无法满足这些条件，任务会结束。
+打开**设置 → 动手操作屏幕**，开启**允许操作屏幕**，再选择**后台独立屏幕**。助手可以在独立屏幕上操作一个兼容的应用，你可以继续在手机上使用其他应用。此模式默认关闭，需要 Android 14 或更高版本，且手机支持在副屏上打开应用。请开启无障碍服务和悬浮窗权限，选好能看图的模型。操作期间请保持手机亮屏并解锁。启动目标应用前，阿备 会检查副屏是否有独立的输入焦点、普通键盘输入是否留在主屏，以及副屏输入法是否已禁用。如果设备无法满足这些条件，任务会结束。
 
-首次使用时，进入**设置 → 动手操作屏幕 → 后台屏幕设置**，按六步引导依次打开「开发者选项」「USB 调试」「无障碍服务」和 Wi-Fi 下的「无线调试」，无需安装 Shizuku。走到配对步骤后，Stelby 会在后台持续监听配对窗口十分钟：前往「无线调试」点「使用配对码配对设备」，如果无障碍服务已开启，Stelby 会自动读出系统弹窗里的六位配对码与端口并完成配对和连接，不用离开设置页，也不会将配对码写入日志；若无障碍未开启或在设置页被系统拦截，顶部会自动弹出带输入框的通知（并提前在通知栏静默备好），直接填入六位数字即可，引导页底部的手动填写区也会折叠保留作为兜底。配对完成后，Stelby 会依次通过上次缓存端口、`service.adb.tls.port`、本机 mDNS 和本机回环端口扫描自动连上后台屏幕助手，全部找不到时才需要手填连接端口。配对码只用一次，配对私钥保存在 Android 密钥库中。
+首次使用时，进入**设置 → 动手操作屏幕 → 后台屏幕设置**，按六步引导依次打开「开发者选项」「USB 调试」「无障碍服务」和 Wi-Fi 下的「无线调试」，无需安装 Shizuku。走到配对步骤后，阿备 会在后台持续监听配对窗口十分钟：前往「无线调试」点「使用配对码配对设备」，如果无障碍服务已开启，阿备 会自动读出系统弹窗里的六位配对码与端口并完成配对和连接，不用离开设置页，也不会将配对码写入日志；若无障碍未开启或在设置页被系统拦截，顶部会自动弹出带输入框的通知（并提前在通知栏静默备好），直接填入六位数字即可，引导页底部的手动填写区也会折叠保留作为兜底。配对完成后，阿备 会依次通过上次缓存端口、`service.adb.tls.port`、本机 mDNS 和本机回环端口扫描自动连上后台屏幕助手，全部找不到时才需要手填连接端口。配对码只用一次，配对私钥保存在 Android 密钥库中。
 
-重启 Stelby 后，向指定应用发起新任务时，助手会用原来的配对按同样的本机端口查找顺序自动重连。若未找到端口，可重新打开系统无线调试，在「后台屏幕设置」里输入连接端口。若已从系统的已配对设备中移除 Stelby，需要重新配对。要撤销授权，可在系统「无线调试」中取消 Stelby 的配对，再回到「后台屏幕设置」忘记此配对。已停止的任务需要重新发起。[Android 无线调试说明](https://developer.android.com/tools/adb?hl=zh-cn#wireless)
+重启 阿备 后，向指定应用发起新任务时，助手会用原来的配对按同样的本机端口查找顺序自动重连。若未找到端口，可重新打开系统无线调试，在「后台屏幕设置」里输入连接端口。若已从系统的已配对设备中移除 阿备，需要重新配对。要撤销授权，可在系统「无线调试」中取消 阿备 的配对，再回到「后台屏幕设置」忘记此配对。已停止的任务需要重新发起。[Android 无线调试说明](https://developer.android.com/tools/adb?hl=zh-cn#wireless)
 
-如果连续几条屏幕命令都在打开应用前失败，可以让 Stelby 执行 `nanomuse-hands status`，再点开聊天里的工具记录。返回 JSON 说明沙箱已连到屏幕工具，可以查看权限状态。已有的 Alpine 沙箱启动时会从 APK 补回内置 shell 缺少的文件，保留已经安装的软件包和工作区文件。
+如果连续几条屏幕命令都在打开应用前失败，可以让 阿备 执行 `nanomuse-hands status`，再点开聊天里的工具记录。返回 JSON 说明沙箱已连到屏幕工具，可以查看权限状态。已有的 Alpine 沙箱启动时会从 APK 补回内置 shell 缺少的文件，保留已经安装的软件包和工作区文件。
 
 用 `nanomuse-hands apps` 查看已安装的应用，再用 `nanomuse-hands run --app "<应用>" --task "<任务>"` 指定完整包名或唯一的应用名称。如果目标应用已显示在主屏或其他屏幕上，助手会拒绝启动。要求复用已有任务，或无法在副屏打开的应用，也无法使用此模式。副屏上的应用沿用手机上原有的账号和数据，你批准的操作也会反映在平时使用的应用里。
 

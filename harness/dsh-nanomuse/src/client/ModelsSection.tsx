@@ -38,9 +38,9 @@ export interface SlotView {
 /** The slots that follow the order unless the person chose: everything but chat, the anchor. */
 export const DEPENDENT: readonly Slot[] = ['hands', 'image', 'video']
 
-/** `<provider> · <model>`, as the page writes a value. */
-export function valueText(provider: string, providerLabel: string, model: string): string {
-  return `${providerLabel || provider} · ${model}`
+/** 显示提供商和模型；官方来源使用当前界面语言，其他来源保留用户名称。 */
+export function valueText(provider: string, providerLabel: string, model: string, cloudLabel = 'Official model source'): string {
+  return `${provider === 'nanomuse' ? cloudLabel : providerLabel || provider} · ${model}`
 }
 
 /** `GET /models`. */
@@ -93,13 +93,14 @@ export function useModels(t: Translate): { view: ModelsView | undefined; error: 
  * provider's id and carrying the provider's catalogue default for the slot, which the
  * folded view shows first (`model-list.ts`).
  */
-export function slotGroups(slot: Slot, options: readonly ModelOption[], catalogue: readonly Pick<ProviderEntry, 'id' | 'defaults'>[] = []): ModelGroup<ModelOption>[] {
+/** 按提供商分组并保留稳定的来源 ID，仅替换官方来源的显示名称。 */
+export function slotGroups(slot: Slot, options: readonly ModelOption[], catalogue: readonly Pick<ProviderEntry, 'id' | 'defaults'>[] = [], cloudLabel = 'Official model source'): ModelGroup<ModelOption>[] {
   const groups: ModelGroup<ModelOption>[] = []
   for (const o of options) {
     let group = groups.find((g) => g.key === o.provider)
     if (!group) {
       const preset = catalogue.find((p) => p.id === o.provider)?.defaults[slot]
-      group = { key: o.provider, label: o.providerLabel, rows: [], ...(preset ? { default: preset } : {}) }
+      group = { key: o.provider, label: o.provider === 'nanomuse' ? cloudLabel : o.providerLabel, rows: [], ...(preset ? { default: preset } : {}) }
       groups.push(group)
     }
     group.rows.push(o)
@@ -119,7 +120,7 @@ export function slotGroups(slot: Slot, options: readonly ModelOption[], catalogu
 export function SlotPicker({ t, slot, view, disabled, catalogue, onPick }: { t: Translate; slot: Slot; view: SlotView; disabled: boolean; catalogue?: readonly Pick<ProviderEntry, 'id' | 'defaults'>[]; onPick(provider: string, model: string): void }): ReactNode {
   const automatic = DEPENDENT.includes(slot)
   const onHead = view.off ? 'off' : automatic && !view.chosen ? 'auto' : ''
-  const text = onHead === 'off' ? t('mdVideoOff') : onHead === 'auto' ? t('mlAutomatic') : view.model ? valueText(view.provider, view.providerLabel, view.model) : t('mdPick')
+  const text = onHead === 'off' ? t('mdVideoOff') : onHead === 'auto' ? t('mlAutomatic') : view.model ? valueText(view.provider, view.providerLabel, view.model, t('title')) : t('mdPick')
   const heads: PickerHead[] = [
     ...(automatic ? [{ value: 'auto', label: t('mlAutomatic') }] : []),
     ...(slot === 'video' ? [{ value: 'off', label: t('mdVideoOff') }] : []),
@@ -130,7 +131,7 @@ export function SlotPicker({ t, slot, view, disabled, catalogue, onPick }: { t: 
     text,
     heads,
     headValue: onHead,
-    groups: slotGroups(slot, view.options, catalogue),
+    groups: slotGroups(slot, view.options, catalogue, t('title')),
     ...(onHead || !view.model ? {} : { current: { group: view.provider, id: view.model } }),
     disabled,
     testId: `nm-ml-${slot}`,
@@ -195,7 +196,7 @@ export function makeModelsSection(t: Translate) {
       } else if (said[slot]) sub = said[slot]
       else if (DEPENDENT.includes(slot) && !row.chosen && !row.off && row.auto?.model) {
         // on *Automatic*: what the order gives right now, under the row's sentence
-        sub = `${slotSub(t, slot)} ${t('mlCurrently', { model: valueText(row.auto.provider, row.auto.providerLabel, row.auto.model) })}`
+        sub = `${slotSub(t, slot)} ${t('mlCurrently', { model: valueText(row.auto.provider, row.auto.providerLabel, row.auto.model, t('title')) })}`
       } else sub = slotSub(t, slot)
       return h('div', { key: slot, className: 'nm-row', 'data-testid': `nm-ml-row-${slot}` },
         h('span', { className: 'nm-row-icon' }, slotIcon(slot)),

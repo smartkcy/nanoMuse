@@ -1,11 +1,11 @@
-# Stelby Desktop
+# abei Desktop
 
-The computer's Muse, in a window: Stelby built on
+The computer's Muse, in a window: abei built on
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`), laid out
 screen by screen in [desktop-muse.md](desktop-muse.md), with the account, the face,
 Hands on this computer's screen and Reach to every other device of the account as
 plugins ([harness.md](harness.md)). Windows 10+, macOS 12+ and Linux x64; one
-installer each, nothing to install first: the harness, the Stelby bundle and the
+installer each, nothing to install first: the harness, the abei bundle and the
 runtime for the hands are inside.
 
 Device authorization cards follow the selected light or dark appearance. In the
@@ -32,7 +32,7 @@ bytes match; until then it serves the previous release. The code is under
 `harness/dsh-nanomuse`, the Electron shell in `harness/desktop`; how to build it yourself is
 in [harness/README.md](../harness/README.md). Up to 0.1.29 the same installers wrapped the
 Python runtime and the web app in an Electron shell of their own (`desktop/app`) and the
-harness build shipped beside them as *Stelby Harness*; from 0.1.30 there is the one
+harness build shipped beside them as *abei Harness*; from 0.1.30 there is the one
 desktop, and it installs over the old one (same application id).
 
 
@@ -46,7 +46,7 @@ If the desktop host exits after startup, the app tries to restart it once. After
 
 ## Following public sources
 
-In Feed settings, *Public sources* lists accounts, projects, researchers, topics and websites Stelby can check for you. For example, mentioning a repository you maintain can start a watch for issues there. Repeated references can suggest a source for confirmation. A site can advertise its own RSS or Atom feed. You can follow, pause or dismiss individual sources. The first read establishes a baseline. With desktop running, daily preparation and chat check-ins enabled, a relevant new item can start a conversation in your main chat. Read the [source coverage](app.md#following-public-sources-over-time) for the research identifiers, polling intervals and limits.
+In Feed settings, *Public sources* lists accounts, projects, researchers, topics and websites abei can check for you. For example, mentioning a repository you maintain can start a watch for issues there. Repeated references can suggest a source for confirmation. A site can advertise its own RSS or Atom feed. You can follow, pause or dismiss individual sources. The first read establishes a baseline. With desktop running, daily preparation and chat check-ins enabled, a relevant new item can start a conversation in your main chat. Read the [source coverage](app.md#following-public-sources-over-time) for the research identifiers, polling intervals and limits.
 
 To also see these updates on your phone, turn on conversation sync for both devices and enable sharing of public updates in this computer’s Feed settings. Future messages based only on public evidence can then appear in the main chat of the same account.
 
@@ -96,7 +96,7 @@ to the installed `nanomuse-desktop.exe`; `relay.example` and the installation pa
 Accounts, devices and server-side conversation history belong to each relay separately.
 An account on the hosted service does not become an account on a new relay.
 
-1. Choose **Quit** in Stelby, including its tray menu, and let it finish quitting.
+1. Choose **Quit** in abei, including its tray menu, and let it finish quitting.
    Closing the window can leave the app running. A second launch would then reuse that
    process, including its previous environment.
 2. Open PowerShell and start the app with your relay and a separate data directory:
@@ -128,7 +128,7 @@ your server. It does not repair a connection reset on the hosted relay's network
 
 ## Using your own relay on Linux
 
-Fully quit Stelby, including its tray process, before launching the AppImage with your relay and a separate data directory:
+Fully quit abei, including its tray process, before launching the AppImage with your relay and a separate data directory:
 
 ```sh
 env NANOMUSE_CLOUD_URL='https://relay.example' \
@@ -162,7 +162,7 @@ the Settings pages (Connectors, Computer use, File system access, Dictation,
 Permissions, Data controls with export and reset), a search box in the nav to
 find a setting by the words on it, the full-window first run. The agent
 is dsh's (its agent loop, tools, skills, goals, plan mode, compaction, sub-agents, MCP),
-speaking as Stelby through the `nanomuse` preset, with:
+speaking as abei through the `nanomuse` preset, with:
 
 - **the account**: a phone number or an e-mail and a code (or a password, with a friend's
   invite code) against [nanoMuse Cloud](cloud.md); the key in dsh's credential store; the
@@ -357,9 +357,9 @@ sheet, the avatar studio, the connectors, the devices) follow the same rule for 
 cases: the relay out of reach says *nanoMuse Cloud could not be reached. Check the connection
 and try again.*, a deadline passed *nanoMuse Cloud did not answer in time. Try again in a
 moment.*, a `429` *Too many requests just now. Wait a moment and try again.*, a `401` *Not
-signed in to nanoMuse Cloud, or the sign-in has expired. Sign in again.*, a `5xx` *Stelby
+signed in to nanoMuse Cloud, or the sign-in has expired. Sign in again.*, a `5xx` *abei
 Cloud ran into a problem (503). Try again in a minute.* with the status; and when the
-desktop's own host on loopback does not answer at all, *This computer's Stelby is not
+desktop's own host on loopback does not answer at all, *This computer's abei is not
 answering. Restart the app and try again.* Anything else reads *That did not work:* with the
 message as it came (`failureText` in `src/client/api.ts`; the host turns a `fetch failed` or
 a timeout on its side into the codes `unreachable` 503 and `timeout` 504).
@@ -438,7 +438,7 @@ store with the account key, the sessions, `desktop.log` with the shell's and the
 lines, and `port`, the loopback port the Host had last time, tried first on the next
 launch (then 38421, then any free one) so the window's origin, and with it everything
 the browser side keeps in that origin's storage, stays the same from launch to launch. A
-home kept by Stelby Harness 0.1.28–0.1.29 under `~/.nanomuse/harness`
+home kept by abei Harness 0.1.28–0.1.29 under `~/.nanomuse/harness`
 is taken over once. `NANOMUSE_CLOUD_URL` points the account at another relay;
 `NANOMUSE_PY` points the preset at another runtime for the hands. The CLI's own `~/.dsh`
 is not touched. `nanomuse/hands.json` under the home (mode 0600) is the hands model as
@@ -478,7 +478,7 @@ successful pull continues from the saved cursor.
 
 The preset also includes `skill-creator`, a guide for writing and checking reusable skills. Its model-neutral instructions are shared with Android and the Python runtime. Both bundled guides load only when requested and do not change approval permissions.
 
-The Stelby preset includes a `nanomuse-desktop` skill. Its description appears in the
+The abei preset includes a `nanomuse-desktop` skill. Its description appears in the
 native DeepSeek Harness skill catalog; the `skill` tool loads its full guide only when
 needed. Ask how to connect a second-brain folder or configure a desktop capability, and
 the agent has local instructions for the current desktop instead of searching app source.
@@ -515,7 +515,7 @@ desktop keeps that trimmed chat model list in `cloud.json`, the model pickers, a
 restarts and across later key updates instead of merging the full `/models` list back in.
 
 What a row uses when you have not chosen: the provider new chats answer through, when it
-is one of your own and has a model for the job (its catalogue default); else Stelby
+is one of your own and has a model for the job (its catalogue default); else abei
 Cloud while signed in only when its live menu offers the job; else the first of your
 providers that can. Version 1.0.10 uses the [Cloud web tools](cloud.md) for hosted pictures and character video. The three rows that
 follow this order have *Automatic* as their first entry, with the row saying what it gives
@@ -557,7 +557,7 @@ sentence; before 1.0.1 the chat fell onto dsh's stock default, which no key serv
 
 The profile's `node_modules/dsh-nanomuse` is a link (a junction on Windows) to the plugin
 inside the installed app, rewritten at every launch whose install folder differs from the
-link's target: an update that moved the app, say from `Programs\Stelby\nanomuse-desktop`
+link's target: an update that moved the app, say from `Programs\abei\nanomuse-desktop`
 to `Programs\nanomuse-desktop`, leaves a link pointing nowhere, and 0.1.39 could not start
 over it (`EEXIST: file already exists, symlink …` in `desktop.log`). Since 0.1.40 the stale
 link is removed as a link and remade; should that still fail, the message names the path to
@@ -566,21 +566,21 @@ just after an in-app update, is tried again for about a second before the start 
 as failed.
 
 On Windows, read-only and workspace-write PowerShell commands run through DSH's restricted-token
-ACL sandbox. Because the Electron-hosted process has no console of its own, Stelby puts a
+ACL sandbox. Because the Electron-hosted process has no console of its own, abei puts a
 short-lived Node-mode trampoline in front of that exact runner and gives it a windowless (or
 hidden fallback) console before the token is restricted. The PowerShell child inherits the
 console instead of failing during DLL initialization with `0xC0000142`, including after a
 temporary sandbox directory has been cleaned and recreated. The trampoline does not weaken the
 ACL policy and is not used for full-access commands.
 
-Before starting the Windows host, Stelby checks whether a fresh child of the inherited
+Before starting the Windows host, abei checks whether a fresh child of the inherited
 temporary directory accepts the sandbox's Low integrity label. If that fails, it tries an
 app-specific directory under local app data, then the desktop's user-data directory. Only
 the host's `TEMP`, `TMP` and `TMPDIR` change; Windows account settings, existing files and
 sandbox restrictions stay unchanged. `desktop.log` records each rejected path, the failed
 stage and error code. If no candidate works, sandbox commands remain blocked: choose a
 writable Windows temporary directory that supports Low integrity labels, fully quit
-Stelby, then restart it. Closing the window alone can leave the host running.
+abei, then restart it. Closing the window alone can leave the host running.
 
 A first start can be slow, on Windows in particular. The Host prints its address only once
 every plugin of the profile has been loaded, and a fresh install has some 20 000 files under
@@ -596,15 +596,15 @@ is still starting. `desktop.log` carries `host: ready after N min` when a start 
 than half a minute. A second start is quicker, since the files have been checked once;
 should every start stay slow, excluding the install folder from real-time scanning helps.
 
-Edits to an own-key provider in Advanced model settings survive app restarts. Removing its provider row removes the saved Stelby source and moves the chat selection to another available source; saved keys stay in the credential vault. A chat-model list loaded empty from configuration disables that source instead of restoring the default catalog, while image and video entries remain. The host can refuse deletion of a custom source's last model; remove the provider row to disable that source. To remove a source and its key together, use Settings → Account. Use Settings → Models to choose another source or switch nanoMuse Cloud models off.
+Edits to an own-key provider in Advanced model settings survive app restarts. Removing its provider row removes the saved abei source and moves the chat selection to another available source; saved keys stay in the credential vault. A chat-model list loaded empty from configuration disables that source instead of restoring the default catalog, while image and video entries remain. The host can refuse deletion of a custom source's last model; remove the provider row to disable that source. To remove a source and its key together, use Settings → Account. Use Settings → Models to choose another source or switch nanoMuse Cloud models off.
 
 ## macOS permissions
 
 The hands need two things from macOS: *Screen Recording* for the screenshots and
 *Accessibility* for the mouse and the keyboard. Since 0.1.38 both belong to a small app of
-their own, **Stelby Computer Use** (`Stelby.app/Contents/Helpers/nanoMuse Computer
+their own, **abei Computer Use** (`abei.app/Contents/Helpers/nanoMuse Computer
 Use.app`, bundle id `io.github.nanomuse.desktop.computer-use`): that is the row you switch
-on in System Settings → Privacy & Security → Screen Recording and → Accessibility. Stelby
+on in System Settings → Privacy & Security → Screen Recording and → Accessibility. abei
 Desktop itself holds neither.
 
 Why a second app. macOS attributes a permission request to the *responsible process*, the
@@ -627,30 +627,30 @@ Screen Recording granted, which 0.1.39 logged as `helper screenshot failed (no s
 noImage)` and then covered with a `desktopCapturer` frame that was black or stale. The app
 starts the helper at launch (to read the grants and to ask for the missing ones) and
 quits it when it quits; the helper also leaves on its own when the app is gone. It has no
-window and no Dock icon; Activity Monitor lists it as *Stelby Computer Use*.
+window and no Dock icon; Activity Monitor lists it as *abei Computer Use*.
 
 If the helper quits during a click or drag, its next launch checks the recorded mouse button. It releases the button if it is still down. If Accessibility permission was removed, restore it so the next action can finish the release.
 
 What you do, once, on a Mac that has not granted anything yet (checked on macOS 27.0.1,
 Apple silicon):
 
-1. Open Stelby from the Applications folder (drag it there from the disk image first; see
+1. Open abei from the Applications folder (drag it there from the disk image first; see
    *The quarantine flag* below). Settings → Computer use → Permissions, or the first time the
    hands are about to be used: a short dialog of ours says what is being asked and why.
-2. **Screen Recording.** The system's dialog appears (*"Stelby Computer Use" would like to
+2. **Screen Recording.** The system's dialog appears (*"abei Computer Use" would like to
    record this computer's screen and audio*) with *Open System Settings*. The pane (called
-   *Screen & System Audio Recording* on macOS 15 and later) lists **Stelby Computer Use**;
+   *Screen & System Audio Recording* on macOS 15 and later) lists **abei Computer Use**;
    switch it on. macOS may offer to *Quit & Reopen* the helper: either answer is fine, the
    app starts the helper again by itself and the next screenshot is the real screen. Nothing
-   of Stelby itself restarts; the conversation goes on.
-3. **Accessibility.** The system's dialog again, then the switch next to **Stelby Computer
+   of abei itself restarts; the conversation goes on.
+3. **Accessibility.** The system's dialog again, then the switch next to **abei Computer
    Use** in the Accessibility pane; macOS asks for your password or Touch ID to flip it. It
    takes effect at once.
 
 The Permissions page shows both rows live, names the helper as the thing to switch on, and
 its *Try it* buttons take a test screenshot and move the mouse through the real chain (the
 app → the runtime → the helper), so what passes there passes in a chat. Switch a grant off in
-the pane and the hands say so on their next step: *macOS: switch on Stelby Computer Use
+the pane and the hands say so on their next step: *macOS: switch on abei Computer Use
 under System Settings → Privacy & Security → Screen Recording. The helper restarts by itself;
 the app does not need to.* (`403` from the operator; the runtime never falls back to `mss` or
 `screencapture`).
@@ -668,15 +668,15 @@ system's own dialog (`CGRequestScreenCaptureAccess`) plus the deep link to the p
 never takes a `desktopCapturer` frame in the helper's place, since a black or stale picture would
 reach the model as if it were the screen. What the chat and `computer_screen` say instead:
 
-- Screen Recording missing for the helper: *macOS: switch on Stelby Computer Use under
+- Screen Recording missing for the helper: *macOS: switch on abei Computer Use under
   System Settings → Privacy & Security → Screen Recording. The helper restarts by itself; the
   app does not need to.* (the `403`; Settings → Computer use says the same).
-- ScreenCaptureKit failed with the grant in place: *no screenshot: Stelby Computer Use
+- ScreenCaptureKit failed with the grant in place: *no screenshot: abei Computer Use
   could not take the picture: ScreenCaptureKit userDeclined (-3801): …*, the
   SCK error by name and code, followed by the system's text (`noDisplayList`,
   `failedToStart`, `internalError`, …; a reader can look the code up).
 - The helper did not start (quarantine kept, no port, App Translocation): *no screenshot:
-  Stelby Computer Use did not start (…)* with the reason the `helper:` log lines give;
+  abei Computer Use did not start (…)* with the reason the `helper:` log lines give;
   Settings → Computer use shows the same reason as *not available*.
 
 The pre-0.1.38 `desktopCapturer` path remains only for a build without the helper bundle
@@ -684,10 +684,10 @@ The pre-0.1.38 `desktopCapturer` path remains only for a build without the helpe
 
 **Checking it on a Mac.** `~/.nanomuse/desktop/desktop.log` has the chain:
 
-- `helper: Stelby Computer Use <version> (pid …) at http://127.0.0.1:… — screen granted,
+- `helper: abei Computer Use <version> (pid …) at http://127.0.0.1:… — screen granted,
   accessibility true, capture ScreenCaptureKit`: the helper is up and, on macOS 14+, says
   which path takes the picture (`CoreGraphics` on 12 and 13).
-- `permissions: accessibility=granted screen=granted (Stelby Computer Use <version>,
+- `permissions: accessibility=granted screen=granted (abei Computer Use <version>,
   capture ScreenCaptureKit)`: the grants as the app read them at launch; a `screen=denied`
   here with the switch on in the pane carries ScreenCaptureKit's reason after the version.
 - `operator: helper screenshot failed (…) — not falling back to desktopCapturer`: the
@@ -698,19 +698,19 @@ Then Settings → Computer use → *Try it*: the test screenshot is the helper's
 error above.
 
 **The quarantine flag.** The disk image you download carries macOS's quarantine flag, and so
-does every file copied out of it, the helper included. Opening Stelby settles the flag for
-Stelby (Gatekeeper's dialog, *Open Anyway*) but not for the helper, which LaunchServices
+does every file copied out of it, the helper included. Opening abei settles the flag for
+abei (Gatekeeper's dialog, *Open Anyway*) but not for the helper, which LaunchServices
 starts as an app of its own. A quarantined, unapproved helper is started from a *translocated*
 copy (a read-only mount under `/private/var/folders/…/AppTranslocation/<random>/d/` whose
 name changes on every launch), and Gatekeeper's own *could not verify* dialog can come up
 for it as well, with the helper never answering. That is what 0.1.38 did: the helper ran (Activity Monitor showed it),
-Accessibility could be granted, and no *Stelby Computer Use* row ever appeared in the
+Accessibility could be granted, and no *abei Computer Use* row ever appeared in the
 Screen Recording pane, because tccd had recorded a path that no longer existed. Since 0.1.39
 the app removes the flag from the helper before the first launch (`xattr -dr
-com.apple.quarantine` on `Contents/Helpers/Stelby Computer Use.app`; the log says
+com.apple.quarantine` on `Contents/Helpers/abei Computer Use.app`; the log says
 `helper: removed the quarantine flag…`), after which the helper starts in place and its rows
 stay. This needs the bundle to be writable; your own copy in Applications is. Run from the
-disk image or straight from Downloads, Stelby itself is translocated, the helper cannot be
+disk image or straight from Downloads, abei itself is translocated, the helper cannot be
 fixed and is not started; the log says *move it to the Applications folder and open it
 again*, and the hands use the app's own path meanwhile (below).
 
@@ -730,22 +730,22 @@ More to know:
   and takes the window's picture through the helper too (`GET /windows`, `POST /window`;
   ScreenCaptureKit's `SCContentFilter(desktopIndependentWindow:)` on macOS 14+), so the
   helper's Screen Recording row covers it. The events are still posted from the runtime
-  (`CGEventPostToPid`), which macOS attributes to **Stelby** itself: window mode needs
-  the *Stelby* row in the Accessibility pane on top of the helper's two, and falls back to
+  (`CGEventPostToPid`), which macOS attributes to **abei** itself: window mode needs
+  the *abei* row in the Accessibility pane on top of the helper's two, and falls back to
   the whole screen with a notice when it is missing. Without the helper bundle the runtime
   captures windows itself (`CGWindowListCreateImage`; the runtime's log says `window mode:
-  the runtime captures windows itself …`) and needs the *Stelby* Screen Recording row as
+  the runtime captures windows itself …`) and needs the *abei* Screen Recording row as
   well. Settings → Computer use says whether window mode is available.
 - macOS 15 and later asks again from time to time whether an app that captures the screen
-  without the system's picker may go on; answer *Allow* for Stelby Computer Use.
+  without the system's picker may go on; answer *Allow* for abei Computer Use.
 - To start the permission flow over: `tccutil reset ScreenCapture
   io.github.nanomuse.desktop.computer-use; tccutil reset Accessibility
   io.github.nanomuse.desktop.computer-use`, then Settings → Computer use → Permissions again.
-  A grant left on *Stelby Desktop* / *Stelby* from an earlier version is used by window
+  A grant left on *abei Desktop* / *abei* from an earlier version is used by window
   mode only (above) and can otherwise be switched off.
 
 Without the helper bundle (a build without it, a development run before `build.sh`) the
-app works as before 0.1.38: the grants are Stelby Desktop's own
+app works as before 0.1.38: the grants are abei Desktop's own
 (`io.github.nanomuse.desktop`), read through `@computer-use/node-mac-permissions` and
 `@computer-use/mac-screen-capture-permissions`, the picture comes from `desktopCapturer`
 and the input from `@computer-use/nut-js`, and a Screen Recording grant needs the app
@@ -783,7 +783,7 @@ Developer ID Application certificate under the hardened runtime
 staples. The certificate is exported from Keychain Access as a `.p12` and base64-encoded;
 the App Store Connect key is the `.p8`'s text.
 
-The helper, *Stelby Computer Use.app*, is built on the macOS runner by
+The helper, *abei Computer Use.app*, is built on the macOS runner by
 `harness/desktop/mac/computer-use/build.sh` (plain `swiftc`, arm64 and x86_64 joined with
 `lipo`, deployment target macOS 12.3, the first with ScreenCaptureKit, which the binary
 links; the SCK capture runs on 14+, CoreGraphics before) before electron-builder copies it into
@@ -793,7 +793,7 @@ first, as a bundle of its own (same identity, hardened runtime, its own identifi
 outer app. A local macOS build wants `build.sh` run before `npm run dist:dir`; without it
 electron-builder only warns that the source is missing and the app ships without the
 helper, on the pre-0.1.38 path. A Swift warning in the helper fails `build.sh`, as a
-warning in the iOS app fails its build: the helper is Stelby code.
+warning in the iOS app fails its build: the helper is abei code.
 
 ## Linux notes
 

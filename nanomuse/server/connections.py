@@ -235,7 +235,7 @@ _VIDEO_WORDS = ("i2v", "t2v", "video", "sora", "veo", "kling", "hailuo", "seedan
 
 
 def looks_like_image_model(model_id: str) -> bool:
-    """Names that mean "text to image" across the providers Stelby meets (the phone's
+    """Names that mean "text to image" across the providers abei meets (the phone's
     ImageGen.looksLikeImageModel); edit-only models are left out — they need a picture."""
     s = model_id.lower()
     if any(w in s for w in _NOT_IMAGE) or looks_like_video_model(s):
@@ -994,7 +994,7 @@ class Connections:
         that is not saved yet; otherwise the vault key is used when the endpoint is the
         configured one. Never touches settings — what the user typed in the form stays.
 
-        For nanoMuse Cloud the answer also says which chat models are on the relay's menu
+        For Official model source the answer also says which chat models are on the relay's menu
         and which are the other usable models under the operator's key (``menu`` /
         ``catalog``, likewise ``image_catalog`` / ``video_catalog``), and which chat models
         read pictures (``vision``), so the pickers show a member the whole list in groups.

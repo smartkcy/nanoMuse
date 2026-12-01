@@ -1,26 +1,28 @@
 /* Info.plist permission strings — 日本語 */
 
-"NSLocationWhenInUseUsageDescription" = "Stelby はセッション履歴のために、エージェントセッションの開始位置を記録します。";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Stelby はバックグラウンドでエージェントタスクを実行し続けるために、バックグラウンド位置情報を使用します。位置データはセッション接続履歴の記録にのみ使用されます。";
-"NSCalendarsUsageDescription" = "Stelby はAIエージェントがあなたの予定を確認し、空き状況をチェックし、代わりにイベントを作成できるようにカレンダーへのアクセスを使用します。";
-"NSCalendarsFullAccessUsageDescription" = "Stelby はAIエージェントがあなたの予定を確認し、空き状況をチェックし、代わりにイベントを作成できるようにカレンダーへのアクセスを使用します。";
-"NSRemindersUsageDescription" = "Stelby はAIエージェントがリマインダーを検索・作成できるようにリマインダーへのアクセスを使用します。";
-"NSRemindersFullAccessUsageDescription" = "Stelby はAIエージェントがリマインダーを検索・作成できるようにリマインダーへのアクセスを使用します。";
-"NSCameraUsageDescription" = "Stelby はAI会話用の写真を撮影するためにカメラへのアクセスが必要です。";
-"NSPhotoLibraryUsageDescription" = "Stelby はAI会話に画像を添付するためにフォトライブラリへのアクセスが必要です。";
-"NSPhotoLibraryAddUsageDescription" = "Stelby は動画や画像をフォトライブラリに保存するための許可が必要です。";
-"NSHealthShareUsageDescription" = "Stelby はAIエージェントが歩数、心拍数、睡眠、ワークアウトなどの健康データを読み取れるようにヘルスケアへのアクセスを使用します。";
-"NSHealthUpdateUsageDescription" = "Stelby はAIエージェントが歩数、体重、水分摂取量などの健康データを記録できるようにヘルスケアの書き込みアクセスを使用します。";
-"NSContactsUsageDescription" = "Stelby はAIエージェントが連絡先を検索、閲覧、管理できるように連絡先へのアクセスを使用します。";
-"NSAppleMusicUsageDescription" = "Stelby はAIエージェントがミュージックライブラリを検索し、再生を操作できるようにメディアライブラリへのアクセスを使用します。";
-"NSMicrophoneUsageDescription" = "Stelby はチャットでの音声テキスト入力のためにマイクへのアクセスが必要です。";
-"NSSpeechRecognitionUsageDescription" = "Stelby は音声をテキストメッセージに変換するために音声認識を使用します。";
-"NSHomeKitUsageDescription" = "Stelby はAIエージェントがスマートホームアクセサリを操作・制御できるようにHomeKitへのアクセスを使用します。";
-"NSAlarmKitUsageDescription" = "Stelby はAIエージェントがアラームやタイマーを設定できるようにAlarmKitを使用します。";
-"NSLocalNetworkUsageDescription" = "Stelby はデバッグサーバーのため、また AI エージェントがあなたのネットワーク上のサービスにアクセスできるようにローカルネットワークを使用します。"; /* Stelby: the app has no VM; the sentence matches Info.plist */
+"NSLocationWhenInUseUsageDescription" = "abei はセッション履歴のために、エージェントセッションの開始位置を記録します。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "abei はバックグラウンドでエージェントタスクを実行し続けるために、バックグラウンド位置情報を使用します。位置データはセッション接続履歴の記録にのみ使用されます。";
+"NSCalendarsUsageDescription" = "abei はAIエージェントがあなたの予定を確認し、空き状況をチェックし、代わりにイベントを作成できるようにカレンダーへのアクセスを使用します。";
+"NSCalendarsFullAccessUsageDescription" = "abei はAIエージェントがあなたの予定を確認し、空き状況をチェックし、代わりにイベントを作成できるようにカレンダーへのアクセスを使用します。";
+"NSRemindersUsageDescription" = "abei はAIエージェントがリマインダーを検索・作成できるようにリマインダーへのアクセスを使用します。";
+"NSRemindersFullAccessUsageDescription" = "abei はAIエージェントがリマインダーを検索・作成できるようにリマインダーへのアクセスを使用します。";
+"NSCameraUsageDescription" = "abei はAI会話用の写真を撮影するためにカメラへのアクセスが必要です。";
+"NSPhotoLibraryUsageDescription" = "abei はAI会話に画像を添付するためにフォトライブラリへのアクセスが必要です。";
+"NSPhotoLibraryAddUsageDescription" = "abei は動画や画像をフォトライブラリに保存するための許可が必要です。";
+"NSHealthShareUsageDescription" = "abei はAIエージェントが歩数、心拍数、睡眠、ワークアウトなどの健康データを読み取れるようにヘルスケアへのアクセスを使用します。";
+"NSHealthUpdateUsageDescription" = "abei はAIエージェントが歩数、体重、水分摂取量などの健康データを記録できるようにヘルスケアの書き込みアクセスを使用します。";
+"NSContactsUsageDescription" = "abei はAIエージェントが連絡先を検索、閲覧、管理できるように連絡先へのアクセスを使用します。";
+"NSAppleMusicUsageDescription" = "abei はAIエージェントがミュージックライブラリを検索し、再生を操作できるようにメディアライブラリへのアクセスを使用します。";
+"NSMicrophoneUsageDescription" = "abei はチャットでの音声テキスト入力のためにマイクへのアクセスが必要です。";
+"NSSpeechRecognitionUsageDescription" = "abei は音声をテキストメッセージに変換するために音声認識を使用します。";
+"NSHomeKitUsageDescription" = "abei はAIエージェントがスマートホームアクセサリを操作・制御できるようにHomeKitへのアクセスを使用します。";
+"NSAlarmKitUsageDescription" = "abei はAIエージェントがアラームやタイマーを設定できるようにAlarmKitを使用します。";
+"NSLocalNetworkUsageDescription" = "abei はデバッグサーバーのため、また AI エージェントがあなたのネットワーク上のサービスにアクセスできるようにローカルネットワークを使用します。"; /* abei: the app has no VM; the sentence matches Info.plist */
 
 /* Stelby: the keys Info.plist declares but this file lacked, so the prompt is in the person's language */
-"NFCReaderUsageDescription" = "Stelby は NFC を使用し、AI エージェントがあなたに代わって NFC タグを読み書きできるようにします。";
-"NSBluetoothAlwaysUsageDescription" = "Stelby は Bluetooth を使用し、AI エージェントがあなたに代わって近くの BLE デバイスを検索・接続・通信できるようにします。";
-"NSBluetoothPeripheralUsageDescription" = "Stelby は Bluetooth を使用し、AI エージェントがあなたに代わって近くの BLE デバイスを検索・接続・通信できるようにします。";
-"NSFaceIDUsageDescription" = "Stelby は Face ID を使用してロックされたチャットセッションを保護し、あなただけが内容を見られるようにします。";
+"NFCReaderUsageDescription" = "abei は NFC を使用し、AI エージェントがあなたに代わって NFC タグを読み書きできるようにします。";
+"NSBluetoothAlwaysUsageDescription" = "abei は Bluetooth を使用し、AI エージェントがあなたに代わって近くの BLE デバイスを検索・接続・通信できるようにします。";
+"NSBluetoothPeripheralUsageDescription" = "abei は Bluetooth を使用し、AI エージェントがあなたに代わって近くの BLE デバイスを検索・接続・通信できるようにします。";
+"NSFaceIDUsageDescription" = "abei は Face ID を使用してロックされたチャットセッションを保護し、あなただけが内容を見られるようにします。";
+
+"CFBundleDisplayName" = "abei";

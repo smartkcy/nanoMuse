@@ -2,7 +2,7 @@
 
 能够执行 shell 命令（操作系统命令）的智能体，应当在隔离环境中运行。在服务器上可以用容器隔离，让智能体只能访问自己的数据目录和工作区。
 
-本文介绍如何在 Docker 中部署 Python 运行时，也就是为网页版执行任务的程序。如果你要自己提供登录、hub（设备互联）和同步服务，并让各个 App 连接它，请参阅[自己部署](self-hosting.md)。那一页也介绍了自行运行 Stelby 的三种方式。
+本文介绍如何在 Docker 中部署 Python 运行时，也就是为网页版执行任务的程序。如果你要自己提供登录、hub（设备互联）和同步服务，并让各个 App 连接它，请参阅[自己部署](self-hosting.md)。那一页也介绍了自行运行 阿备 的三种方式。
 
 ## Docker {#docker}
 
@@ -63,7 +63,7 @@ docker run -d --name muse -p 8787:8787 --env-file .env \
 ```ini
 # ~/.config/systemd/user/nanomuse.service
 [Unit]
-Description=Stelby
+Description=阿备
 After=network-online.target
 
 [Service]

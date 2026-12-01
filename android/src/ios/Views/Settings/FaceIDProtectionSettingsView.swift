@@ -26,7 +26,7 @@ struct FaceIDProtectionSettingsView: View {
                 Toggle(isOn: $appLockEnabled) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Lock App")
-                        Text("Require \(BiometricAuth.biometryDisplayName) to open Stelby.")
+                        Text("Require \(BiometricAuth.biometryDisplayName) to open abei.")
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                     }

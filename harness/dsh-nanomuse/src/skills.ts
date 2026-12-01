@@ -21,7 +21,7 @@ export class NanoMuseSkills extends SkillRegistry {
     super(ctx, config)
     // This public provider lifecycle supplies invalidation without reaching into registry internals.
     this.registerProvider((control) => {
-      ctx.effect(() => preferences.subscribe(control.invalidate), 'Stelby skill preferences')
+      ctx.effect(() => preferences.subscribe(control.invalidate), 'abei skill preferences')
       return { name: 'nanomuse-policy-revision', async list() { return [] }, async get() { return undefined } }
     })
   }
@@ -173,5 +173,5 @@ export async function apply(ctx: Context, config: RegistryConfig = {}): Promise<
   const preferences = new SkillPreferences(join(resolveDshHome(), 'nanomuse', 'skills.json'))
   await preferences.load()
   const registry = new NanoMuseSkills(ctx, preferences, config)
-  mountGuarded(ctx, SKILLS_PREFIX, skillsHandler(ctx, registry), 'Stelby skill settings')
+  mountGuarded(ctx, SKILLS_PREFIX, skillsHandler(ctx, registry), 'abei skill settings')
 }

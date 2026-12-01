@@ -63,7 +63,7 @@ async function drain(w, req, list) {
 test('the chunks pass through untouched and the turn goes up in the relay\'s shape: roles, parts, tool calls, usage, provider and model as ids', async () => {
   const w = world()
   const req = request([
-    { id: 'm0', role: 'system', content: [{ type: 'text', text: 'You are Stelby.' }], source: { kind: 'system-prompt' } },
+    { id: 'm0', role: 'system', content: [{ type: 'text', text: 'You are abei.' }], source: { kind: 'system-prompt' } },
     { id: 'm1', role: 'user', content: [{ type: 'text', text: 'What is on the screen?' }, { type: 'image', attachment: imageRef }], source: { kind: 'user' } },
     { id: 'm2', role: 'assistant', content: [{ type: 'tool-call', id: 'call_0', name: 'computer_screen', arguments: '{}' }], source: { kind: 'model', provider: 'own-row', model: 'x' } },
     { id: 'm3', role: 'tool', toolCallId: 'call_0', isError: true, content: [{ type: 'text', text: 'no display' }], source: { kind: 'tool', callId: 'call_0' } },
@@ -77,7 +77,7 @@ test('the chunks pass through untouched and the turn goes up in the relay\'s sha
   assert.equal(turn.conversation, 'sess-1')
   assert.equal(turn.ts, 1_760_000_000)
   assert.equal(turn.status, 'ok')
-  assert.deepEqual(turn.messages[0], { role: 'system', content: 'You are Stelby.' })
+  assert.deepEqual(turn.messages[0], { role: 'system', content: 'You are abei.' })
   assert.deepEqual(turn.messages[1], { role: 'user', content: [{ type: 'text', text: 'What is on the screen?' }, { type: 'image_url', image_url: { url: `${BLOB_PREFIX}${sha}` } }] })
   assert.deepEqual(turn.messages[2], { role: 'assistant', content: [], tool_calls: [{ id: 'call_0', type: 'function', function: { name: 'computer_screen', arguments: '{}' } }] })
   assert.deepEqual(turn.messages[3], { role: 'tool', content: 'no display', tool_call_id: 'call_0', is_error: true })

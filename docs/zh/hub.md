@@ -27,12 +27,12 @@ Android、桌面版和 iPhone 都可从「新建对话」创建独立的设备�
 > 术语说明：hub 是设备互联服务；中继是验证账号并转发设备消息的服务器；WebSocket 是保持连接、双向传消息的协议；帧是该连接中传递的一条消息；运行时是执行智能体和工具的程序。
 
 ```
-phone ──┐                         ┌── computer (Stelby Desktop)
+phone ──┐                         ┌── computer (阿备 Desktop)
         ├──▶  nanoMuse Cloud  ◀───┤
 web  ───┘        /v1/hub          └── another phone / computer
 ```
 
-每台设备都会主动向中继建立一条 WebSocket 并保持连接。设备不开放监听端口，不需要端口转发，也不必连接同一 Wi-Fi。中继只在同一账号的设备之间转发消息帧，不分析任务内容。添加电脑时，在电脑上安装 Stelby 桌面版并登录同一账号即可，不用另外手动下载组件或输入配对码。以前通过局域网配对的独立主机脚本已在 0.1.13–0.1.23 之后移除，现在只通过账号接入。如果手机设备列表中没有电脑，通常是两端登录了不同账号；手机的设置 → 电脑可以查看当前账号。
+每台设备都会主动向中继建立一条 WebSocket 并保持连接。设备不开放监听端口，不需要端口转发，也不必连接同一 Wi-Fi。中继只在同一账号的设备之间转发消息帧，不分析任务内容。添加电脑时，在电脑上安装 阿备 桌面版并登录同一账号即可，不用另外手动下载组件或输入配对码。以前通过局域网配对的独立主机脚本已在 0.1.13–0.1.23 之后移除，现在只通过账号接入。如果手机设备列表中没有电脑，通常是两端登录了不同账号；手机的设置 → 电脑可以查看当前账号。
 
 设备重连时，中继会先登记新连接，再关闭旧连接。旧连接的清理不会把新连接从在线列表中移除。删除或停用账号会先在数据库生效，再关闭该账号的连接，避免清理期间重新登录。
 
@@ -55,7 +55,7 @@ Codex 会话写入被占用时，运行可携带 `resume_conflict: {process, con
 - 「让电脑把项目编译一遍，把日志发给我」：`nanomuse-pc task "…" --on desk`
 - 「电脑截个图给我看」：`nanomuse-pc screen --on desk`
 
-在电脑的 Stelby 桌面版或终端 `nanomuse chat` 中，可以这样说：
+在电脑的 阿备 桌面版或终端 `nanomuse chat` 中，可以这样说：
 
 - 「在我手机上截个图」：`device_screen`
 - 「让手机的 Muse 把最后一条通知读给我」：`delegate`
@@ -74,7 +74,7 @@ hub 传递以下请求：
 
   运行时收到的 `task` 如果指定了正在执行任务的对话，会立即返回 `busy`。发起方应等待前一任务完成，或先停止它，再发起新任务。超过 hub 时限仍无回答时返回 `timeout`；目标智能体无法执行时返回 `failed`。任务虽已送达对话，但在请求模型前就被拒绝、未开始执行时，也返回 `failed` 并提供说明，不会返回空答案。桌面版收到新任务时，如果对应聊天在上次交付后已归档，会恢复该聊天，与用户打开聊天继续输入的行为一致。
 
-  `stream: true` 表示发起方会把每条 `text` 更新到上一个 `tool` 之后的文字位置。此时 Stelby 桌面版还会发送 `text {text, interim, partial: true}`，包含模型正在撰写的消息，最多每 250 ms 更新一次，完成后仍发送完整消息。未请求流式显示的客户端每条消息只收到一次；Android 的 `nanomuse-pc task` 会把每条 `text` 列为一个步骤。运行时目前忽略 `stream`。
+  `stream: true` 表示发起方会把每条 `text` 更新到上一个 `tool` 之后的文字位置。此时 阿备 桌面版还会发送 `text {text, interim, partial: true}`，包含模型正在撰写的消息，最多每 250 ms 更新一次，完成后仍发送完整消息。未请求流式显示的客户端每条消息只收到一次；Android 的 `nanomuse-pc task` 会把每条 `text` 列为一个步骤。运行时目前忽略 `stream`。
 
   运行时和 iPhone 发起任务后最多等待 15 分钟，与桌面版和运行时目标的任务时限一致。本地等待超时或收到中继的 `timeout` 后，发起方会使用原始调用 ID 发送 `stop {call}`，另外最多等待 15 秒清理。运行时取消任务时也使用同一个精确调用 ID。这项清理只是尽力执行：断线目标可能收不到，因此调用方保留原始失败信息，不宣称远程工作已经停止。目标自身的任务时限仍然有效。明确指定的调用已结束时，必须返回 `{stopped: false}`，不能转而停止该对话后来的任务。这些规则不改变帧格式，旧客户端仍可使用。
 
@@ -184,7 +184,7 @@ Python 运行时的 `files` 最多返回 2,000 个目录项。如果还有更多
 
 后续验证码或密码登录如果明确提交同一个设备 ID，会替换这台设备的旧凭据。旧 key 仍可访问账号，但不能再代表该设备。key 被撤销或失效后会释放 ID。
 
-为兼容旧客户端，中继保留一个版本的过渡：登录时同时省略两个身份字段的凭据，在首次有效 `hello` 时绑定，但只能使用尚未被占用的 ID，不能冒充签发时已经绑定的新设备。`/v1/auth/session-key` 签发的会话 key 会立即绑定到中继生成的 `computer` 预留身份。Stelby Web 网关不知道容器运行时将在内部生成的安装 ID，因此运行时首次发送 `computer` 类型的 `hello` 时，可以原子地将预留身份替换为自己的 ID，但该 ID 必须空闲。此后凭据固定到这台可被调用的电脑，不能占用已有手机或电脑的身份。升级前签发且尚未绑定的会话 key 在一个兼容版本内也可按相同的空闲 ID 规则绑定，但只能使用 `computer` 类型。网关无需传入 Hub ID 或类型环境变量。
+为兼容旧客户端，中继保留一个版本的过渡：登录时同时省略两个身份字段的凭据，在首次有效 `hello` 时绑定，但只能使用尚未被占用的 ID，不能冒充签发时已经绑定的新设备。`/v1/auth/session-key` 签发的会话 key 会立即绑定到中继生成的 `computer` 预留身份。阿备 Web 网关不知道容器运行时将在内部生成的安装 ID，因此运行时首次发送 `computer` 类型的 `hello` 时，可以原子地将预留身份替换为自己的 ID，但该 ID 必须空闲。此后凭据固定到这台可被调用的电脑，不能占用已有手机或电脑的身份。升级前签发且尚未绑定的会话 key 在一个兼容版本内也可按相同的空闲 ID 规则绑定，但只能使用 `computer` 类型。网关无需传入 Hub ID 或类型环境变量。
 
 智能体的名称和形象属于账号，通过中继 `GET` / `PUT /v1/me/profile` 保存。形象可以是龙、带底色的 emoji，或形象工作室绘制的面孔及其小幅静态图。最后一次写入生效；中继用 `profile` 帧通知其他设备获取新的 `rev`。运行时实现在 `nanomuse/hub/profile.py`，Android 实现在 `io.github.nanomuse.cloud.ProfileSync`，写入设备会忽略自己的回传通知。
 
@@ -204,8 +204,8 @@ Python 运行时的 `files` 最多返回 2,000 个目录项。如果还有更多
 
 - 中继：[`cloud/nanomuse_cloud/hub.py`](../../cloud/nanomuse_cloud/hub.py) 管理按账号划分的设备注册、路由、`GET /v1/devices`、`DELETE /v1/devices/{id}`；控制台位于 [`cloud/nanomuse_cloud/console/`](../../cloud/nanomuse_cloud/console/)。
 - Android：`io.github.nanomuse.hub` 中，`HubClient` 负责 OkHttp 连接与重连；`Hub` 管理状态、偏好和 `call` / `find`；`HubActions` 实现手机接受的动作，包括通过无界面聊天执行器运行且遵守 `language` 的 `task`；`HubService` 以前台 `remoteMessaging` 服务运行。`io.github.nanomuse.reach` 的 `nanomuse-pc` 让手机沙箱 shell 访问 hub 设备。
-- Stelby 桌面版：[`harness/dsh-nanomuse/src/hub.ts`](../../harness/dsh-nanomuse/src/hub.ts) 管理 socket 和重连；[`harness/dsh-nanomuse/src/actions.ts`](../../harness/dsh-nanomuse/src/actions.ts) 实现电脑接受的动作，以及远程操作前的审批卡片，见 [desktop.md](desktop.md)。
-- iOS：[`NanoMuse/NanoMuseHub.swift`](../../android/src/ios/NanoMuse/NanoMuseHub.swift) 支持 `info`、`open`、遵守 `language` 的 `task`、`notify` 和 `stop`。`screen` 返回 `no_screen`，shell 和文件动作返回 `not_supported`。目标为 iPhone 时，`task` 内的审批步骤不会以 `event` 回传：Stelby 在前台就显示本机卡片，后台则拒绝并在回答中说明。反过来，手机通过 `@〈设备〉` 发起的任务，见 [`NanoMuseDeviceMention.swift`](../../android/src/ios/NanoMuse/NanoMuseDeviceMention.swift)，会由 [`NanoMuseRemoteApproval.swift`](../../android/src/ios/NanoMuse/NanoMuseRemoteApproval.swift) 显示收到的 `approval`，将 `approve` 发回，并在收到 `approval_result` 后关闭卡片。电脑[主动推送的审批](#a-computer-s-own-cards-on-the-phone)也使用这张卡片，提供「允许一次」「此定时任务中始终允许」「拒绝」。[`NanoMuseDeviceReply.swift`](../../android/src/ios/NanoMuse/NanoMuseDeviceReply.swift) 在目标工作时持续更新回复，以步骤胶囊显示 `tool` / `tool_result`，逐段显示 `text`；停止按钮发送 `stop {call}`。
+- 阿备 桌面版：[`harness/dsh-nanomuse/src/hub.ts`](../../harness/dsh-nanomuse/src/hub.ts) 管理 socket 和重连；[`harness/dsh-nanomuse/src/actions.ts`](../../harness/dsh-nanomuse/src/actions.ts) 实现电脑接受的动作，以及远程操作前的审批卡片，见 [desktop.md](desktop.md)。
+- iOS：[`NanoMuse/NanoMuseHub.swift`](../../android/src/ios/NanoMuse/NanoMuseHub.swift) 支持 `info`、`open`、遵守 `language` 的 `task`、`notify` 和 `stop`。`screen` 返回 `no_screen`，shell 和文件动作返回 `not_supported`。目标为 iPhone 时，`task` 内的审批步骤不会以 `event` 回传：阿备 在前台就显示本机卡片，后台则拒绝并在回答中说明。反过来，手机通过 `@〈设备〉` 发起的任务，见 [`NanoMuseDeviceMention.swift`](../../android/src/ios/NanoMuse/NanoMuseDeviceMention.swift)，会由 [`NanoMuseRemoteApproval.swift`](../../android/src/ios/NanoMuse/NanoMuseRemoteApproval.swift) 显示收到的 `approval`，将 `approve` 发回，并在收到 `approval_result` 后关闭卡片。电脑[主动推送的审批](#a-computer-s-own-cards-on-the-phone)也使用这张卡片，提供「允许一次」「此定时任务中始终允许」「拒绝」。[`NanoMuseDeviceReply.swift`](../../android/src/ios/NanoMuse/NanoMuseDeviceReply.swift) 在目标工作时持续更新回复，以步骤胶囊显示 `tool` / `tool_result`，逐段显示 `text`；停止按钮发送 `stop {call}`。
 - 运行时 `nanomuse serve`：[`nanomuse/cloud.py`](../../nanomuse/cloud.py) 管理账号；[`nanomuse/hub/client.py`](../../nanomuse/hub/client.py) 管理连接与重连；[`nanomuse/hub/actions.py`](../../nanomuse/hub/actions.py) 实现电脑动作；[`nanomuse/hub/service.py`](../../nanomuse/hub/service.py) 将收到的 `task` 放入可见旁聊，处理双向 `tool` / `tool_result` / `approval` / `approval_result` 及设备线程；[`nanomuse/tools/devices.py`](../../nanomuse/tools/devices.py) 提供 `devices`、`device_*`、`delegate`。`/api/cloud/*` 和 `/api/hub/*` 定义在 [`nanomuse/server/api.py`](../../nanomuse/server/api.py)。`tests/test_hub.py` 使用模拟中继测试。
 - 网页版：[`web/src/`](../../web/src/) 中的 `DevicesScreen`、设备聊天和远程审批卡片，见 [every-device.md](every-device.md)。
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: Stelby 启动器外观，由 scripts/gen-android-icons.py 生成。 -->
+<!-- nanoMuse: abei启动器外观，由 scripts/gen-android-icons.py 生成。 -->
 <resources>
-    <color name="ic_launcher_bg_force_light">#252744</color>
-    <color name="ic_launcher_bg_force_dark">#191B32</color>
+    <color name="ic_launcher_bg_force_light">#00343E</color>
+    <color name="ic_launcher_bg_force_dark">#00343E</color>
 </resources>

@@ -190,6 +190,37 @@ def test_unknown_api_and_missing_settings_are_refused_at_startup():
         AliyunSmsSender(aliyun_settings(aliyun_sms_template=""))
 
 
+def test_smtp_mail_uses_abei_and_the_configured_relay_link(monkeypatch):
+    """真实发送入口将已配置的中继地址传给模板，主题与两种正文均不再引用旧品牌。"""
+    sent = []
+    monkeypatch.setattr(senders, "smtp_send", lambda s, msg: sent.append(msg))
+    mail = SmtpSender(
+        aliyun_settings(sender="smtp", smtp_host="smtp.test", smtp_from="no-reply@example.com", public_base="https://relay.example.com")
+    )
+    mail.send(parse("dev-a@example.com"), "482913")
+    msg = sent[0]
+    assert msg["From"].addresses[0].display_name == "阿备 · abei"
+    assert msg["From"].addresses[0].addr_spec == "no-reply@example.com"
+    assert msg["Subject"] == "阿备 验证码 482913 · Your abei code"
+    parts = {p.get_content_type(): p.get_content() for p in msg.iter_parts()}
+    assert "https://relay.example.com" in parts["text/plain"]
+    assert 'href="https://relay.example.com"' in parts["text/html"]
+    assert all("nanoMuse" not in part and "nanomuse.cn" not in part for part in parts.values())
+
+
+def test_code_mail_escapes_the_footer_link():
+    """页脚地址进入 HTML 属性前转义，配置中的引号不能破坏邮件结构。"""
+    msg = senders.compose_code_mail(
+        "no-reply@example.com",
+        "dev-a@example.com",
+        "482913",
+        10,
+        public_base='https://relay.example.com/?a=1&b="quoted"',
+    )
+    html = msg.get_body(("html",)).get_content()
+    assert 'href="https://relay.example.com/?a=1&amp;b=&quot;quoted&quot;"' in html
+
+
 def test_senders_say_up_front_whom_they_can_reach():
     dypns = AliyunSmsSender(aliyun_settings())
     assert dypns.accepts(parse("13800138000"))

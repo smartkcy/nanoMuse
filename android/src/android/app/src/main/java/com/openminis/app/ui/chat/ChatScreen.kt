@@ -56,7 +56,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.map // Stelby
+import kotlinx.coroutines.flow.map // abei
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -75,7 +75,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -139,9 +138,9 @@ import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.outlined.Tune // Stelby
+import androidx.compose.material.icons.outlined.Tune // abei
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreHoriz // Stelby
+import androidx.compose.material.icons.filled.MoreHoriz // abei
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
@@ -609,8 +608,6 @@ fun ChatScreen(
     // nanoMuse: after a finished task, one card under the reply asking for a star when the
     // relay's policy says this is a moment for it (StarPrompt / Nudges: a few counts, a
     // cooldown, a lifetime cap, and never again after the person went).
-    var nmStarNudge by remember { mutableStateOf<io.github.nanomuse.community.StarPrompt.Ask?>(null) }
-    var nmSawRun by remember { mutableStateOf(false) }
     // nanoMuse: after a Stop in this chat, one question under the reply — why — with Skip (TurnFeedback)
     val nmStopAsk by io.github.nanomuse.ui.feedback.TurnFeedback.stopAsk.collectAsState()
     val nmStopAskHere = nmStopAsk?.takeIf { !isStreaming && it.sessionId == viewModel.activeSessionId && it.sessionId.isNotEmpty() }
@@ -619,37 +616,10 @@ fun ChatScreen(
         kotlinx.coroutines.delay((io.github.nanomuse.ui.feedback.TurnFeedback.STOP_ASK_MS - (System.currentTimeMillis() - ask.at)).coerceAtLeast(0))
         io.github.nanomuse.ui.feedback.TurnFeedback.dropStopAsk(ask) // unanswered for long enough: the moment has passed
     }
-    LaunchedEffect(isStreaming) {
-        if (isStreaming) { nmSawRun = true; return@LaunchedEffect }
-        if (!nmSawRun) return@LaunchedEffect
-        nmSawRun = false
-        // A task is a turn the person started, after the first conversation (the naming) was
-        // over; a routine, the feed or a goal check streaming in this session is not one.
-        val countable = viewModel.nmTakeCountableTurn()
-        if (!countable || nmStarNudge != null) return@LaunchedEffect
-        kotlinx.coroutines.delay(400) // the turn's last words land in the list a beat after the stream ends
-        val last = viewModel.uiMessages.value.lastOrNull() ?: return@LaunchedEffect
-        val replied = last.role == "assistant" && last.error.isNullOrBlank() &&
-            (last.content.isNotBlank() || last.toolBlocks.any { it.kind == "text" && it.content.isNotBlank() })
-        if (!replied) return@LaunchedEffect
-        val ask = io.github.nanomuse.community.StarPrompt.taskAsk(context, io.github.nanomuse.community.StarPrompt.countTask(context))
-            ?: return@LaunchedEffect
-        io.github.nanomuse.community.StarPrompt.markShown(context, ask)
-        nmStarNudge = ask
-    }
+
     // nanoMuse: the asks that arrive away from any screen (the 7th / 30th day the app was
     // opened) show here, in the main chat, when the agent is not mid-reply.
-    if (nmHome != null && nmHome.isMainChat) {
-        val nmPendingAsk by io.github.nanomuse.community.StarPrompt.pending.collectAsState()
-        LaunchedEffect(nmPendingAsk, isStreaming) {
-            val ask = nmPendingAsk ?: return@LaunchedEffect
-            if (ask.moment != io.github.nanomuse.community.StarPrompt.Moment.DAYS_USED || isStreaming || nmStarNudge != null) return@LaunchedEffect
-            io.github.nanomuse.community.StarPrompt.clearPending(ask)
-            if (!io.github.nanomuse.community.StarPrompt.due(context, ask)) return@LaunchedEffect
-            io.github.nanomuse.community.StarPrompt.markShown(context, ask)
-            nmStarNudge = ask
-        }
-    }
+
     // [T-android-compact-progress] null when no compaction is running.
     val compactProgress by viewModel.compactProgress.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -3463,7 +3433,7 @@ fun ChatScreen(
                                     // threw ConcurrentModificationException from
                                     // a later frame's SubList.equals. Copying
                                     // severs the view so it can't comodify.
-                                    buildFlatChatItems(msgs.take(splitIdx), sessionId, showSteps = nmShowSteps) // Stelby
+                                    buildFlatChatItems(msgs.take(splitIdx), sessionId, showSteps = nmShowSteps) // abei
                                 }
                                 val buildMs = (System.nanoTime() - tBuildStart) / 1_000_000
                                 frozenRows = rows
@@ -3539,7 +3509,7 @@ fun ChatScreen(
                             } else {
                                 withContext(Dispatchers.Default) {
                                     val merged = mergeStreamingOverlay(msgs, stream)
-                                    buildFlatChatItems(merged, null, fromIndex = splitIdx, seedKeys = frozenKeys, showSteps = nmShowSteps) // Stelby
+                                    buildFlatChatItems(merged, null, fromIndex = splitIdx, seedKeys = frozenKeys, showSteps = nmShowSteps) // abei
                                 }
                             }
                             flatItems = if (liveRows.isEmpty()) frozenRows else frozenRows + liveRows
@@ -3655,13 +3625,13 @@ fun ChatScreen(
                     is FlatChatItem.AssistantThinking -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantToolUse -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantInfo -> false  // system rows never grayed
-                    is FlatChatItem.NanoMuseNaming -> false // Stelby
-                    is FlatChatItem.NanoMuseAvatarOptions -> false // Stelby
-                    is FlatChatItem.NanoMuseAvatarShare -> false // Stelby
-                    is FlatChatItem.NanoMuseAvatarConfirm -> false // Stelby
-                    is FlatChatItem.NanoMuseAllowance -> false // Stelby
-                    is FlatChatItem.HandsReplay -> grayedMap[originalMessageId(messageId)] == true // Stelby
-                    is FlatChatItem.NanoMuseThumbs -> false // Stelby
+                    is FlatChatItem.NanoMuseNaming -> false // abei
+                    is FlatChatItem.NanoMuseAvatarOptions -> false // abei
+                    is FlatChatItem.NanoMuseAvatarShare -> false // abei
+                    is FlatChatItem.NanoMuseAvatarConfirm -> false // abei
+                    is FlatChatItem.NanoMuseAllowance -> false // abei
+                    is FlatChatItem.HandsReplay -> grayedMap[originalMessageId(messageId)] == true // abei
+                    is FlatChatItem.NanoMuseThumbs -> false // abei
                     is FlatChatItem.AssistantTyping -> false
                     is FlatChatItem.AssistantError -> grayedMap[originalMessageId(messageId)] == true
                     is FlatChatItem.AssistantLegacyContent -> grayedMap[originalMessageId(messageId)] == true
@@ -3961,16 +3931,7 @@ fun ChatScreen(
                     }
                     // nanoMuse: the ask for a star under a finished task, or on the 7th / 30th
                     // day (reverseLayout: declared first, drawn at the bottom).
-                    val nmStarAsk = nmStarNudge
-                    if (nmStarAsk != null && !isStreaming) {
-                        item(key = "__star_nudge__", contentType = "star_nudge") {
-                            io.github.nanomuse.community.StarNudgeCard(
-                                text = remember(nmStarAsk) { io.github.nanomuse.community.StarPrompt.text(context, nmStarAsk) },
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                onDone = { nmStarNudge = null },
-                            )
-                        }
-                    }
+
                     items(
                         items = flatItems.asReversed(),
                         key = { it.key },
@@ -5259,7 +5220,7 @@ fun ChatScreen(
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    text = entry.nmDevice?.name ?: entry.basename, // Stelby
+                                                    text = entry.nmDevice?.name ?: entry.basename, // abei
                                                     fontSize = 13.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = ChatColors.primaryText,
@@ -5267,7 +5228,7 @@ fun ChatScreen(
                                                     overflow = TextOverflow.Ellipsis,
                                                 )
                                                 Text(
-                                                    text = entry.nmDevice?.let { listOf(it.os, stringResource(R.string.nm_profile_online), it.id).filter(String::isNotBlank).joinToString(" · ") } ?: entry.displayPath, // Stelby
+                                                    text = entry.nmDevice?.let { listOf(it.os, stringResource(R.string.nm_profile_online), it.id).filter(String::isNotBlank).joinToString(" · ") } ?: entry.displayPath, // abei
                                                     fontSize = 11.sp,
                                                     color = ChatColors.secondaryText,
                                                     maxLines = 1,
@@ -5277,7 +5238,7 @@ fun ChatScreen(
                                             Spacer(modifier = Modifier.width(6.dp))
                                             // Scope / mount badge — matches iOS capsule.
                                             Text(
-                                                text = if (entry.nmDevice != null) stringResource(R.string.nm_devices_title) else entry.mountName ?: entry.scope.displayLabel, // Stelby
+                                                text = if (entry.nmDevice != null) stringResource(R.string.nm_devices_title) else entry.mountName ?: entry.scope.displayLabel, // abei
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Medium,
                                                 color = ChatColors.secondaryText,
@@ -6760,7 +6721,7 @@ fun ChatScreen(
                                 onClick = { triggerVoiceInput() },
                                 onLongClick = { showLangSheet = true },
                                 isVoiceActive = com.openminis.app.ui.chat.voice.VoiceModePrefs.isVoiceActive,
-                                plain = nmPill, // Stelby
+                                plain = nmPill, // abei
                             )
                         }
 
@@ -7500,5 +7461,3 @@ private fun ThinkingLevelSheet(
         }
     }
 }
-
-

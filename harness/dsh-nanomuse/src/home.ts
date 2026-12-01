@@ -34,7 +34,7 @@ interface RegistryLike {
 export async function homeWorkspace(ctx: { get(name: string): unknown }, warn?: (error: unknown) => void): Promise<SessionCreateRequest> {
   const folder = await homeFolder()
   try {
-    const id = (await (ctx.get('workspaceRegistry') as RegistryLike | undefined)?.create(folder, 'Stelby'))?.id
+    const id = (await (ctx.get('workspaceRegistry') as RegistryLike | undefined)?.create(folder, 'abei'))?.id
     if (id) return { agentPreset: 'nanomuse', workspaceId: id as NonNullable<SessionCreateRequest['workspaceId']> }
   } catch (error) {
     warn?.(error)

@@ -334,7 +334,7 @@ internal fun ToolDetailSheet(
                         .background(ChatColors.secondaryBg, CircleShape)
                         .border(0.5.dp, ChatColors.inputIconBorder, CircleShape)
                         .clip(CircleShape)
-                        .clickable(onClick = dismiss), // Stelby (issue #67)
+                        .clickable(onClick = dismiss), // abei (issue #67)
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -353,7 +353,7 @@ internal fun ToolDetailSheet(
                 // the elapsed-duration text) so it sits next to where the
                 // user is already scanning timing info.
                 Text(
-                    text = "Stelby Computer",
+                    text = "abei Computer",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = ChatColors.primaryText,
@@ -1203,7 +1203,7 @@ internal fun ToolDetailSheet(
                     // Title + subtitle
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = toolTitleLabel(block.toolName, block.toolStatus), // Stelby (issue #67): past tense once over
+                            text = toolTitleLabel(block.toolName, block.toolStatus), // abei (issue #67): past tense once over
                             fontSize = 14.sp,
                             lineHeight = 16.sp,
                             fontWeight = FontWeight.SemiBold,

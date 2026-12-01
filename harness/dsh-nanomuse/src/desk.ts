@@ -66,7 +66,7 @@ export function appNames(app: string): string[] {
  * the person answers a card, and never an app the hands are granted.
  */
 export function isOwnApp(app: string): boolean {
-  return appNames(app).some((n) => /^(Stelby|Electron|io\.github\.nanomuse\.desktop|com\.github\.Electron)$/i.test(n))
+  return appNames(app).some((n) => /^(abei|Electron|io\.github\.nanomuse\.desktop|com\.github\.Electron)$/i.test(n))
 }
 
 /** The name an app is shown under: its display name, without the id. */

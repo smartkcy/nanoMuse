@@ -1,11 +1,9 @@
 import { cx } from "../util";
 
 /**
- * The app's own mark (docs/brand.md): the N stroke on its white tile with a hairline edge,
- * `public/icon.svg`. It stands for the app where the app speaks for itself — the sign-in
- * door, the first seconds before the socket is up, the token gate — never for the Muse: the
- * face is the Muse, the mark is the app. The tile stays white in the dark theme too.
+ * 显示阿备的应用图标；与各原生端共用用户确认的 PNG 母图。
+ * 登录入口和连接等待页使用应用标识，个人助手头像仍由用户自行设置。
  */
 export function BrandMark({ size = 72, className }: { size?: number; className?: string }) {
-  return <img src="/icon.svg" alt="Stelby" width={size} height={size} draggable={false} className={cx("block shrink-0 select-none", className)} style={{ width: size, height: size }} />;
+  return <img src="/icon.svg" alt="阿备 · abei" width={size} height={size} draggable={false} className={cx("block shrink-0 select-none", className)} style={{ width: size, height: size }} />;
 }

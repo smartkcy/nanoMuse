@@ -13,21 +13,21 @@ import com.openminis.app.agent.Level
 import com.openminis.app.agent.ToolLoopDetector
 import com.openminis.app.browser.BrowserActionInput
 import com.openminis.app.browser.BrowserTabPool
-import io.github.nanomuse.browser.nmBrowserHandOver // Stelby
-import io.github.nanomuse.chat.ContextMaintenance // Stelby
-import io.github.nanomuse.chat.CompactHistory // Stelby
-import io.github.nanomuse.chat.CompactSummary // Stelby
-import io.github.nanomuse.chat.CompactSummaryIdleTimeoutException // Stelby
-import io.github.nanomuse.chat.CompactSummaryOutputException // Stelby
-import io.github.nanomuse.chat.ContextBudget // Stelby
-import io.github.nanomuse.chat.ContextEstimate // Stelby
-import io.github.nanomuse.chat.ContextCalibrationStore // Stelby
-import io.github.nanomuse.chat.ContextTrimming // Stelby
-import io.github.nanomuse.chat.ContextTrimStore // Stelby
-import io.github.nanomuse.chat.ContextUsageMeter // Stelby
-import io.github.nanomuse.chat.ContextErrors // Stelby
-import io.github.nanomuse.chat.CheckpointReplay // Stelby
-import io.github.nanomuse.chat.ContextTurns // Stelby
+import io.github.nanomuse.browser.nmBrowserHandOver // abei
+import io.github.nanomuse.chat.ContextMaintenance // abei
+import io.github.nanomuse.chat.CompactHistory // abei
+import io.github.nanomuse.chat.CompactSummary // abei
+import io.github.nanomuse.chat.CompactSummaryIdleTimeoutException // abei
+import io.github.nanomuse.chat.CompactSummaryOutputException // abei
+import io.github.nanomuse.chat.ContextBudget // abei
+import io.github.nanomuse.chat.ContextEstimate // abei
+import io.github.nanomuse.chat.ContextCalibrationStore // abei
+import io.github.nanomuse.chat.ContextTrimming // abei
+import io.github.nanomuse.chat.ContextTrimStore // abei
+import io.github.nanomuse.chat.ContextUsageMeter // abei
+import io.github.nanomuse.chat.ContextErrors // abei
+import io.github.nanomuse.chat.CheckpointReplay // abei
+import io.github.nanomuse.chat.ContextTurns // abei
 import com.openminis.app.data.db.MessageEntity
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Compress
@@ -84,7 +84,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.ensureActive // Stelby
+import kotlinx.coroutines.ensureActive // abei
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -97,7 +97,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull // Stelby
+import kotlinx.coroutines.withTimeoutOrNull // abei
 import kotlinx.coroutines.yield
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -2657,7 +2657,7 @@ class ChatViewModel(
                                         part.imageLinuxPath,
                                         part.imageMimeType ?: "image/jpeg",
                                     ),
-                                    screenshot = true, // Stelby
+                                    screenshot = true, // abei
                                 )
                             )
                         }
@@ -3334,7 +3334,7 @@ class ChatViewModel(
         pendingSendText = null
         // nanoMuse: the outgoing-request guard performs one bounded attempt after the new
         // message is saved. A pre-send failure must not start the same attempt again (#719).
-        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null }) // Stelby
+        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null }) // abei
     }
 
     /** Dialog action: send without compacting. */
@@ -3342,7 +3342,7 @@ class ChatViewModel(
         _showCompactBeforeSendPrompt.value = false
         val text = pendingSendText ?: return
         pendingSendText = null
-        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null }) // Stelby
+        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null }) // abei
     }
 
     /** Dialog dismissed — restore the text to the composer so it isn't lost. */
@@ -3817,7 +3817,7 @@ class ChatViewModel(
         // sessionId so re-entering the session reuses the same instance.
         if (isDraft) {
             ChatViewModelStore.rename(sessionId, session.id)
-            nmFirstConversation.rebind(fromDraft = sessionId, toReal = session.id) // Stelby
+            nmFirstConversation.rebind(fromDraft = sessionId, toReal = session.id) // abei
             // nanoMuse: the home shell's main chat may have been this draft;
             // prompt addenda (goal creation etc.) follow the id too.
             io.github.nanomuse.home.MainChat.onPromoted(context, sessionId, session.id)
@@ -4947,7 +4947,7 @@ class ChatViewModel(
         _cachedLatestMarker = null
         toolLoopDetector.reset()
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         _attachments.value = emptyList()
         _promptQueue.value = emptyList()
         _hasInjectedShareContent.value = false
@@ -5133,7 +5133,7 @@ class ChatViewModel(
             return false
         }
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         _error.value = null
 
         // T149 parity: revoke memory_writes in the parts we're about to drop
@@ -5285,7 +5285,7 @@ class ChatViewModel(
         if (!sessionLoaded.value) return // nanoMuse: keep drafts/history intact until initial restore completes.
         if (_isStreaming.value) return
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         val messages = _messages.value
         val index = messages.indexOfFirst { it.id == messageId }
         if (index < 0) return
@@ -5435,7 +5435,7 @@ class ChatViewModel(
         if (!sessionLoaded.value) return // nanoMuse: keep drafts/history intact until initial restore completes.
         if (_isStreaming.value) return
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         val messages = _messages.value
         val index = messages.indexOfFirst { it.id == messageId }
         if (index < 0) return
@@ -6202,7 +6202,7 @@ class ChatViewModel(
                 bodyPartsJson = drainPaste?.partsJson,
             )
             val savedUser = chatRepository.appendMessage(sid, "user", userPartsJson)
-            io.github.nanomuse.feed.FeedChatEvidence.recorded(context, queued.map { it.feedScope }.distinct().singleOrNull(), savedUser, _memoryEnabled.value) // Stelby
+            io.github.nanomuse.feed.FeedChatEvidence.recorded(context, queued.map { it.feedScope }.distinct().singleOrNull(), savedUser, _memoryEnabled.value) // abei
             io.github.nanomuse.sync.ConversationSync.sent(sid) // nanoMuse: pushed at send (C8), then "working" (C9)
 
             agentHistory.add(LLMMessage(
@@ -6824,7 +6824,7 @@ class ChatViewModel(
         // A fresh send supersedes any pending resume — mirror iOS which clears
         // canResume at the top of send().
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         // T185: clear the share-injected flag the moment the user actually
         // sends. Without this, the "Move to…" capsule (gated on
         // hasInjectedShareContent) keeps floating over the user-message row
@@ -7435,7 +7435,7 @@ class ChatViewModel(
                             fallbackStrategy = activeFallbackStrategy,
                         )
                         AppLogger.info(TAG_STREAM, "retryLast runAgentLoop RETURN normal")
-                        nmAfterTurn() // Stelby
+                        nmAfterTurn() // abei
                         drainQueuedPrompts(provider, systemPrompt, fallbackProviders, activeFallbackStrategy)
                         AppLogger.info(TAG_STREAM, "retryLast drainQueuedPrompts RETURN")
                     } catch (e: CancellationException) {
@@ -9275,7 +9275,7 @@ class ChatViewModel(
                     android.util.Log.d("ToolChain[VM]", "[turn=$turn] block[$blockIdx] status→$finalStatus title=${result.toolTitle} contentLen=${finalContent.length}")
                     allToolBlocks[blockIdx] = allToolBlocks[blockIdx].copy(
                         toolStatus = finalStatus,
-                        handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(name, argsStr, result.output), // Stelby
+                        handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(name, argsStr, result.output), // abei
                         handsProgress = null, // nanoMuse: live status is not part of the saved turn.
                         content = finalContent,
                         toolTitle = result.toolTitle.ifEmpty { allToolBlocks[blockIdx].toolTitle },
@@ -10621,10 +10621,10 @@ CLI tools at /usr/local/bin with the `android-` prefix give you access to Androi
 - android-weather <latitude> <longitude> — Open-Meteo forecast (current + hourly + daily). No API key needed.
 - android-shizuku-cli — invoke privileged Android system APIs (package management, settings, system commands) via Shizuku when granted. Curated subcommands return structured JSON; for anything not covered, fall back to `android-shizuku-cli exec <any shell command>` which runs the command via `sh -c` with Shizuku privilege (same surface as `adb shell`). Run with no args (or --help) for the subcommand list.
 - android-a11y-cli — drive system UI (read screen, tap, type, swipe, scroll) via the Android AccessibilityService when enabled. Run with no args (or --help) for the subcommand list.
-- minis-open <url-or-path>: Opens a resource inside Stelby without leaving the chat. Accepts http/https URLs (→ built-in WebKit preview) and chat-resource file paths under /var/minis/** (→ built-in file preview, routed by extension: images to the image viewer, .md to markdown preview, .html to HTML preview, .pdf/office docs to QuickLook, audio/video to the media player, else share sheet). Examples: minis-open https://example.com, minis-open /var/minis/workspace/report.md, minis-open /var/minis/attachments/chart.png. Prefer this over android-open for anything that can be previewed in-app so the user doesn't lose conversation context. Use android-open for non-web schemes (tel:, mailto:, geo:, intent:, etc.) or when the user explicitly wants the system handler.
+- minis-open <url-or-path>: Opens a resource inside abei without leaving the chat. Accepts http/https URLs (→ built-in WebKit preview) and chat-resource file paths under /var/minis/** (→ built-in file preview, routed by extension: images to the image viewer, .md to markdown preview, .html to HTML preview, .pdf/office docs to QuickLook, audio/video to the media player, else share sheet). Examples: minis-open https://example.com, minis-open /var/minis/workspace/report.md, minis-open /var/minis/attachments/chart.png. Prefer this over android-open for anything that can be previewed in-app so the user doesn't lose conversation context. Use android-open for non-web schemes (tel:, mailto:, geo:, intent:, etc.) or when the user explicitly wants the system handler.
 - minis-sessions-cli: Manage chat sessions. `list` recent or by date range, `search --keywords` cross-session, `messages --id` to read, `send` to create/continue a session, `retry` to re-run, `status` to check, `open` to navigate the app UI. Run --help for full options.
 - minis-model-use: Invoke other LLM models pre-configured by the user. Use `minis-model-use list` to see them (includes each model's modality capabilities like image_output, audio_output, etc.), `minis-model-use search <query>` to filter by name/provider. `minis-model-use run --model <id_or_name>` sends an OpenAI-compatible messages request; pass input via --input <json_file> or stdin, output goes to stdout or --output <path>. The OpenAI shape is the PRIMARY input for every model and modality; standard params are auto-converted to the underlying provider, so do not hand-write provider-native bodies as the primary input. For provider-specific extras the standard schema doesn't model (web-search plugins, image-to-image fields, TTS/video or other custom endpoints), escape hatches exist for OpenAI-compatible providers (they error or are ignored on Anthropic/Gemini models): `extra_body` (object merged verbatim into the request body), a custom `endpoint` path, and a top-level `passthrough` envelope for fully verbatim requests with RAW (unparsed) responses. Results may carry `warnings` (fields that were ignored/downgraded and why) and `applied_extras` (which extras actually took effect) — read them to self-correct. Run --help for the full contract before using these. Models may support multimodal output (image generation, TTS/audio, video) — check the modalities field in list output. For image_output models, pass generation params in the input JSON: top-level `n`/`size`/`quality`/`prompt` (OpenAI /images/generations style) or `generation_config.{aspect_ratio,image_size,number_of_images,person_generation}` (Gemini). Run with --help for full usage.
-- minis-config: Read or change Stelby settings programmatically. Run `minis-config --help` for subcommands and `minis-config topic-help <topic>` for details on a specific area. For array-valued fields (e.g. `models`, `groups`, `envvars`, `defaults.agentLoopEntries`) the `get` subcommand accepts `--filter <keywords>` (whitespace-AND, case-insensitive substring match against each element's JSON) and `--page <N> --page-size <N>` (default 20, max 100) — use these instead of dumping the full list when you only need a subset, and check the response's `pagination` / `agent_hint` fields for the next-page command. Every write triggers an in-app confirmation sheet and is logged to a revertable audit (1000-entry rolling log). After a successful change the response includes a `user_message` field — relay it (or paraphrase) so the user knows how to review or revert via Settings → Logs → Config Changes. If the call returns `permission_denied`, the user has disabled minis-config in [Settings → Permissions](minis://settings/permissions); relay that message and don't retry. You CAN add new providers and write their `apiKey` (literal string OR a `${'$'}${'$'}ENV_VAR` reference to copy from an env var at write time), but `get` never echoes API keys / OAuth tokens / env var values back — those reads return `permission_denied` by design. OAuth tokens and env var values are not settable via this tool; for an env var, point the user at [Set ENV_NAME](minis://settings/environments?create_key=ENV_NAME&create_value=) so they enter the value themselves.
+- minis-config: Read or change abei settings programmatically. Run `minis-config --help` for subcommands and `minis-config topic-help <topic>` for details on a specific area. For array-valued fields (e.g. `models`, `groups`, `envvars`, `defaults.agentLoopEntries`) the `get` subcommand accepts `--filter <keywords>` (whitespace-AND, case-insensitive substring match against each element's JSON) and `--page <N> --page-size <N>` (default 20, max 100) — use these instead of dumping the full list when you only need a subset, and check the response's `pagination` / `agent_hint` fields for the next-page command. Every write triggers an in-app confirmation sheet and is logged to a revertable audit (1000-entry rolling log). After a successful change the response includes a `user_message` field — relay it (or paraphrase) so the user knows how to review or revert via Settings → Logs → Config Changes. If the call returns `permission_denied`, the user has disabled minis-config in [Settings → Permissions](minis://settings/permissions); relay that message and don't retry. You CAN add new providers and write their `apiKey` (literal string OR a `${'$'}${'$'}ENV_VAR` reference to copy from an env var at write time), but `get` never echoes API keys / OAuth tokens / env var values back — those reads return `permission_denied` by design. OAuth tokens and env var values are not settable via this tool; for an env var, point the user at [Set ENV_NAME](minis://settings/environments?create_key=ENV_NAME&create_value=) so they enter the value themselves.
 - minis-scheduled: Create and manage scheduled tasks — prompts that run automatically at a chosen time. `minis-scheduled create --time HH:MM --prompt "..." [--label L] [--repeat once|daily|weekdays|custom --days mon,tue,...] [--target new|follow-up|rerun --session <id> --message <id>] [--model <modelId>] [--start YYYY-MM-DD] [--end YYYY-MM-DD]` schedules it; `list` shows existing tasks (with nextTriggerMs and run history), `delete --id <taskId>`, `enable`/`disable --id <taskId>`, and `run --id <taskId>` fires one immediately. Target modes: `new` runs the prompt in a fresh chat; `follow-up` appends the prompt to an existing chat (--session); `rerun` re-runs an existing chat (--session) from a chosen user message (--message). Use this when the user asks to "remind me / do X every morning / run this later / schedule a task". Run --help for full usage.
 Interactive terminal: minis://open_terminal opens a terminal for tasks that require interactive stdin (passwords, ssh, TUI apps like htop/vi). Write it as a Markdown link in your response — the app opens it when tapped. The optional init_command parameter pre-fills (NOT executes) a command; it MUST be fully percent-encoded (spaces → %20, & → %26, | → %7C, etc.). Only use this for genuinely interactive sessions — for everything else, use shell_execute. Examples: [Open Terminal](minis://open_terminal), [Login to SSH](minis://open_terminal?init_command=ssh%20user%40host).
 
@@ -12126,7 +12126,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
             return
         }
         _canResume.value = false
-        _nmContinueAsk.value = null // Stelby
+        _nmContinueAsk.value = null // abei
         _error.value = null
         // [T-error-persist-android] resume() follows finalizeAtTurnLimit's
         // setInlineError (which persisted an error sticker on the last assistant
@@ -12197,7 +12197,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
                             fallbackStrategy = activeFallbackStrategy,
                         )
                         AppLogger.info(TAG_STREAM, "resume runAgentLoop RETURN normal")
-                        nmAfterTurn() // Stelby
+                        nmAfterTurn() // abei
                         drainQueuedPrompts(provider, systemPrompt, fallbackProviders, activeFallbackStrategy)
                         AppLogger.info(TAG_STREAM, "resume drainQueuedPrompts RETURN")
                     } catch (e: CancellationException) {
@@ -12478,7 +12478,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
                                 toolName = value.optString("name", ""),
                                 toolTitle = value.optString("description", ""),
                                 toolArgs = toolInput,
-                                handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(value.optString("name"), toolInput, result?.output), // Stelby
+                                handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(value.optString("name"), toolInput, result?.output), // abei
                                 content = result?.output?.lines()?.takeLast(80)?.joinToString("\n") ?: "",
                                 toolStatus = when {
                                     result == null -> ToolBlockStatus.SUCCESS

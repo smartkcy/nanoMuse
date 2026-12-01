@@ -1,59 +1,58 @@
 import {
-  BarChart3,
-  BatteryFull,
-  Bell,
-  Box,
-  Brain,
-  Check,
-  ChevronRight,
-  Clapperboard,
-  Cloud,
-  Code2,
-  DatabaseZap,
-  Hand,
-  Info,
-  LogOut,
-  MessageSquare,
-  MessageSquareWarning,
-  Monitor,
-  Moon,
-  Palette,
-  Plug,
-  Puzzle,
-  Search,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Smile,
-  Sparkles,
-  TerminalSquare,
-  Zap,
+BarChart3,
+BatteryFull,
+Bell,
+Box,
+Brain,
+Check,
+ChevronRight,
+Clapperboard,
+Cloud,
+Code2,
+DatabaseZap,
+Hand,
+Info,
+LogOut,
+MessageSquare,
+MessageSquareWarning,
+Monitor,
+Moon,
+Palette,
+Plug,
+Puzzle,
+Search,
+Shield,
+ShieldAlert,
+ShieldCheck,
+Smile,
+Sparkles,
+TerminalSquare,
+Zap,
 } from "lucide-react";
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { androidApp, keepRunningStatus, type KeepRunningStatus } from "../android";
 import { api, setToken } from "../api";
 import { DRAGON } from "../avatars";
-import { desktopBridge, isDesktopApp } from "../desktop";
-import { setDeveloperTools, useDeveloperTools } from "../devtools";
-import { setShowSteps, useShowSteps } from "../steps";
-import { clearMarks, filterPages, hitLabel, markMatches, queryWords } from "../settings-search";
 import { openOwnKeySetup } from "../components/AllowanceWays";
 import { AVATAR_COLORS } from "../components/AvatarPicker";
-import { IdentityForm, identityBody, identityOf, type Identity } from "../components/IdentityForm";
 import { PageBar } from "../components/BackBar";
-import { CommunityNotice } from "../components/CommunityNotice";
 import { DataControls, PRIVACY_URL } from "../components/DataControls";
+import { Toggle } from "../components/Form";
+import { identityBody, IdentityForm, identityOf, type Identity } from "../components/IdentityForm";
+import { MuseCaption, MuseCard, MuseDivider, MuseRow } from "../components/MuseList";
+import { desktopBridge, isDesktopApp } from "../desktop";
+import { setDeveloperTools, useDeveloperTools } from "../devtools";
 import { getLocale, LOCALES, setLocaleSetting, useLocaleSetting, useT } from "../i18n";
 import { has, regionOf, unavailableLine, useProviders } from "../providers";
-import { isMainland, ownKeyWay } from "../region";
-import { setThemeSetting, useThemeSetting } from "../theme";
 import { disablePush, enablePush, pushState, type PushState } from "../push";
+import { isMainland, ownKeyWay } from "../region";
+import { clearMarks, filterPages, hitLabel, markMatches, queryWords } from "../settings-search";
+import { setShowSteps, useShowSteps } from "../steps";
 import { useStore } from "../store";
+import { setThemeSetting, useThemeSetting } from "../theme";
 import type { Proactivity, PushInfo, UpdateView } from "../types";
-import { MuseCaption, MuseCard, MuseDivider, MuseRow } from "../components/MuseList";
 import { useWide } from "../useWide";
 import { cx, relativeTime } from "../util";
-import { Toggle } from "../components/Form";
 
 const settingsInput = "w-full rounded-2xl bg-surface-2 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-accent/40";
 
@@ -133,7 +132,7 @@ export function SettingsScreen() {
 
   const saved = identityOf(state.profile, "", AVATAR_COLORS[0]);
   const dirty = !!state.profile && (Object.keys(identity) as (keyof Identity)[]).some((k) => identity[k] !== saved[k]);
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const developer = useDeveloperTools();
   const steps = useShowSteps();
   // One page on a wide window (the sections down the left, the way Muse's desktop settings
@@ -413,14 +412,14 @@ export function SettingsScreen() {
         {/* Notifications */}
         {show("notifications") && (
         <Section title={t("Notifications")} id="notifications" plain={!wide}>
-          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "Stelby"} /> : <PushSettings name={state.profile?.name ?? "Stelby"} />}
+          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "abei"} /> : <PushSettings name={state.profile?.name ?? "abei"} />}
         </Section>
         )}
 
         {/* Keep it running: only the Android app has anything to say here */}
         {keepRunningStatus() && show("keep-running") && (
           <Section title={t("Keep it running")} id="keep-running" plain={!wide}>
-            <KeepRunningSettings name={state.profile?.name ?? "Stelby"} />
+            <KeepRunningSettings name={state.profile?.name ?? "abei"} />
           </Section>
         )}
 
@@ -504,7 +503,7 @@ export function SettingsScreen() {
           <div className="flex items-center gap-3">
             <label htmlFor={replyLangId} className="text-[13.5px] flex-1">
               {t("Reply language")}
-              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "Stelby" })}</span>
+              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "abei" })}</span>
             </label>
             <select
               id={replyLangId}
@@ -558,7 +557,7 @@ export function SettingsScreen() {
                 </a>
                 {" · "}
                 <a href="https://github.com/nano-muse/nanoMuse/blob/main/docs/harness.md" target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
-                  {t("Stelby on DeepSeek Harness")}
+                  {t("abei on DeepSeek Harness")}
                 </a>
               </div>
             </div>
@@ -569,7 +568,7 @@ export function SettingsScreen() {
         {/* About */}
         {show("about") && (
         <Section title={t("About")} id="about" plain={!wide}>
-          <CommunityNotice />
+
           <VersionRows installed={state.version} release={release} checking={checking} onCheck={() => void checkRelease(true)} />
           <div className="text-[13px] text-muted space-y-1">
             {s && <div className="break-all">{t("Data:")} {s.data_dir}</div>}
@@ -634,7 +633,7 @@ function VersionRows({ installed, release, checking, onCheck }: { installed: str
   else latest = <>{t("Could not check")} · {checkNow}</>;
   return (
     <div className="rounded-2xl bg-surface-2/60 px-3.5 py-2.5 text-[13px]">
-      <div className="font-medium">{t("Stelby {version}", { version: installed })}</div>
+      <div className="font-medium">{t("abei {version}", { version: installed })}</div>
       <div className="mt-0.5 text-muted">{latest}</div>
       {!phone && release?.latest && release.newer && <div className="mt-1 text-[12px] text-muted">{t("To update: pip install -U nanomuse, pull the new image, or use the desktop app's Update.")}</div>}
       {!phone && release?.checked_at && <div className="mt-1 text-[12px] text-muted">{t("Checked {when}", { when: relativeTime(release.checked_at) })}</div>}
@@ -666,7 +665,7 @@ function SettingsHome({
   const hub = state.hub;
   // what the configured providers cover (contract C11), from the runtime; null on an older one
   const providers = useProviders();
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const themeSetting = useThemeSetting();
   const others = hub?.devices.filter((d) => !d.this && d.kind !== "web") ?? [];
   const computers = others.filter((d) => d.kind === "computer");
@@ -746,13 +745,13 @@ function SettingsHome({
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[16px] font-medium leading-[21px]">{s?.llm.model || t("No model yet")}</span>
               <span className="mt-0.5 block truncate text-[12.5px] leading-4 text-muted">
-                {s ? (s.llm.cloud ? "nanoMuse Cloud" : s.llm.provider) : t("Add a provider and pick its models")}
+                {s ? (s.llm.cloud ? "Official model source" : s.llm.provider) : t("Add a provider and pick its models")}
               </span>
             </span>
             <span className="text-[14px] font-medium text-accent">{t("Change")}</span>
           </button>
           <MuseDivider />
-          <MuseRow icon={<Cloud size={22} />} label="nanoMuse Cloud" value={hub?.account.signed_in ? hub.account.hint : t("Sign in")} onClick={() => setTab("account")} />
+          <MuseRow icon={<Cloud size={22} />} label={t("Official model source")} value={hub?.account.signed_in ? hub.account.hint : t("Sign in")} onClick={() => setTab("account")} />
           <MuseDivider />
           <MuseRow
             icon={<Clapperboard size={22} />}
@@ -825,13 +824,13 @@ function SettingsHome({
 
         {/* about */}
         <MuseCard className="mb-3">
-          <MuseRow icon={<Info size={22} />} label={t("About Stelby")} value={release?.newer && release.latest ? t("{version} is out", { version: release.latest }) : undefined} onClick={() => onOpen("about")} />
+          <MuseRow icon={<Info size={22} />} label={t("About abei")} value={release?.newer && release.latest ? t("{version} is out", { version: release.latest }) : undefined} onClick={() => onOpen("about")} />
           <MuseDivider />
           <MuseRow icon={<Hand size={22} />} label={t("Privacy policy")} onClick={() => window.open(PRIVACY_URL, "_blank", "noopener")} external />
           <MuseDivider />
           <MuseRow icon={<MessageSquareWarning size={22} />} label={t("Feedback")} onClick={() => window.open("https://github.com/nano-muse/nanoMuse/issues/new/choose", "_blank", "noopener")} external />
         </MuseCard>
-        <MuseCaption>Stelby {state.version}</MuseCaption>
+        <MuseCaption>abei {state.version}</MuseCaption>
       </div>
     </div>
   );
@@ -854,7 +853,7 @@ function PhoneAppSettings({ name }: { name: string }) {
           setOn(v);
         }}
       />
-      <div className="text-[12.5px] text-muted">{t("Stelby for Android {version}", { version: phone.version() })}</div>
+      <div className="text-[12.5px] text-muted">{t("abei for Android {version}", { version: phone.version() })}</div>
     </>
   );
 }
@@ -1196,4 +1195,3 @@ function Section({ title, children, id, plain = false }: { title: string; childr
     </section>
   );
 }
-

@@ -23,7 +23,7 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "nanoMuse", body: event.data ? event.data.text() : "" };
+    data = { title: "abei", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
     (async () => {
@@ -31,7 +31,7 @@ self.addEventListener("push", (event) => {
       const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       const onScreen = windows.some((c) => c.visibilityState === "visible");
       if (onScreen && data.kind !== "test") return;
-      await self.registration.showNotification(data.title || "nanoMuse", {
+      await self.registration.showNotification(data.title || "abei", {
         body: data.body || "",
         tag: data.tag || undefined,
         renotify: !!data.tag,

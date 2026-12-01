@@ -46,7 +46,7 @@ test('the preset plugin serves the packaged manual and unregisters on disposal',
   try {
     const skill = await ctx.skills.get(SKILL_NAME)
     assert.ok(skill)
-    assert.match(skill.content, /^# Stelby Desktop capability and configuration guide/)
+    assert.match(skill.content, /^# abei Desktop capability and configuration guide/)
     assert.match(skill.content, /Host paths for this request/)
     const creator = await ctx.skills.get(CREATOR_SKILL_NAME)
     assert.match(creator.content, /^\s*# Skill Creator/)

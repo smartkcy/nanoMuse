@@ -394,10 +394,10 @@ final class SystemVoiceProvider: NSObject, VoiceInputCapable, VoiceOutputCapable
     /// an English string. Falls back to English for everything else.
     static func sampleText(forLanguage langCode: String?) -> String {
         let lc = (langCode ?? "en").lowercased()
-        if lc.hasPrefix("zh") { return "你好，这是 Stelby 的语音测试。" }
-        if lc.hasPrefix("ja") { return "こんにちは、これは Stelby の音声テストです。" }
-        if lc.hasPrefix("ko") { return "안녕하세요, Stelby 음성 테스트입니다." }
-        return "Hi! This is Stelby testing this voice."
+        if lc.hasPrefix("zh") { return "你好，这是 阿备 的语音测试。" }
+        if lc.hasPrefix("ja") { return "こんにちは、これは 阿备 の音声テストです。" }
+        if lc.hasPrefix("ko") { return "안녕하세요, abei 음성 테스트입니다." }
+        return "Hi! This is abei testing this voice."
     }
 
     func stopSpeaking() {

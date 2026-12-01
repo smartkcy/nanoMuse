@@ -1,4 +1,4 @@
-"""Is there a newer Stelby? The download mirror's index first, GitHub Releases second,
+"""Is there a newer abei? The download mirror's index first, GitHub Releases second,
 kept for a day, a failed check for an hour (contract C2: every client shows the installed
 and the latest version).
 

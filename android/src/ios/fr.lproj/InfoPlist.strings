@@ -1,26 +1,28 @@
 /* Info.plist permission strings — Français */
 
-"NSLocationWhenInUseUsageDescription" = "Stelby utilise votre position pour enregistrer le lieu de démarrage des sessions de l'agent dans votre historique.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Stelby utilise la localisation en arrière-plan pour maintenir les tâches de l'agent en cours d'exécution. Les données de localisation servent uniquement à enregistrer l'historique des connexions.";
-"NSCalendarsUsageDescription" = "Stelby accède au calendrier pour que l'agent AI puisse consulter votre emploi du temps, vérifier vos disponibilités et créer des événements en votre nom.";
-"NSCalendarsFullAccessUsageDescription" = "Stelby accède au calendrier pour que l'agent AI puisse consulter votre emploi du temps, vérifier vos disponibilités et créer des événements en votre nom.";
-"NSRemindersUsageDescription" = "Stelby accède aux rappels pour que l'agent AI puisse consulter et créer des rappels en votre nom.";
-"NSRemindersFullAccessUsageDescription" = "Stelby accède aux rappels pour que l'agent AI puisse consulter et créer des rappels en votre nom.";
-"NSCameraUsageDescription" = "Stelby a besoin de l'accès à l'appareil photo pour prendre des photos destinées aux conversations AI.";
-"NSPhotoLibraryUsageDescription" = "Stelby a besoin de l'accès à la photothèque pour joindre des images aux conversations AI.";
-"NSPhotoLibraryAddUsageDescription" = "Stelby a besoin de l'autorisation d'enregistrer des vidéos et images dans votre photothèque.";
-"NSHealthShareUsageDescription" = "Stelby accède à HealthKit pour que l'agent AI puisse lire vos données de santé telles que les pas, la fréquence cardiaque, le sommeil et les entraînements.";
-"NSHealthUpdateUsageDescription" = "Stelby accède en écriture à HealthKit pour que l'agent AI puisse enregistrer des données de santé telles que les pas, le poids et l'hydratation.";
-"NSContactsUsageDescription" = "Stelby accède aux contacts pour que l'agent AI puisse rechercher, consulter et gérer vos contacts en votre nom.";
-"NSAppleMusicUsageDescription" = "Stelby accède à la bibliothèque multimédia pour que l'agent AI puisse rechercher votre musique et contrôler la lecture.";
-"NSMicrophoneUsageDescription" = "Stelby a besoin de l'accès au microphone pour la saisie vocale dans le chat.";
-"NSSpeechRecognitionUsageDescription" = "Stelby utilise la reconnaissance vocale pour convertir votre voix en messages texte.";
-"NSHomeKitUsageDescription" = "Stelby accède à HomeKit pour que l'agent AI puisse interroger et contrôler vos accessoires domotiques.";
-"NSAlarmKitUsageDescription" = "Stelby utilise AlarmKit pour que l'agent AI puisse régler des alarmes et des minuteries en votre nom.";
-"NSLocalNetworkUsageDescription" = "Stelby utilise le réseau local pour le serveur de débogage et pour que l'agent IA puisse joindre les services de votre propre réseau."; /* Stelby: the app has no VM; the sentence matches Info.plist */
+"NSLocationWhenInUseUsageDescription" = "abei utilise votre position pour enregistrer le lieu de démarrage des sessions de l'agent dans votre historique.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "abei utilise la localisation en arrière-plan pour maintenir les tâches de l'agent en cours d'exécution. Les données de localisation servent uniquement à enregistrer l'historique des connexions.";
+"NSCalendarsUsageDescription" = "abei accède au calendrier pour que l'agent AI puisse consulter votre emploi du temps, vérifier vos disponibilités et créer des événements en votre nom.";
+"NSCalendarsFullAccessUsageDescription" = "abei accède au calendrier pour que l'agent AI puisse consulter votre emploi du temps, vérifier vos disponibilités et créer des événements en votre nom.";
+"NSRemindersUsageDescription" = "abei accède aux rappels pour que l'agent AI puisse consulter et créer des rappels en votre nom.";
+"NSRemindersFullAccessUsageDescription" = "abei accède aux rappels pour que l'agent AI puisse consulter et créer des rappels en votre nom.";
+"NSCameraUsageDescription" = "abei a besoin de l'accès à l'appareil photo pour prendre des photos destinées aux conversations AI.";
+"NSPhotoLibraryUsageDescription" = "abei a besoin de l'accès à la photothèque pour joindre des images aux conversations AI.";
+"NSPhotoLibraryAddUsageDescription" = "abei a besoin de l'autorisation d'enregistrer des vidéos et images dans votre photothèque.";
+"NSHealthShareUsageDescription" = "abei accède à HealthKit pour que l'agent AI puisse lire vos données de santé telles que les pas, la fréquence cardiaque, le sommeil et les entraînements.";
+"NSHealthUpdateUsageDescription" = "abei accède en écriture à HealthKit pour que l'agent AI puisse enregistrer des données de santé telles que les pas, le poids et l'hydratation.";
+"NSContactsUsageDescription" = "abei accède aux contacts pour que l'agent AI puisse rechercher, consulter et gérer vos contacts en votre nom.";
+"NSAppleMusicUsageDescription" = "abei accède à la bibliothèque multimédia pour que l'agent AI puisse rechercher votre musique et contrôler la lecture.";
+"NSMicrophoneUsageDescription" = "abei a besoin de l'accès au microphone pour la saisie vocale dans le chat.";
+"NSSpeechRecognitionUsageDescription" = "abei utilise la reconnaissance vocale pour convertir votre voix en messages texte.";
+"NSHomeKitUsageDescription" = "abei accède à HomeKit pour que l'agent AI puisse interroger et contrôler vos accessoires domotiques.";
+"NSAlarmKitUsageDescription" = "abei utilise AlarmKit pour que l'agent AI puisse régler des alarmes et des minuteries en votre nom.";
+"NSLocalNetworkUsageDescription" = "abei utilise le réseau local pour le serveur de débogage et pour que l'agent IA puisse joindre les services de votre propre réseau."; /* abei: the app has no VM; the sentence matches Info.plist */
 
 /* Stelby: the keys Info.plist declares but this file lacked, so the prompt is in the person's language */
-"NFCReaderUsageDescription" = "Stelby utilise le NFC pour que l'agent IA puisse lire et écrire des tags NFC en votre nom.";
-"NSBluetoothAlwaysUsageDescription" = "Stelby utilise le Bluetooth pour que l'agent IA puisse rechercher, connecter et communiquer avec des appareils BLE à proximité en votre nom.";
-"NSBluetoothPeripheralUsageDescription" = "Stelby utilise le Bluetooth pour que l'agent IA puisse rechercher, connecter et communiquer avec des appareils BLE à proximité en votre nom.";
-"NSFaceIDUsageDescription" = "Stelby utilise Face ID pour protéger les sessions de discussion verrouillées afin que vous seul puissiez en voir le contenu.";
+"NFCReaderUsageDescription" = "abei utilise le NFC pour que l'agent IA puisse lire et écrire des tags NFC en votre nom.";
+"NSBluetoothAlwaysUsageDescription" = "abei utilise le Bluetooth pour que l'agent IA puisse rechercher, connecter et communiquer avec des appareils BLE à proximité en votre nom.";
+"NSBluetoothPeripheralUsageDescription" = "abei utilise le Bluetooth pour que l'agent IA puisse rechercher, connecter et communiquer avec des appareils BLE à proximité en votre nom.";
+"NSFaceIDUsageDescription" = "abei utilise Face ID pour protéger les sessions de discussion verrouillées afin que vous seul puissiez en voir le contenu.";
+
+"CFBundleDisplayName" = "abei";

@@ -11,19 +11,17 @@
  * step while the main session is blank, as the stock shell did.
  */
 import { useModalLayer } from '@deepseek-ai/dsh-client-ui-primitives'
-import { createElement as h, Fragment, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Fragment, createElement as h, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { UpdateRow, AutomaticUpdateRow } from './About.tsx'
-import { openStar } from './AccountPage.tsx'
-import { call, type CloudStatus, type Translate, failureText } from './api.ts'
+import { AutomaticUpdateRow, UpdateRow } from './About.tsx'
+import { call, failureText, type CloudStatus, type Translate } from './api.ts'
 import { Avatar } from './Avatar.tsx'
-import { openLink } from './bridge.ts'
 import { settingsBus } from './bus.ts'
 import { IconArchive, IconChevronLeft, IconChevronRight, IconClose, IconCpu, IconDatabase, IconDevices, IconFolder, IconHand, IconHelp, IconImage, IconKey, IconLink, IconLogOut, IconMessage, IconMic, IconPuzzle, IconScale, IconSearch, IconSettings, IconShield, IconSliders, IconSparkle, IconUser, IconVideo, IconWallet } from './icons.tsx'
 import { openShortcutsReference } from './keys.ts'
 import { useLive } from './live.ts'
 import type { RenderSlot } from './MuseSidebar.tsx'
-import { DATA_SECTION, REPO_URL } from './panels.ts'
+import { DATA_SECTION } from './panels.ts'
 import { AppBehaviorRows, ConversationRows, DeveloperRows, HotkeyField } from './Sections.tsx'
 import { clearMarks, filterPages, hitLabel, markMatches, queryWords } from './settings-search.ts'
 import { SKILLS_SECTION } from './Skills.tsx'
@@ -54,7 +52,7 @@ export interface OnboardingStep {
 }
 
 import { type ShellStore } from './settings-shell.ts'
-export { createShellStore, type ShellState, type ShellStore } from './settings-shell.ts'
+export { createShellStore,type ShellState,type ShellStore } from './settings-shell.ts'
 
 /** The id our onboarding step is registered under (the shipped one, so the coordinator shows ours in that turn). */
 const ONBOARDING_STEP = 'deepseek-official'
@@ -398,8 +396,7 @@ export function makeGeneralSection(t: Translate, version: string) {
               // the pool is spent: the one ask the project makes
               spent
                 ? h(Fragment, null,
-                    h('button', { type: 'button', className: 'nm-usage-link', style: { background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'inherit' }, onClick: () => { settingsBus.openSection?.('nanomuse-cloud') } }, t('gnWaysOn')),
-                    h('a', { className: 'nm-usage-link', href: REPO_URL, target: '_blank', rel: 'noopener noreferrer', onClick: (e: { preventDefault(): void }) => { e.preventDefault(); openStar() } }, t('gnStarOut')))
+                    h('button', { type: 'button', className: 'nm-usage-link', style: { background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'inherit' }, onClick: () => { settingsBus.openSection?.('nanomuse-cloud') } }, t('gnWaysOn')))
                 : null)
           : h('div', { className: 'nm-usage-fine' }, live.cloud.signedIn ? t('loading') : t('gnUsageSignedOut'))),
       // language: the harness's own row
@@ -425,11 +422,7 @@ export function makeGeneralSection(t: Translate, version: string) {
         h(UpdateRow, { t, bundle: version }),
         h(AutomaticUpdateRow, { t }),
         // going to GitHub from here counts as the star being done: the asks stop (C1)
-        h('button', { type: 'button', className: 'nm-row nm-row-button', onClick: () => openStar(REPO_URL) },
-          h('div', { className: 'nm-row-main' },
-            h('span', { className: 'nm-row-title' }, t('gnStar')),
-            h('span', { className: 'nm-row-sub' }, t('gnStarSub'))),
-          h('span', { className: 'nm-row-chevron' }, h(IconChevronRight, { size: 16 })))),
+        ),
       h(DeveloperRows, { t }))
   }
 }

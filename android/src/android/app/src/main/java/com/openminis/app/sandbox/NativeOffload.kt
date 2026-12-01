@@ -54,7 +54,7 @@ fun interface NativeOffloadHandler {
 
 object NativeOffloadServer {
     private const val TAG = "NativeOffloadServer"
-    private val SOCKET_NAME = OffloadSocketName.forApp(BuildConfig.APPLICATION_ID) // nanoMuse: not upstream's bare name; abstract sockets are one namespace for every app, so OpenMinis and Stelby side by side would fight over it (#271)
+    private val SOCKET_NAME = OffloadSocketName.forApp(BuildConfig.APPLICATION_ID) // nanoMuse: not upstream's bare name; abstract sockets are one namespace for every app, so OpenMinis and abei side by side would fight over it (#271)
     private const val MAGIC_REQ = 0x46464F4E  // 'N' 'O' 'F' 'F' little-endian
     private const val MAGIC_RSP = 0x52464F4E  // 'N' 'O' 'F' 'R'
     private const val VERSION = 1

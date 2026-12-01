@@ -609,14 +609,14 @@ internal fun buildFlatChatItems(
             is FlatChatItem.AssistantThinking -> item.copy(messageId = "${item.messageId}#$n")
             is FlatChatItem.AssistantToolUse -> item.copy(messageId = "${item.messageId}#$n")
             is FlatChatItem.AssistantInfo -> item.copy(messageId = "${item.messageId}#$n")
-            is FlatChatItem.HandsReplay -> item.copy(messageId = "${item.messageId}#$n") // Stelby
-            is FlatChatItem.NanoMuseNaming -> item.copy(messageId = "${item.messageId}#$n") // Stelby
-            is FlatChatItem.NanoMuseAvatarOptions -> item.copy(messageId = "${item.messageId}#$n") // Stelby
-            is FlatChatItem.NanoMuseAvatarShare -> item.copy(messageId = "${item.messageId}#$n") // Stelby
-            is FlatChatItem.NanoMuseAvatarConfirm -> item.copy(messageId = "${item.messageId}#$n") // Stelby
-            is FlatChatItem.NanoMuseAllowance -> item.copy(messageId = "${item.messageId}#$n") // Stelby
+            is FlatChatItem.HandsReplay -> item.copy(messageId = "${item.messageId}#$n") // abei
+            is FlatChatItem.NanoMuseNaming -> item.copy(messageId = "${item.messageId}#$n") // abei
+            is FlatChatItem.NanoMuseAvatarOptions -> item.copy(messageId = "${item.messageId}#$n") // abei
+            is FlatChatItem.NanoMuseAvatarShare -> item.copy(messageId = "${item.messageId}#$n") // abei
+            is FlatChatItem.NanoMuseAvatarConfirm -> item.copy(messageId = "${item.messageId}#$n") // abei
+            is FlatChatItem.NanoMuseAllowance -> item.copy(messageId = "${item.messageId}#$n") // abei
             is FlatChatItem.AssistantTyping -> item.copy(messageId = "${item.messageId}#$n")
-            is FlatChatItem.NanoMuseThumbs -> item.copy(messageId = "${item.messageId}#$n") // Stelby
+            is FlatChatItem.NanoMuseThumbs -> item.copy(messageId = "${item.messageId}#$n") // abei
             is FlatChatItem.AssistantError -> item.copy(messageId = "${item.messageId}#$n")
             is FlatChatItem.AssistantLegacyContent -> FlatChatItem.AssistantLegacyContent(
                 messageId = "${item.messageId}#$n",
@@ -731,11 +731,11 @@ internal fun buildFlatChatItems(
                     messageId = message.id,
                     block = block,
                 )))
-                "nm_naming" -> out.add(dedupe(FlatChatItem.NanoMuseNaming(message.id))) // Stelby
-                "nm_avatar_options" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarOptions(message.id))) // Stelby
-                "nm_avatar_share" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarShare(message.id, block.content))) // Stelby
-                "nm_avatar_confirm" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarConfirm(message.id, block.content))) // Stelby
-                "nm_allowance" -> out.add(dedupe(FlatChatItem.NanoMuseAllowance(message.id))) // Stelby
+                "nm_naming" -> out.add(dedupe(FlatChatItem.NanoMuseNaming(message.id))) // abei
+                "nm_avatar_options" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarOptions(message.id))) // abei
+                "nm_avatar_share" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarShare(message.id, block.content))) // abei
+                "nm_avatar_confirm" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarConfirm(message.id, block.content))) // abei
+                "nm_allowance" -> out.add(dedupe(FlatChatItem.NanoMuseAllowance(message.id))) // abei
                 else -> if (showSteps || block.hasLiveHandsProgress()) out.add(dedupe(FlatChatItem.AssistantToolUse( // nanoMuse: a step
                     messageId = message.id,
                     block = block,

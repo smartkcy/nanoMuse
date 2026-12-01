@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../assets/brand/stelby-cover.png" alt="Stelby : un agent personnel open source pour chacun de vos appareils">
+  <img src="../../assets/brand/stelby-cover.png" alt="abei : un agent personnel open source pour chacun de vos appareils">
 </p>
 
-> Stelby est une version dérivée de [nanoMuse](https://github.com/nano-muse/nanoMuse), avec son propre nom et sa propre icône. Les liens de publication ci-dessous installent toujours l’application d’origine. Compilez Stelby depuis ce dépôt ; consultez [le guide de marque](../brand.md).
+> abei est une version dérivée de [nanoMuse](https://github.com/nano-muse/nanoMuse), avec son propre nom et sa propre icône. Les liens de publication ci-dessous installent toujours l’application d’origine. Compilez abei depuis ce dépôt ; consultez [le guide de marque](../brand.md).
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -32,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**Stelby est un agent personnel open source pour chacun de vos appareils.** Un seul agent, avec un nom et une apparence à lui, dans l'esprit du [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) de Meta : il agit au lieu de répondre à des questions, continue de travailler quand l'app est fermée, se souvient de vous, et s'arrête pour demander avant tout ce que vous ne pourriez pas annuler.
+**abei est un agent personnel open source pour chacun de vos appareils.** Un seul agent, avec un nom et une apparence à lui, dans l'esprit du [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) de Meta : il agit au lieu de répondre à des questions, continue de travailler quand l'app est fermée, se souvient de vous, et s'arrête pour demander avant tout ce que vous ne pourriez pas annuler.
 
 *nano* veut dire l'ensemble complet, assez petit pour que vous le fassiez tourner et le déployiez vous-même : l'app du téléphone, l'app de bureau, la console web et le relais qui les relie sont tous dans ce dépôt, sous GPL-3.0-or-later. **[Gratuit, open source, à but non lucratif. Construisons-le ensemble.](../../CONTRIBUTING.md)** Connectez-vous et vous recevez un crédit gratuit d'utilisation des modèles sur le relais de la communauté (payé par le développeur) ; quand il est épuisé, [utilisez votre propre clé](../own-key.md). Le même relais tourne sur un serveur à vous, et rien n'a besoin de sortir de chez vous. Dernière version : **1.0.10 Bridge**, [notes de version](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [essayer dans le navigateur](https://demo.nanomuse.dev/).
 
 > [!NOTE]
-> **Stelby continue d'évoluer**
+> **abei continue d'évoluer**
 >
-> Un agent personnel ne devrait pas vivre seulement dans le cloud de quelqu'un d'autre, alors Stelby est l'alternative open source et à bas coût : sur vos propres appareils, avec le modèle que vous choisissez et un relais que vous pouvez héberger vous-même. Nous voulons le construire avec des développeurs et des utilisateurs du monde entier, pour que chacun possède vraiment un agent personnel à lui. Ouvrez une [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) ou envoyez une [pull request](../../CONTRIBUTING.md) ; l'une comme l'autre aide Stelby à s'améliorer.
+> Un agent personnel ne devrait pas vivre seulement dans le cloud de quelqu'un d'autre, alors abei est l'alternative open source et à bas coût : sur vos propres appareils, avec le modèle que vous choisissez et un relais que vous pouvez héberger vous-même. Nous voulons le construire avec des développeurs et des utilisateurs du monde entier, pour que chacun possède vraiment un agent personnel à lui. Ouvrez une [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) ou envoyez une [pull request](../../CONTRIBUTING.md) ; l'une comme l'autre aide abei à s'améliorer.
 
 https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
@@ -60,7 +60,7 @@ Toutes les versions : [releases](https://github.com/nano-muse/nanoMuse/releases)
 
 | | |
 |---|---|
-| **Navigateur** | [demo.nanomuse.dev](https://demo.nanomuse.dev/) : un Stelby sur un téléphone simulé, après connexion. Une démo ; les apps ci-dessous sont les vraies |
+| **Navigateur** | [demo.nanomuse.dev](https://demo.nanomuse.dev/) : un abei sur un téléphone simulé, après connexion. Une démo ; les apps ci-dessous sont les vraies |
 | **Android** 8.0+, arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk) : chaque version est signée avec la même clé et s'installe par-dessus la précédente |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc) : une bêta validée par la revue bêta d'Apple ; le lien l'installe · [iOS](../ios.md) |
 | **macOS** 12+ | [Apple Silicon](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg). Non notarisé : clic droit → *Ouvrir* la première fois |
@@ -93,7 +93,7 @@ Tous les téléchargements viennent de la [dernière version](https://github.com
 
 ## Comment ça marche
 
-Chaque appareil fait tourner son propre agent : le téléphone dans l'APK (Alpine Linux sous proot, un shell, un navigateur, MCP), l'ordinateur dans Stelby Desktop (DeepSeek Harness avec le runtime Python pour les mains). Connectés, ils se retrouvent sur le relais et peuvent se demander des choses ; le texte des conversations passe par lui, les fichiers et les captures restent là où ils ont été faits.
+Chaque appareil fait tourner son propre agent : le téléphone dans l'APK (Alpine Linux sous proot, un shell, un navigateur, MCP), l'ordinateur dans abei Desktop (DeepSeek Harness avec le runtime Python pour les mains). Connectés, ils se retrouvent sur le relais et peuvent se demander des choses ; le texte des conversations passe par lui, les fichiers et les captures restent là où ils ont été faits.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android, l'ordinateur (Mac, Windows, Linux), iPhone et iPad, et l'application web autour d'un même compte : le relais connecte les appareils et transporte la conversation entre eux" width="92%">
@@ -103,7 +103,7 @@ Chaque appareil fait tourner son propre agent : le téléphone dans l'APK (Alpin
 
 ## Comparé à Muse et à OpenMinis
 
-| | Meta Muse | OpenMinis | Stelby |
+| | Meta Muse | OpenMinis | abei |
 |---|---|---|---|
 | Où tourne l'agent | Une VM cloud par utilisateur | Le téléphone où il est installé | Votre téléphone, votre ordinateur ou un serveur à vous, un compte pour tous |
 | Les apps sans API | Hors de portée ; la VM ne touche jamais vos appareils | Une CLI d'accessibilité sur Android | L'écran comme main, sur le téléphone et l'ordinateur : captures, API d'abord, vous reprenez la main pour les connexions. Pas sur iOS, où le système ne le permet pas |
@@ -179,7 +179,7 @@ Toutes les personnes dont un changement a été intégré dans `main`, d'après 
 
 ## ⭐️ Citation
 
-Si Stelby vous est utile, merci de citer l'article.
+Si abei vous est utile, merci de citer l'article.
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
@@ -195,7 +195,7 @@ Si Stelby vous est utile, merci de citer l'article.
 
 ## Remerciements
 
-Stelby s'appuie sur le travail d'autres personnes ; [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) en donne les termes.
+abei s'appuie sur le travail d'autres personnes ; [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) en donne les termes.
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis) : l'agent embarqué sur lequel est bâtie l'app du téléphone, avec [proot](https://github.com/nano-muse/proot) et [Alpine Linux](https://alpinelinux.org/) pour le bac à sable.
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) : le harnais d'agents dont l'app de bureau est un plugin.
@@ -205,13 +205,13 @@ Stelby s'appuie sur le travail d'autres personnes ; [THIRD_PARTY_NOTICES.md](../
 
 ## Avertissement
 
-Stelby est un projet communautaire indépendant, sans lien avec Meta Platforms, Inc. et sans son soutien ; Muse est leur marque. Le dragon appartient au projet.
+abei est un projet communautaire indépendant, sans lien avec Meta Platforms, Inc. et sans son soutien ; Muse est leur marque. Le dragon appartient au projet.
 
 ## Licence
 
 [GPL-3.0-or-later](../../LICENSE). L'app du téléphone est basée sur OpenMinis 1.13 (GPL-3.0), modifiée depuis le 2026-09-24 ; voir [NOTICE](../../NOTICE). Les versions antérieures de la ligne Python étaient sous MIT (tag `pre-openminis`).
 
 <p align="center">
-  <em>Merci de votre visite ✨ Stelby.</em><br><br>
+  <em>Merci de votre visite ✨ abei.</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

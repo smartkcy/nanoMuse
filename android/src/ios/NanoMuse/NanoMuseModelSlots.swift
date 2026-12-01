@@ -322,7 +322,7 @@ enum NanoMuseRelayMenu {
 @MainActor
 enum NanoMuseModelSlots {
     /// Posted after a slot changed here, so the rows and the face re-read what is set.
-    static let changed = Notification.Name("Stelby.modelSlotsChanged")
+    static let changed = Notification.Name("abei.modelSlotsChanged")
 
     /// Whether a model of a provider of one's own can hold a conversation: it writes text and
     /// is not one of the picture or video models the same key lists.

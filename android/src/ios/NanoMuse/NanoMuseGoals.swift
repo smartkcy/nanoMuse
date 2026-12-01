@@ -215,7 +215,6 @@ final class NanoMuseGoalStore: ObservableObject {
     func applyUpdate(_ update: NanoMuseGoal.Update, fallbackGoalId: String?) {
         guard let id = update.goalId ?? fallbackGoalId, var g = goal(id: id) else { return }
         if let p = update.progress { g.progress = p }
-        let wasDone = g.status == .done
         if let s = update.status {
             g.status = s
             if s == .done { g.progress = 100 }
@@ -224,7 +223,6 @@ final class NanoMuseGoalStore: ObservableObject {
         g.lastCheckedAt = Date()
         upsert(g)
         if g.status == .done, let rid = g.routineId { NanoMuseScheduler.shared.setEnabled(rid, false) }
-        if g.status == .done, !wasDone { NanoMuseStar.shared.goalDone() } // C1
     }
 }
 
@@ -345,7 +343,7 @@ enum NanoMuseGoalFlow {
         guard let goal = NanoMuseGoalStore.shared.forSession(session) else { return nil }
         let cadence = goal.checkEveryHours > 0 ? "every \(goal.checkEveryHours) hour(s)" : "daily at \(NanoMuseDay.clock(hour: goal.checkHour, minute: goal.checkMinute))"
         let steps = goal.steps.isEmpty ? "(none yet)" : goal.steps.enumerated().map { "\($0.offset + 1). [\($0.element.done ? "x" : " ")] \($0.element.text)" }.joined(separator: "\n")
-        var s = "## This conversation tracks a goal (Stelby)\n"
+        var s = "## This conversation tracks a goal (abei)\n"
         s += "Goal: \(goal.title)\n"
         if !goal.why.isEmpty { s += "Why: \(goal.why)\n" }
         if let due = goal.due { s += "User's deadline (local date): \(due)\n" }
@@ -393,7 +391,6 @@ enum NanoMuseGoalFlow {
         if done { g.progress = 100 }
         NanoMuseGoalStore.shared.upsert(g)
         if let rid = g.routineId { NanoMuseScheduler.shared.setEnabled(rid, !done && g.hasScheduledChecks) }
-        if done, goal.status != .done { NanoMuseStar.shared.goalDone() } // C1: a goal reached is a moment to ask for a star
     }
 
     /// The goal and its check go; its conversation stays (it is the person's history).

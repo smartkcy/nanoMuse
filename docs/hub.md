@@ -35,7 +35,7 @@ ask any other for something, from any network. The web console has no hands of
 its own; it is a front door to the rest.
 
 ```
-phone ──┐                         ┌── computer (Stelby Desktop)
+phone ──┐                         ┌── computer (abei Desktop)
         ├──▶  nanoMuse Cloud  ◀───┤
 web  ───┘        /v1/hub          └── another phone / computer
 ```
@@ -43,7 +43,7 @@ web  ───┘        /v1/hub          └── another phone / computer
 Every device opens one outbound WebSocket to the relay and keeps it. Nothing
 listens on the device, nothing needs a port forwarded or a shared Wi-Fi; the
 relay only routes frames between devices of one account and never looks inside
-a task. This is the way to add a computer: install Stelby Desktop on it and
+a task. This is the way to add a computer: install abei Desktop on it and
 sign in with the same account; nothing to download by hand, no code to type.
 It is the only way in: the stand-alone host script that paired over the local
 network (0.1.13–0.1.23) is gone, so a computer that is missing from the phone's
@@ -67,7 +67,7 @@ On the phone, in any chat:
 - "让电脑把项目编译一遍，把日志发给我": `nanomuse-pc task "…" --on desk`
 - "电脑截个图给我看": `nanomuse-pc screen --on desk`
 
-On the computer, in Stelby Desktop (or `nanomuse chat` in a terminal):
+On the computer, in abei Desktop (or `nanomuse chat` in a terminal):
 
 - "on my phone, take a screenshot": `device_screen`
 - "tell the phone's Muse to read me the last notification": `delegate`
@@ -106,11 +106,11 @@ Two kinds of request travel over the hub:
   `timeout`, one the target's Muse could not run with `failed`. A task that reached its
   conversation but never started (the step was refused before the model was asked) fails
   too, with `failed`, rather than answering with no words: the asking device shows that
-  sentence and not an empty result. On Stelby Desktop a chat of the conversation that
+  sentence and not an empty result. On abei Desktop a chat of the conversation that
   was archived since the last delivery is brought back when a task arrives, as opening the
   chat and typing in it does.
   `stream: true` says the caller draws each `text` in place of the text since the last `tool`;
-  Stelby Desktop then also sends `text {text, interim, partial: true}` with the text of the
+  abei Desktop then also sends `text {text, interim, partial: true}` with the text of the
   message the model is writing, at most every 250 ms, and the finished message as before. A
   caller that does not ask gets each message once (Android's `nanomuse-pc task` lists every
   `text` as a step); the runtime ignores `stream` for now.
@@ -175,7 +175,7 @@ With it on, a raw action that does something *to* the device (`shell`, `files`,
 `file.get`, `file.put`, `open`, `screen`, `coding.send`, `coding.stop`) is first
 agreed to by the person at that device: the usual approval card, *once* or
 *always for that device*; the standing answer is a grant
-(`remote_control:<device id>`) under Permissions. Stelby Desktop asks with the
+(`remote_control:<device id>`) under Permissions. abei Desktop asks with the
 same card by default; its *Remote control without asking* (*Settings → Devices*)
 lets every device of the account run things there without the card. Nobody there, and the caller
 hears `not_allowed` when the card expires. `info` and `notify` never ask; a
@@ -187,7 +187,7 @@ any device of the account may answer.
 
 ### A computer's own cards on the phone
 
-A scheduled task on Stelby Desktop runs while nobody may be at the computer, so the cards of
+A scheduled task on abei Desktop runs while nobody may be at the computer, so the cards of
 its run also go to the account's phones. No call stands behind such a card, so it travels as a
 push (relay 0.31, [below](#frames)); the computer sends it only when `welcome.server.features`
 lists `event_push`, and the relay passes it only to devices whose `hello` announces
@@ -385,7 +385,7 @@ For one compatibility release, an older client may omit both identity fields.
 Its credential binds on its first accepted `hello`, but only to an unused id.
 It cannot take an id already held by a credential that was bound when issued.
 A session key (`/v1/auth/session-key`) is issued with a server-generated
-`computer` reservation. The Stelby Web gateway does not know the installation
+`computer` reservation. The abei Web gateway does not know the installation
 id that its container runtime will create, so the runtime's first `computer`
 hello atomically replaces the reservation with its id only when that id is
 unused. The credential is then fixed to that callable computer identity. It
@@ -460,13 +460,13 @@ computer's own hands) is in [every-device.md](every-device.md).
   honoured), `HubService`
   (foreground, `remoteMessaging`). `nanomuse-pc` (`io.github.nanomuse.reach`)
   reaches the hub devices from the phone's sandbox shell.
-- Stelby Desktop: [`harness/dsh-nanomuse/src/hub.ts`](../harness/dsh-nanomuse/src/hub.ts)
+- abei Desktop: [`harness/dsh-nanomuse/src/hub.ts`](../harness/dsh-nanomuse/src/hub.ts)
   (the socket, reconnect), [`harness/dsh-nanomuse/src/actions.ts`](../harness/dsh-nanomuse/src/actions.ts)
   (what this computer does for others, the card before a remote action); see [desktop.md](desktop.md).
 - iOS: [`NanoMuse/NanoMuseHub.swift`](../android/src/ios/NanoMuse/NanoMuseHub.swift):
   `info`, `open`, `notify`, `task` (its `language` is honoured), `stop`; `screen` is
   refused (`no_screen`), the shell and files actions with `not_supported`. A step of a
-  `task` that needs approval is not sent back as an `event`: with Stelby in front the
+  `task` that needs approval is not sent back as an `event`: with abei in front the
   phone shows its own card, in the background the step is declined and the answer says so.
   The other way round, a `task` the phone sends (`@〈device〉`,
   [`NanoMuseDeviceMention.swift`](../android/src/ios/NanoMuse/NanoMuseDeviceMention.swift))

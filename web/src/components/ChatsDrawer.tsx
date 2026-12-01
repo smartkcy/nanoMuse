@@ -35,7 +35,7 @@ export function ChatsDrawer() {
     }
   }, [open]);
 
-  const name = state.profile?.name || "Stelby";
+  const name = state.profile?.name || "abei";
   const side = useMemo(() => {
     const q = query.trim().toLowerCase();
     return state.threads

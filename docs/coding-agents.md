@@ -70,8 +70,8 @@ resumable turns out unknown to the CLI.
 
 dsh is [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): the
 chats of `dsh web` and of DeepSeek's own desktop app, kept under `~/.dsh`. The
-runtime and the Stelby desktop app both read and drive them; the runtime reads
-the store with `zstandard`, one of its dependencies. Stelby's own desktop chats
+runtime and the abei desktop app both read and drive them; the runtime reads
+the store with `zstandard`, one of its dependencies. abei's own desktop chats
 are kept in its own home and are not among them.
 
 dsh's store needs two things said: it is **zstd**, and it is **many zstd frames**
@@ -129,7 +129,7 @@ with *Remote control* off, a device that is not yet trusted raises a card on the
 screen, and the answer (once, always, no, or none in time) decides; the
 read-only actions are answered without asking.
 
-The agents' own API keys and sign-ins are theirs; Stelby never sees them. The
+The agents' own API keys and sign-ins are theirs; abei never sees them. The
 transcripts are read from disk and shown to you; they are not sent anywhere but
 to the device that asked.
 
@@ -209,7 +209,7 @@ first page; pages from changed content are never combined.
 
 The iOS coding screen separates **Projects** and **Chats**, groups project sessions
 by folder, and starts a new conversation with an installed agent in that folder.
-It uses Stelby's existing colours and Markdown renderer. Tool rows expand into
+It uses abei's existing colours and Markdown renderer. Tool rows expand into
 recorded output and file counts; **Execution details** opens the inputs and paged
 output; selecting a file opens its recorded patch directly. Missing patches or counts stay
 unavailable, rather than being reconstructed from today's workspace.
@@ -287,7 +287,7 @@ before sending. Agent terminal failures end the run even if a helper retains its
 output pipe or the process exits with code zero.
 
 The compatibility adapters browse Codex, Claude Code, Cursor and dsh records,
-and control CLI runs started by Stelby. **External-run control and native
+and control CLI runs started by abei. **External-run control and native
 agent approvals are not implemented by these adapters**:
 `control_external_run`, `approve`, and arbitrary `file` capabilities are false.
 The separate Codex app-server control adapter is not part of this stage.

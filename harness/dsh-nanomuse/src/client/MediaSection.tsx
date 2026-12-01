@@ -117,7 +117,7 @@ export function makeMediaSection(t: Translate) {
     const imageSub = view.image && view.image.source !== 'none'
       ? `${t('mdImageModelSub')} · ${view.image.label}${view.image.model ? ` · ${view.image.model}` : ''}`
       : view.imageModel
-        ? `${t('mdImageModelSub')} · nanoMuse Cloud · ${view.imageModel}`
+        ? `${t('mdImageModelSub')} · Official model source · ${view.imageModel}`
         : noImage
           ? h(UnavailableLine, { t, view: gate, capability: 'image', link: true, className: 'nm-wrap', tag: 'span' })
           : t('mdImageNone')

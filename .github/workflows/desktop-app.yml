@@ -193,7 +193,7 @@ jobs:
           npm run typecheck
           npm test
           npm run dist
-      - name: The helper that holds the hands' permissions (macOS, Stelby Computer Use.app, Swift)
+      - name: The helper that holds the hands' permissions (macOS, abei Computer Use.app, Swift)
         if: runner.os == 'macOS'
         shell: bash
         # a universal bundle (arm64 + x86_64) under harness/desktop/mac/computer-use/build/,
@@ -210,8 +210,8 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
           APP_DIR: harness/desktop
-          APP_NAME: Stelby
-          ARTIFACT: Stelby-Desktop
+          APP_NAME: abei
+          ARTIFACT: abei-Desktop
         run: |
           npm ci
           npm run typecheck
@@ -305,16 +305,16 @@ jobs:
           gh release view "$TAG" -R "$REPO" >/dev/null
           VERSION="${TAG#v}"
           required=(
-            "Stelby-Desktop-$VERSION-win-x64.exe"
-            "Stelby-Desktop-$VERSION-win-x64.exe.blockmap"
+            "abei-Desktop-$VERSION-win-x64.exe"
+            "abei-Desktop-$VERSION-win-x64.exe.blockmap"
             "latest.yml"
-            "Stelby-Desktop-$VERSION-mac-arm64.dmg"
-            "Stelby-Desktop-$VERSION-mac-arm64.zip"
-            "Stelby-Desktop-$VERSION-mac-x64.dmg"
-            "Stelby-Desktop-$VERSION-mac-x64.zip"
-            "Stelby-Desktop-$VERSION-linux-x64.AppImage"
-            "Stelby-Desktop-$VERSION-linux-x64.deb"
-            "Stelby-Desktop-$VERSION-linux-x64.tar.gz"
+            "abei-Desktop-$VERSION-mac-arm64.dmg"
+            "abei-Desktop-$VERSION-mac-arm64.zip"
+            "abei-Desktop-$VERSION-mac-x64.dmg"
+            "abei-Desktop-$VERSION-mac-x64.zip"
+            "abei-Desktop-$VERSION-linux-x64.AppImage"
+            "abei-Desktop-$VERSION-linux-x64.deb"
+            "abei-Desktop-$VERSION-linux-x64.tar.gz"
           )
           for asset in "${required[@]}"; do
             test -f "packages/$asset" || {

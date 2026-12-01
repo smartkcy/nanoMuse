@@ -1,12 +1,13 @@
 import { ArrowUp, ChevronDown, FileText, Loader2, Menu, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Smartphone, Square, Table2, Trash2, Wand2, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api, fileUrl } from "../api";
-import { AllowanceHeadsUp } from "../components/AllowanceWays";
 import { cloudRetryTarget } from "../cloud-retry";
+import { AllowanceHeadsUp } from "../components/AllowanceWays";
 import { AvatarOptionsCard } from "../components/AvatarOptionsCard";
 import { BrowserViewer } from "../components/BrowserViewer";
-import { MicButton, useDictation } from "../components/Dictation";
 import { ApprovalCard, ArtifactCard, BrowserCard, HandsCard, HoldCard, Notice, QuestionCard, ToolChip } from "../components/Cards";
+import { MicButton, useDictation } from "../components/Dictation";
+import { noteStopped, StopAskCard, Thumbs, useStopAsk } from "../components/Feedback";
 import { IntroLines, NamingCard } from "../components/FirstConversation";
 import { Markdown, splitBlocks } from "../components/Markdown";
 import { MuseHeader, MuseRoundButton } from "../components/MuseHeader";
@@ -15,13 +16,11 @@ import { stripNamingFence } from "../fences";
 import { localDetail, localLabel, useLocale, useT } from "../i18n";
 import { mentionSuggestions, mentionTarget } from "../mention";
 import { WORKING_TTL_MS } from "../presence";
+import { useShowSteps } from "../steps";
 import { useStore, type Stream } from "../store";
 import type { AttachmentInfo, HubDevice, SkillInfo, ThreadMeta, TimelineEvent, UserEvent, WorkingPresence } from "../types";
 import { cx, timeDivider, timeShort } from "../util";
 import { MuseSheet } from "./MuseSheet";
-import { countDay, countTask, StarNudgeOnce } from "../components/StarNudge";
-import { noteStopped, StopAskCard, Thumbs, useStopAsk } from "../components/Feedback";
-import { useShowSteps } from "../steps";
 
 export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
   const { state, send, sendViaCloud, decide, loadEvents, openFile, toast, setDrawer, setTab } = useStore();
@@ -36,7 +35,7 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
   const [activityOpen, setActivityOpen] = useState(false);
   // the browser card being watched (or driven) full-screen
   const [browserView, setBrowserView] = useState<string | null>(null);
-  const name = profile?.name ?? "Stelby";
+  const name = profile?.name ?? "abei";
   // a chat addressed to another device: is that device still on the hub?
   const deviceOnline = thread?.device ? (state.hub?.devices.find((d) => d.id === thread.device)?.online ?? null) : null;
   // another device of the account is working on this chat (C9): the quiet line under its message
@@ -68,7 +67,6 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
   // the opening lines it speaks, the chooser. `fr` is null on an older runtime.
   const fr = state.firstrun;
   const bound = !!fr && fr.phase !== "none" && fr.session_id === activeThread;
-  const firstRunning = bound && fr.running;
   const locale = useLocale();
   const lang = locale === "zh-CN" ? "zh" : "en";
   const [intro, setIntro] = useState<{ lang: string; lines: string[] } | null>(null);
@@ -113,32 +111,6 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
     }
     return null;
   }, [events, thread?.busy, stream]);
-
-  // A task this browser saw through (contract C1): busy → idle, the turn started by the person
-  // here (a `user` bubble, not a background notice or another device's ask) and ended with a
-  // reply. The first conversation never counts: a turn that began while it was running is
-  // its, whatever the phase says by the time the reply lands. The count reached is the
-  // moment for a word about a star when the policy names it.
-  const [taskCount, setTaskCount] = useState<number | null>(null);
-  const onboarded = state.settings?.onboarded === true;
-  const sawBusy = useRef(false);
-  const firstRunAtStart = useRef(false);
-  useEffect(() => {
-    if (thread?.busy) {
-      if (!sawBusy.current) firstRunAtStart.current = firstRunning;
-      sawBusy.current = true;
-      return;
-    }
-    if (!sawBusy.current) return;
-    sawBusy.current = false;
-    if (onboarded && !firstRunAtStart.current && !firstRunning && personStartedTurn(events)) setTaskCount(countTask());
-  }, [thread?.busy, events, onboarded, firstRunning]);
-  // the app was opened today: the 7th and the 30th day are moments too
-  const [dayCount, setDayCount] = useState<number | null>(null);
-  useEffect(() => {
-    const { days, fresh } = countDay();
-    if (fresh) setDayCount(days);
-  }, []);
 
   // Pinned to the bottom while the person is there (within 120px of it); the *Latest* pill
   // only once they have scrolled more than 400px away. The pin is redone whenever the list
@@ -332,8 +304,8 @@ export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
           {working && !thread?.busy && <WorkingLine who={working} />}
           {/* the person pressed Stop a moment ago: one question, why, until answered, skipped or stale */}
           {stopAsk && !thread?.busy && <StopAskCard ask={stopAsk} className="mx-1 my-2" />}
-          {!thread?.busy && status.state === "idle" && taskCount !== null && <StarNudgeOnce moment="tasks" n={taskCount} className="mx-1 my-2" />}
-          {!thread?.busy && status.state === "idle" && dayCount !== null && <StarNudgeOnce moment="days_used" n={dayCount} className="mx-1 my-2" />}
+
+
         </div>
         {showJump && (
           <button
@@ -610,7 +582,7 @@ function AssistantBubble({
             <span className="inline-block w-1.5 h-4 align-middle bg-accent/70 animate-pulse rounded-sm" />
           </div>
         )}
-        {modelUsed && !streaming && <div className="ml-1 text-[11px] text-muted">{t("Answered by nanoMuse Cloud this time ({model})", { model: modelUsed })}</div>}
+        {modelUsed && !streaming && <div className="ml-1 text-[11px] text-muted">{t("Answered by Official model source this time ({model})", { model: modelUsed })}</div>}
         {thumbs && !streaming && blocks.length > 0 && <Thumbs {...thumbs} />}
       </div>
     </div>

@@ -4,9 +4,8 @@ import { api, fileUrl } from "../api";
 import { DRAGON, dragonClipUrl, dragonUrl, isDragon, studioClipUrl, studioUrl } from "../avatars";
 import { AVATAR_STYLES } from "../components/AvatarPicker";
 import { PageBar } from "../components/BackBar";
-import { MuseRoundButton } from "../components/MuseHeader";
 import { primaryBtn, secondaryBtn } from "../components/Form";
-import { StarNudgeOnce } from "../components/StarNudge";
+import { MuseRoundButton } from "../components/MuseHeader";
 import { useMenuKeys } from "../components/useMenuKeys";
 import { getLocale, useT } from "../i18n";
 import { regionOf, unavailableLine } from "../providers";
@@ -39,7 +38,7 @@ export function AvatarStudioScreen() {
   const { state, setTab, toast, draft, refreshSettings } = useStore();
   const t = useT();
   const profile = state.profile;
-  const name = profile?.name ?? "Stelby";
+  const name = profile?.name ?? "abei";
   const [view, setView] = useState<StudioView | null>(null);
   const [description, setDescription] = useState("");
   const [style, setStyle] = useState("muse");
@@ -138,7 +137,7 @@ export function AvatarStudioScreen() {
   })();
 
   const styleLabel = (id: string | null | undefined) => AVATAR_STYLES.find((s) => s.id === id)?.label;
-  const provider = view?.cloud ? "nanoMuse Cloud" : providerName(view?.host ?? "", t);
+  const provider = view?.cloud ? "Official model source" : providerName(view?.host ?? "", t);
 
   return (
     <div className="flex h-full flex-col">
@@ -233,7 +232,7 @@ export function AvatarStudioScreen() {
         </div>
 
         {/* the face is done: a moment of delight, and the one fair ask for a star here (once) */}
-        {stage === "done" && poseErrors === 0 && <StarNudgeOnce moment="new_look" />}
+
 
         {/* describe a new one */}
         <section className="rounded-3xl border border-border/70 bg-surface p-4 shadow-sm space-y-3">

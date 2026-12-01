@@ -250,7 +250,7 @@ def screen() -> dict[str, Any]:
     }
 
 
-def notify(text: str, title: str = "Stelby") -> dict[str, Any]:
+def notify(text: str, title: str = "abei") -> dict[str, Any]:
     text = (text or "").strip()
     if not text:
         raise ActionError("usage", "text is required")
@@ -274,7 +274,7 @@ def notify(text: str, title: str = "Stelby") -> dict[str, Any]:
                 f"$x.Item(0).AppendChild($t.CreateTextNode('{_ps(title)}')) | Out-Null;"
                 f"$x.Item(1).AppendChild($t.CreateTextNode('{_ps(text)}')) | Out-Null;"
                 "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("
-                "'Stelby').Show([Windows.UI.Notifications.ToastNotification]::new($t))"
+                "'abei').Show([Windows.UI.Notifications.ToastNotification]::new($t))"
             )
             ok = (
                 subprocess.run(
@@ -285,7 +285,7 @@ def notify(text: str, title: str = "Stelby") -> dict[str, Any]:
         elif shutil.which("notify-send"):
             ok = (
                 subprocess.run(
-                    ["notify-send", "-a", "Stelby", title, text], capture_output=True, timeout=20
+                    ["notify-send", "-a", "abei", title, text], capture_output=True, timeout=20
                 ).returncode
                 == 0
             )
@@ -321,7 +321,7 @@ def run(action: str, args: dict[str, Any]) -> dict[str, Any]:
     if action == "screen":
         return screen()
     if action == "notify":
-        return notify(str(args.get("text", "")), str(args.get("title") or "Stelby"))
+        return notify(str(args.get("text", "")), str(args.get("title") or "abei"))
     raise ActionError("unknown_action", f"this computer does not do '{action}'")
 
 

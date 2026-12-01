@@ -1,6 +1,6 @@
-# 自己运行 Stelby {#自己部署-nanomuse}
+# 自己运行 阿备 {#自己部署-nanomuse}
 
-Stelby 可以在你自己的设备上运行，使用时不一定要经过我们提供的服务器。下面按维护工作从少到多，介绍三种做法。多数人只需给 App 填入自己的模型 key；家庭或小团队如果还想自己管理登录账号，可以部署中继；需要在自己的机器上使用网页版，则部署 Python 运行时。
+阿备 可以在你自己的设备上运行，使用时不一定要经过我们提供的服务器。下面按维护工作从少到多，介绍三种做法。多数人只需给 App 填入自己的模型 key；家庭或小团队如果还想自己管理登录账号，可以部署中继；需要在自己的机器上使用网页版，则部署 Python 运行时。
 
 > 术语说明：中继是负责登录和设备通信的服务器；hub 是同一账号下的设备互联服务；运行时是实际运行智能体、调用工具的程序；key 是模型服务商用来识别账号和计费的密钥。
 
@@ -28,7 +28,7 @@ nanoMuse Cloud 是 nanomuse.cn 使用的中继服务。它提供邮箱或手机�
 ### 用脚本部署 {#in-one-command}
 
 ```bash
-git clone https://github.com/nano-muse/nanoMuse.git && cd Stelby
+git clone https://github.com/nano-muse/nanoMuse.git && cd 阿备
 bash scripts/self-host.sh
 ```
 
@@ -65,7 +65,7 @@ bash scripts/self-host.sh --local --bind 0.0.0.0   # 同一网络里的手机也
 
 - **Android**（0.1.38）。点击登录表单下方的「使用其他服务器」，填写中继地址。「检查」会请求服务器的 `/healthz` 并显示版本；「使用这个服务器」会保存地址，重启 App 后仍然有效。在自己的网络之外必须使用 `https://`；私有地址允许使用明文 `http://`，包括 `10.x`、`172.16-31.x`、`192.168.x`、`localhost`，以及 `.local` 或 `.ts.net` 域名。设置 → 账号中会显示当前服务器；点击「更换」会先退出手机上的账号，见 [android.md](android.md)。
 - **iPhone / iPad**。登录页有相同入口，规则也相同。
-- **Stelby 桌面版**。中继地址由插件 cloud 配置项中的 `baseURL` 决定。桌面版配置目录是 `~/.nanomuse/desktop/profiles/nanomuse/`，Windows 上为 `%USERPROFILE%\.nanomuse\desktop\profiles\nanomuse\`；也可以通过 `NANOMUSE_DESKTOP_HOME` 更改目录。将以下内容加入其中的 `cordis.patch.yml`，然后重启应用：
+- **阿备 桌面版**。中继地址由插件 cloud 配置项中的 `baseURL` 决定。桌面版配置目录是 `~/.nanomuse/desktop/profiles/nanomuse/`，Windows 上为 `%USERPROFILE%\.nanomuse\desktop\profiles\nanomuse\`；也可以通过 `NANOMUSE_DESKTOP_HOME` 更改目录。将以下内容加入其中的 `cordis.patch.yml`，然后重启应用：
 
   ```yaml
   - id: nanomuse-cloud
@@ -85,7 +85,7 @@ bash scripts/self-host.sh --local --bind 0.0.0.0   # 同一网络里的手机也
 ### 更新 {#updating}
 
 ```bash
-cd Stelby && git pull
+cd 阿备 && git pull
 bash scripts/self-host.sh        # Enter through the questions; secrets and accounts are kept
 # or: cd cloud && docker compose up -d --build
 ```

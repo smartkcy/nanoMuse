@@ -11,7 +11,7 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "release-docs.py"
 
-README = """# Stelby
+README = """# abei
 
 Latest: **1.0.0 Keel**.
 
@@ -19,7 +19,7 @@ Latest: **1.0.0 Keel**.
 
 - `2026-10-07` 📄 Our paper is available on [arXiv](https://arxiv.org/abs/2610.08699).
 - `2026-10-09` 🚀 Version [1.0.0 Keel](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0) is out.
-- `2026-09-25` 🎉 Stelby is released.
+- `2026-09-25` 🎉 abei is released.
 
 | **Android** | [nanoMuse-1.0.0-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.0/nanoMuse-1.0.0-arm64.apk) |
 """
@@ -49,7 +49,7 @@ def test_news_lines_stay_as_written_and_the_version_moves_elsewhere(
         "- `2026-10-07` 📄 Our paper is available on [arXiv](https://arxiv.org/abs/2610.08699).",
         "- `2026-10-09` 🚀 Version [1.0.0 Keel]"
         "(https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.0) is out.",
-        "- `2026-09-25` 🎉 Stelby is released.",
+        "- `2026-09-25` 🎉 abei is released.",
     ]
     assert "Latest: **1.0.1 Still**." in text
     assert "download/v1.0.1/nanoMuse-1.0.1-arm64.apk" in text

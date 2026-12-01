@@ -1,30 +1,29 @@
 import {
-  Bell,
-  BellRing,
-  CalendarDays,
-  CheckCircle2,
-  Circle,
-  CircleDashed,
-  CircleSlash,
-  MessageCircle,
-  MoreVertical,
-  OctagonAlert,
-  Pause,
-  Play,
-  Plus,
-  Sparkles,
-  Square,
-  SquareCheck,
-  Trash2,
+Bell,
+BellRing,
+CalendarDays,
+CheckCircle2,
+Circle,
+CircleDashed,
+CircleSlash,
+MessageCircle,
+MoreVertical,
+OctagonAlert,
+Pause,
+Play,
+Plus,
+Sparkles,
+Square,
+SquareCheck,
+Trash2,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
 import { MuseRoundButton } from "../components/MuseHeader";
 import { Sheet } from "../components/Sheet";
-import { StarNudgeOnce } from "../components/StarNudge";
 import { TabHeader } from "../components/TabHeader";
-import { useT } from "../i18n";
 import { CADENCES, CATEGORIES, WEEKDAYS, categoryOf, describeCadence, dueLabel, joinCadence, ordinal, splitCadence, weekdayName } from "../goals";
+import { useT } from "../i18n";
 import { useStore } from "../store";
 import type { Goal, GoalCategory, GoalStep } from "../types";
 import { cx, relativeTime, timeShort } from "../util";
@@ -52,7 +51,7 @@ export function GoalsScreen() {
   const [sheetCategory, setSheetCategory] = useState<(typeof CATEGORIES)[number] | null>(null);
   const [allFinished, setAllFinished] = useState(false);
   const createRef = useRef<HTMLDivElement>(null);
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const t = useT();
 
   useEffect(() => {
@@ -75,13 +74,10 @@ export function GoalsScreen() {
     }
   };
 
-  // a goal just marked done: the moment for a word about a star (contract C1), when the policy allows
-  const [goalDone, setGoalDone] = useState(false);
   const toggleDone = async (g: Goal) => {
     try {
       const done = g.status !== "done";
       await api.patchGoal(g.id, { status: done ? "done" : "active" });
-      if (done) setGoalDone(true);
       void refreshGoals();
     } catch (e) {
       toast((e as Error).message);
@@ -122,7 +118,7 @@ export function GoalsScreen() {
           </section>
         )}
 
-        <StarNudgeOnce moment="goal_done" due={goalDone} className="mx-4 mb-3" />
+
         <SectionHeader label={t("Tracking")} dot onAdd={() => createRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
         {tracked.length === 0 ? (
           <p className="px-5 pb-3 text-[13px] text-muted">{t("Nothing tracked yet")}</p>
@@ -257,7 +253,7 @@ function GoalRow({ goal, onOpen, onToggle }: { goal: Goal; onOpen: () => void; o
 function ProposalCard({ goal, onChanged, onOpen }: { goal: Goal; onChanged: () => void; onOpen: () => void }) {
   const { toast, state } = useStore();
   const [busy, setBusy] = useState(false);
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const t = useT();
   const p = goal.proposal;
   if (!p) return null;
@@ -388,7 +384,7 @@ function GoalDetail({
   const { toast, send, openThread, state } = useStore();
   const [newStep, setNewStep] = useState("");
   const [editing, setEditing] = useState(false);
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const t = useT();
 
   const patch = async (body: Record<string, unknown>) => {
@@ -597,7 +593,7 @@ function NewGoalSheet({ open, onClose, onCreated }: { open: boolean; onClose: ()
   const [due, setDue] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [busy, setBusy] = useState(false);
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const t = useT();
 
   const reset = () => {

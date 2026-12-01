@@ -26,7 +26,7 @@ struct MinisShortcutsProvider: AppShortcutsProvider {
                 "Talk to \(.applicationName)",
                 "New \(.applicationName) chat",
             ],
-            shortTitle: "Ask Stelby",
+            shortTitle: "Ask abei",
             systemImageName: "sparkles"
         )
         AppShortcut(

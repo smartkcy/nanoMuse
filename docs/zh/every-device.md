@@ -1,12 +1,12 @@
 # 让所有设备协作 {#每一台设备}
 
-Stelby 的第四项设计目标是让同一智能体通过你拥有的所有设备接收请求、执行操作，见[路线图](roadmap.md)。本页说明各设备的 App 界面、本机与远程能力、任务传递过程，以及各部分复用的现有组件。设备互联协议见 [hub.md](hub.md)，这里侧重产品设计和相关代码。
+阿备 的第四项设计目标是让同一智能体通过你拥有的所有设备接收请求、执行操作，见[路线图](roadmap.md)。本页说明各设备的 App 界面、本机与远程能力、任务传递过程，以及各部分复用的现有组件。设备互联协议见 [hub.md](hub.md)，这里侧重产品设计和相关代码。
 
 Python 运行时（执行智能体和工具的后台程序）为每次 `device_screen` 截图创建独立文件，即使同一秒内连续截图，也不会互相覆盖。
 
 ## 各设备独立运行，使用一致的界面结构 {#one-muse-per-device-one-shape}
 
-每台设备都运行自己的 Muse：手机使用基于 OpenMinis 的智能体，电脑使用 Stelby 桌面版及负责「手」的 Python 运行时。「手」是读取屏幕并执行点击、输入等操作的功能。各设备界面结构一致，以 Android 为参照，其他客户端沿用布局和交互方式，不要求像素完全相同：
+每台设备都运行自己的 Muse：手机使用基于 OpenMinis 的智能体，电脑使用 阿备 桌面版及负责「手」的 Python 运行时。「手」是读取屏幕并执行点击、输入等操作的功能。各设备界面结构一致，以 Android 为参照，其他客户端沿用布局和交互方式，不要求像素完全相同：
 
 | 每台设备上都有 | Android 现状 | 电脑（这个阶段） |
 |---|---|---|
@@ -31,7 +31,7 @@ Python 运行时（执行智能体和工具的后台程序）为每次 `device_s
 
 **为其他设备执行操作、接收任务**。 同一账号的设备通过 hub（设备互联）连接。各设备将可执行能力声明为 `shell`、`files`、`file.get`、`file.put`、`open`、`screen`、`notify`，也能用 `task` 接收完整任务。其他设备的智能体通过 `devices`、`device_shell`、`device_files`、`device_get`、`device_put`、`device_open`、`device_screen`、`device_notify` 调用这些能力，或用 `delegate` 将文字任务交给目标设备的 Muse。例如「在手机上找到订单号，填入 Mac 的表格」，可以在同一聊天完成：手机用「手」查找，Mac 写入文件，发起请求的人在原聊天中看到两部分进度。
 
-各设备可决定允许哪些远程操作。「远程控制」关闭时，只回答 `info` 设备信息请求，但仍可操作其他设备。开启后，其他设备在此运行命令、读写文件前，本机使用者仍需在屏幕卡片上选择「允许一次」或对该设备「总是允许」。后者会作为长期授权列在「权限」中，可撤销。完整 `task` 则由目标设备自己的哨兵（Sentinel，检查执行风险和授权的组件）处理；`notify` 通知不询问。Stelby 桌面版这个开关默认关闭，含义是每台设备都先请求确认；打开后，同账号所有设备无需再确认即可操作。
+各设备可决定允许哪些远程操作。「远程控制」关闭时，只回答 `info` 设备信息请求，但仍可操作其他设备。开启后，其他设备在此运行命令、读写文件前，本机使用者仍需在屏幕卡片上选择「允许一次」或对该设备「总是允许」。后者会作为长期授权列在「权限」中，可撤销。完整 `task` 则由目标设备自己的哨兵（Sentinel，检查执行风险和授权的组件）处理；`notify` 通知不询问。阿备 桌面版这个开关默认关闭，含义是每台设备都先请求确认；打开后，同账号所有设备无需再确认即可操作。
 
 ## 一个任务怎么流转 {#how-a-task-travels}
 
@@ -86,13 +86,13 @@ harness 不提供删除，日志也不擦除内容：远端删除的消息在本
 
 Muse 的名字、形象仍跟随账号。0.1.40 的约定 C12 为手机增加了更完整的隔离：每个聊天都分配归属，包括从未同步的聊天；退出时会移除该账号的聊天、记忆、动态、目标、例程和形象，除非开启「把这个账号的聊天留在这台设备上」。删除账号会全部清除；中继拒绝 key 时则先单独保存，等待原账号重新登录。完整数据表见 [sync.md](sync.md)。桌面版和网页控制台仍按上述 0.1.39 规则处理，记忆文件按设备保存。实现见运行时 `nanomuse/sync/engine.py`、`nanomuse/server/api.py` 的会话列表，桌面版 `harness/dsh-nanomuse/src/{sync,cloud}.ts`，Android `io.github.nanomuse.sync.*`，iPhone `NanoMuse/NanoMuseSync.swift`。
 
-## 电脑：Stelby 桌面版 {#the-computer-nanomuse-desktop}
+## 电脑：阿备 桌面版 {#the-computer-nanomuse-desktop}
 
-这部分桌面设计以 `nanomuse serve` 的 Python 运行时为共同本地服务，提供终端 `nanomuse chat`、浏览器网页以及桌面窗口三个入口。同一局域网中的手机也可打开网页。OpenCode v2 和 Codex 同样采用本地服务上接命令行与桌面应用的结构，Stelby 运行时本来就支持此结构，本阶段加入 hub、Cloud 账号和屏幕操作。
+这部分桌面设计以 `nanomuse serve` 的 Python 运行时为共同本地服务，提供终端 `nanomuse chat`、浏览器网页以及桌面窗口三个入口。同一局域网中的手机也可打开网页。OpenCode v2 和 Codex 同样采用本地服务上接命令行与桌面应用的结构，阿备 运行时本来就支持此结构，本阶段加入 hub、Cloud 账号和屏幕操作。
 
 ```
    nanomuse serve  ─ FastAPI + WebSocket, 127.0.0.1:8787 ─┬─ web/ (React) in a browser or on the phone
-      │ MuseAgent · Sentinel · tools                        ├─ nanomuse mcp → Stelby Desktop (harness/, on DeepSeek Harness)
+      │ MuseAgent · Sentinel · tools                        ├─ nanomuse mcp → 阿备 Desktop (harness/, on DeepSeek Harness)
       │ nanomuse/hub  ── wss://…/v1/hub ── the other devices └─ nanomuse chat (terminal)
       │ nanomuse/computer ── mss + pyautogui: the screen as a hand
       └ nanomuse/cloud ── the nanoMuse Cloud account (e-mail code → key → models + hub)
@@ -100,7 +100,7 @@ Muse 的名字、形象仍跟随账号。0.1.40 的约定 C12 为手机增加了
 
 - **运行时**（`nanomuse/`）：`cloud.py` 用邮箱或手机验证码登录 Cloud，将 key 存入保险库，也可让中继提供模型，手机的「登录，免费开始」使用相同方式。`hub/` 将旧桌面二进制 hub 客户端改为异步实现，保持单条连接；`hub/actions.py` 响应远程动作，收到 `task` 后在可见旁聊执行并转发审批，`device_*`、`delegate` 工具负责发出调用。`computer/` 负责本机屏幕操作。`[cloud]`、`[hub]`、`[hands]` 都可在 App 设置中切换。
 - **网页版**（`web/`）：提供设备页、指定设备的旁聊、分级审批卡片及记住授权按钮、带「停止」的手卡片、设置 →「手」、首次引导及「连接」中的 Cloud 登录，默认形象为小龙。构建产物位于 `nanomuse/server/static/`。
-- **桌面窗口**：0.1.30 起使用基于 DeepSeek Harness（`harness/`）的 [Stelby 桌面版](desktop.md)，将 Host 和网页放入项目的 Electron 外壳，账号、形象、Hands、Reach 以插件提供，另捆绑运行时给「手」使用，通过标准输入输出 stdio 运行 `nanomuse mcp`。0.1.19–0.1.29 的 `desktop/app` 外壳已停用。其托盘、点击位置透明提示层、全局停止、快速唤起、开机启动等能力会在 harness 接口中重新实现，见 [harness.md](harness.md) 第 7 阶段。直接在浏览器打开 `nanomuse serve` 时，宽窗口仍使用 Muse 布局。
+- **桌面窗口**：0.1.30 起使用基于 DeepSeek Harness（`harness/`）的 [阿备 桌面版](desktop.md)，将 Host 和网页放入项目的 Electron 外壳，账号、形象、Hands、Reach 以插件提供，另捆绑运行时给「手」使用，通过标准输入输出 stdio 运行 `nanomuse mcp`。0.1.19–0.1.29 的 `desktop/app` 外壳已停用。其托盘、点击位置透明提示层、全局停止、快速唤起、开机启动等能力会在 harness 接口中重新实现，见 [harness.md](harness.md) 第 7 阶段。直接在浏览器打开 `nanomuse serve` 时，宽窗口仍使用 Muse 布局。
 - **标准库二进制**（`desktop/nanomuse_desktop`）：原先供未安装 Python 的机器免安装运行，也是 `nanomuse/hub` 的来源。桌面版自带运行时后，它于 0.1.39 移除。
 
 ### 这台电脑上的手 {#hands-on-this-computer}
@@ -109,7 +109,7 @@ Muse 的名字、形象仍跟随账号。0.1.40 的约定 C12 为手机增加了
 
 - **动作格式**。 使用 Qwen `computer_use`：`left_click`、`double_click`、`right_click`、`left_click_drag`、`mouse_move`、`scroll`、`type`、`key`、`wait`，另有按应用名打开的 `open`，以及 `answer`、`ask_user`、`terminate`。坐标沿用手机的 0–999 网格，视觉模型可跨两端使用。回复格式 Thought / Action / 一个 `<tool_call>` 及解析器也与手机相同。
 - **截图与输入**。 各平台通过 `mss` 截图，并按模型要求缩放。通过 `pyautogui` 执行输入，安装命令为 `pip install "nanomuse[hands]"`。Linux 无 pyautogui 但有 `xdotool` 时使用后者。活动窗口标题由 `xdotool` / `osascript` / `GetForegroundWindow` 获取，使卡片、日志明确写出「在 Firefox 里」等应用名。
-- **系统权限**。 macOS 首次需授予「录屏」和「辅助功能」，设置 →「手」会说明并打开系统面板。桌面版权限授予辅助程序「Stelby Computer Use」，见 [desktop.md](desktop.md#macos-permissions)；独立运行时的权限则归启动它的程序，例如终端。Linux 必须使用 X11，Wayland 尚无可移植的指针控制方式，页面会说明。Windows 无需额外权限。
+- **系统权限**。 macOS 首次需授予「录屏」和「辅助功能」，设置 →「手」会说明并打开系统面板。桌面版权限授予辅助程序「阿备 Computer Use」，见 [desktop.md](desktop.md#macos-permissions)；独立运行时的权限则归启动它的程序，例如终端。Linux 必须使用 X11，Wayland 尚无可移植的指针控制方式，页面会说明。Windows 无需额外权限。
 - **应用授权**。 每段对话首次操作某应用时，会询问如「让 Nova 使用 Safari 吗？」，可允许一次、本次对话或总是。授权记录为 `computer_app:<bundle id or name>`，可在 设置 → 权限 查看、撤销。`[sentinel] mode = "auto"` 与其他询问一样，会跳过此确认。
 - **敏感信息由你输入**。 手不输入密码、PIN、卡号或验证码。操作器会显示「轮到你了」并解释原因，你输入后点「完成」，操作器再查看屏幕继续。
 
@@ -117,7 +117,7 @@ Muse 的名字、形象仍跟随账号。0.1.40 的约定 C12 为手机增加了
 
 Mac 支持只操作一个应用窗口，而非整个屏幕。通过 `[hands] mode` 或手卡片的「范围」选择「自动」「单个窗口」「整个屏幕」，实现位于 `nanomuse/computer/mac_window.py`：
 
-- **只截目标窗口**。 macOS 14 及以上由桌面辅助程序「Stelby Computer Use」用 ScreenCaptureKit 截图，操作器接口为 `POST /window`，见 [gui.md](gui.md#hands-on-the-computer-the-picture-is-the-unit)。没有辅助程序时，运行时用 `CGWindowListCreateImage` 截图。图像按模型需求缩放，动作坐标以该截图像素为单位，再映射到屏幕上的窗口位置。
+- **只截目标窗口**。 macOS 14 及以上由桌面辅助程序「阿备 Computer Use」用 ScreenCaptureKit 截图，操作器接口为 `POST /window`，见 [gui.md](gui.md#hands-on-the-computer-the-picture-is-the-unit)。没有辅助程序时，运行时用 `CGWindowListCreateImage` 截图。图像按模型需求缩放，动作坐标以该截图像素为单位，再映射到屏幕上的窗口位置。
 - **将输入发给目标应用**。 点击、拖动、滚动和按键通过 `CGEventPostToPid` 发往应用进程，不移动系统光标，你可以同时在其他窗口工作。文字使用 Unicode 键盘事件，支持中文和 emoji。获得辅助功能授权后，可通过界面控件树的 `AXPress` 激活坐标处按钮，替代模拟点击。
 - **指定应用**。 可用 `computer_act` → `computer_target` 的 `app` 指定菜单栏应用名或 bundle id，也可在任何动作中传 `app`。`open_app` 将打开的应用设为目标。「自动」在已指定应用时使用窗口模式，未指定前使用整个屏幕。
 
@@ -129,7 +129,7 @@ Mac 支持只操作一个应用窗口，而非整个屏幕。通过 `[hands] mod
 
 ## 浏览器：一台模拟手机上的演示 {#the-browser-a-demo-on-a-simulated-phone}
 
-[nanomuse.cn/web](https://nanomuse.cn/web/) 打开展示站，在浏览器内显示 MobileGym 模拟手机，前台为 `demo/mobilegym/apps/nanoMuse`。展示网关为每次访问启动独立的 Stelby，使用 `ghcr.io/nano-muse/nanomuse` 镜像，网络出口仅限网关，调用展示站模型，访问结束后移除。访客先通过手机或邮箱验证码、或账号密码登录 nanoMuse Cloud，代码位于 `demo/showcase/gateway/showcase_gateway/visitors.py`，使项目知道谁在体验，之后安装 App 仍可沿用该账号。页面会明确说明这是演示，与 Android App 差距较大，并给出 App 下载入口。首页 [nanomuse.cn](https://nanomuse.cn/) 通过框架嵌入同一页面，使用 `?embed=1`，不显示独立页头。模拟手机自动开机；只有页面已完成要求的登录，且检测到可能有人使用，例如进入可见区域数秒、指针、键盘或滚轮动作，才启动后台 Muse。自动化浏览器不会触发。
+[nanomuse.cn/web](https://nanomuse.cn/web/) 打开展示站，在浏览器内显示 MobileGym 模拟手机，前台为 `demo/mobilegym/apps/nanoMuse`。展示网关为每次访问启动独立的 阿备，使用 `ghcr.io/nano-muse/nanomuse` 镜像，网络出口仅限网关，调用展示站模型，访问结束后移除。访客先通过手机或邮箱验证码、或账号密码登录 nanoMuse Cloud，代码位于 `demo/showcase/gateway/showcase_gateway/visitors.py`，使项目知道谁在体验，之后安装 App 仍可沿用该账号。页面会明确说明这是演示，与 Android App 差距较大，并给出 App 下载入口。首页 [nanomuse.cn](https://nanomuse.cn/) 通过框架嵌入同一页面，使用 `?embed=1`，不显示独立页头。模拟手机自动开机；只有页面已完成要求的登录，且检测到可能有人使用，例如进入可见区域数秒、指针、键盘或滚轮动作，才启动后台 Muse。自动化浏览器不会触发。
 
 展示网关仍保留早期网页模式：每个 Cloud 账号有常驻 Muse、命名存储卷，并像普通设备一样接入 hub，对应 `accounts.py` 和 `WEB_ENABLED=1`。自行部署者仍可使用，项目服务器从 0.1.26 起已关闭。配置和细节见 [demo/showcase/README.md](../../demo/showcase/README.md)。
 
@@ -140,14 +140,14 @@ iOS 支持 hub 的 `info`、`open`、`notify`、`task`，从 0.1.34 起采用相
 ## 复用了什么，从哪里来 {#what-is-reused-and-from-where}
 
 - **UI-TARS-desktop**（Apache-2.0）：借鉴输入截图、解析动作、各设备独立 `execute` 的操作器模式，以及操作时的屏幕标记。不使用其 Electron App 或模型；它使用 UI-TARS 动作格式，本项目使用 Qwen `mobile_use` / `computer_use`。
-- **OpenCode v2**（MIT）：借鉴 Electron 外壳启动本地服务、显示网页的桌面结构，包括 electron-vite、electron-builder、托盘及后续深链接。不使用它围绕项目目录工作的编程智能体，Stelby 围绕用户提供个人智能体服务。
+- **OpenCode v2**（MIT）：借鉴 Electron 外壳启动本地服务、显示网页的桌面结构，包括 electron-vite、electron-builder、托盘及后续深链接。不使用它围绕项目目录工作的编程智能体，阿备 围绕用户提供个人智能体服务。
 - **Codex**（Apache-2.0）：借鉴命令行与其他入口共用智能体、终端审批、命令沙箱。`nanomuse chat` 和哨兵已采用这类结构。
 - **Qwen-Agent / MemGUI-Bench**（MIT）：复用 `mobile_use`、`computer_use` 动作格式及回复解析器，代码已位于 `nanomuse/phone/operator.py`。
 - **pyautogui、mss、xdotool**：负责鼠标、键盘和截图，不另写输入库。
 
 ## 现状 {#status}
 
-| | 手机 | 电脑 | Stelby Web（`WEB_ENABLED=1`；0.1.26 起是演示手机） | 网页控制台 | iOS |
+| | 手机 | 电脑 | 阿备 Web（`WEB_ENABLED=1`；0.1.26 起是演示手机） | 网页控制台 | iOS |
 |---|---|---|---|---|---|
 | 本地 shell / 文件 / 浏览器 | 有 | 有（运行时） | 有，在它的容器里 | 不执行本机操作 | 无 |
 | 操作本机屏幕 | 「手」（0.1.12） | `computer_*`（0.1.19） | — | — | — |
@@ -156,7 +156,7 @@ iOS 支持 hub 的 `info`、`open`、`notify`、`task`，从 0.1.34 起采用相
 | 与 Android 一致的界面结构 | 参照 | 网页版（宽屏用侧栏）+ 窗口（0.1.19） | 网页版 | 控制台 | 0.1.34 起 |
 | 屏幕操作时的提示层 | `HandsStage` | 「手」卡片；窗口里的舞台悬浮层 | — | — | — |
 
-0.1.19 发布时提供 APK、桌面安装包 `nanoMuse-Desktop-…`，构建见 [`.github/workflows/desktop-app.yml`](../../.github/workflows/desktop-app.yml)，也提供终端二进制及 nanomuse.cn/web 的 Stelby Web。终端二进制在 0.1.39 移除；网页从 0.1.26 起改为模拟手机演示。
+0.1.19 发布时提供 APK、桌面安装包 `nanoMuse-Desktop-…`，构建见 [`.github/workflows/desktop-app.yml`](../../.github/workflows/desktop-app.yml)，也提供终端二进制及 nanomuse.cn/web 的 阿备 Web。终端二进制在 0.1.39 移除；网页从 0.1.26 起改为模拟手机演示。
 
 ## 在一台机器上调试整套东西 {#debugging-it-all-on-one-machine}
 
@@ -187,7 +187,7 @@ env -u OPENAI_API_KEY -u DASHSCOPE_API_KEY -u ANTHROPIC_API_KEY -u OPENAI_BASE_U
 # 3. sign both in with the same e-mail in the first run (the code is in relay.log:
 #    grep -i code /tmp/nm-dev/cloud/relay.log), pick "Use the Cloud model" on each.
 # 4. (0.1.19–0.1.29) the Electron window over Desk A came from desktop/app; now open
-#    http://127.0.0.1:8799/ in a browser, or sign Stelby Desktop in as a third device.
+#    http://127.0.0.1:8799/ in a browser, or sign 阿备 Desktop in as a third device.
 ```
 
 启动后，Desk A 的「设备」中应显示 Laptop B 在线。点「去问它」或聊天下方的设备标签，打开目标为 Laptop B 的聊天。输入任务后由 B 执行，A 会显示带设备标签的工具步骤和审批卡片。在 A 确认审批后，两端卡片都会关闭，B 的回答出现在 A 聊天中。交换端口可测试反方向。结束时用 `ss -ltnp | grep ':879'` 查找进程，再用 `kill` 停止。

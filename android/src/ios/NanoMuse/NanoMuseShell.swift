@@ -142,15 +142,12 @@ struct NanoMuseRoot: View {
             NanoMuseAccountData.shared.start() // C12: whose chat is whose; the reinstall sweep
             NanoMuseSync.shared.start() // C7: conversations between the account's devices
             NanoMuseClientEvents.start() // what happened around a turn, as codes, to the account's record (relay 0.31)
-            NanoMuseStarWatch.shared.start()
-            NanoMuseStar.shared.dayOpened()
         }
         .nmOnChange(of: shellEnabled) { _ in NanoMuseDeadlineNotifications.shared.refresh() }
         .nmOnChange(of: scenePhase) { phase in
             NanoMuseDeadlineNotifications.shared.refresh()
             // C1: one more day with the app, counted when it comes to the front; C2: the release check, when stale.
             guard phase == .active else { return }
-            NanoMuseStar.shared.dayOpened()
             NanoMuseUpdateCheck.shared.checkIfStale()
         }
         .task {
@@ -358,7 +355,6 @@ struct NanoMuseHomeView: View {
     @State private var deviceChatError: String?
     private let deviceChatPrefix = "__device__"
     @StateObject private var keyboard = NanoMuseKeyboardWatcher()
-    @ObservedObject private var star = NanoMuseStar.shared
     @ObservedObject private var allowance = NanoMuseAllowance.shared
     /// The composer's voice panel stands in for the keyboard: the bottom bar leaves the same way.
     @ObservedObject private var voiceMode = VoiceModePreference.shared
@@ -388,7 +384,7 @@ struct NanoMuseHomeView: View {
     /// The agent's name from SOUL.md, "nanoMuse" until it has one.
     static func currentAgentName() -> String {
         let n = SoulStore.cachedMetadata.name
-        return n.isEmpty ? "Stelby" : n
+        return n.isEmpty ? "abei" : n
     }
 
     /// Hidden while the keyboard is up (Android's IME) and while the chat's voice panel is
@@ -749,17 +745,7 @@ struct NanoMuseHomeView: View {
                         trailing: { chatMenu }
                     )
                     // C1: the ask for a star, when NanoMuseStar's gate raises one; under the header, over the chat.
-                    if let ask = star.pending {
-                        NanoMuseStarCard(text: ask.text) {
-                            star.dismiss()
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(NanoMuseTones.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        .padding(.horizontal, 12)
-                        .padding(.bottom, 6)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                    }
+
                     // C11 / parity #33: a turn refused for the free allowance — the ways on, pinned like the star card.
                     if let refused = allowance.pending {
                         ScrollView(showsIndicators: false) {
@@ -795,7 +781,6 @@ struct NanoMuseHomeView: View {
             .nmRenameAlert(rename)
             // The system bar stays out of the main chat; side chats pushed from here keep theirs.
             .toolbar(.hidden, for: .navigationBar)
-            .animation(.easeInOut(duration: 0.25), value: star.pending)
             .animation(.easeInOut(duration: 0.25), value: allowance.pending)
             .navigationDestination(for: String.self) { id in
                 if id.hasPrefix(deviceChatPrefix) {
@@ -937,7 +922,7 @@ struct NanoMuseHomeView: View {
 
 extension Notification.Name {
     /// `object` is a session id (or a `__new__…` draft id): the shell shows it.
-    static let nanoMuseOpenChat = Notification.Name("Stelby.openChat")
+    static let nanoMuseOpenChat = Notification.Name("abei.openChat")
 }
 
 /// The upstream layout, presented from the drawer as a sheet (swipe down
@@ -1126,7 +1111,7 @@ private struct NanoMuseCategoryShape: Shape {
 extension Notification.Name {
     /// `object` is one of "settings", "coding", "routines", "systemFiles", "sharedFolders",
     /// "chatFiles": the home opens that page over the current tab.
-    static let nanoMuseHomeAction = Notification.Name("Stelby.homeAction")
+    static let nanoMuseHomeAction = Notification.Name("abei.homeAction")
 }
 
 /// What Feed / Ideas / Goals / Library need to draw the Muse header: the
@@ -1641,54 +1626,5 @@ struct NanoMuseDrawer: View {
 
     static func when(_ date: Date) -> String {
         relative.localizedString(for: date, relativeTo: Date())
-    }
-}
-
-// MARK: - Star moments
-
-/// Watches the activity tracker for turns that ran to their end and reports
-/// each one that counts as a task (C1) to `NanoMuseStar`, whose gate decides
-/// whether to ask for a star; the shell shows `NanoMuseStar.shared.pending`.
-@MainActor
-final class NanoMuseStarWatch {
-    static let shared = NanoMuseStarWatch()
-
-    private var active: Set<String> = []
-    private var cancellable: AnyCancellable?
-
-    private init() {}
-
-    func start() {
-        guard cancellable == nil else { return }
-        active = SessionActivityTracker.shared.activeSessions
-        cancellable = SessionActivityTracker.shared.$activeSessions
-            .receive(on: RunLoop.main)
-            .sink { [weak self] now in self?.activeChanged(now) }
-    }
-
-    private func activeChanged(_ now: Set<String>) {
-        let ended = active.subtracting(now)
-        active = now
-        guard !ended.isEmpty else { return }
-        for sid in ended where Self.countsAsTask(sid) {
-            NanoMuseStar.shared.taskFinished()
-        }
-    }
-
-    /// C1: a task is a turn the person started that ran to its end — not the
-    /// first conversation while it is still going, not the feed's writing,
-    /// not a routine's run, not a turn that failed.
-    static func countsAsTask(_ sid: String) -> Bool {
-        if NanoMuseFeedFlow.isFeedSession(sid) { return false }
-        if NanoMuseScheduler.shared.routines.contains(where: { $0.sessionId == sid }) { return false }
-        switch NanoMuseFirstConversation.shared.phase {
-        case .askUserName, .askAgentName, .named: return false
-        default: break
-        }
-        if let vm = ViewModelCache.shared.get(for: sid) {
-            if vm.errorMessage != nil || vm.messages.last?.error != nil { return false }
-            guard vm.messages.contains(where: { $0.role == .user }) else { return false }
-        }
-        return true
     }
 }

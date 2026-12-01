@@ -43,7 +43,7 @@ export const isApp = (platform: string) => platform !== "other";
 
 export function clientVersion(ua: string | null | undefined): string {
   const head = String(ua || "").split(" ", 1)[0];
-  if (head.includes("/") && head.startsWith("nanoMuse")) return head.split("/", 2)[1].slice(0, 24);
+  if (head.includes("/") && head.startsWith("abei")) return head.split("/", 2)[1].slice(0, 24);
   return "";
 }
 

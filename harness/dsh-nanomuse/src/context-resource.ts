@@ -94,7 +94,7 @@ export async function resourceSession(url: string, auth: Record<string, string>,
     } finally { void reader.cancel().catch(() => undefined) }
   }
   try {
-    const init = await send('initialize', { protocolVersion: protocol, capabilities: {}, clientInfo: { name: 'Stelby', version: '1' } })
+    const init = await send('initialize', { protocolVersion: protocol, capabilities: {}, clientInfo: { name: 'abei', version: '1' } })
     if (typeof init.protocolVersion === 'string') protocol = init.protocolVersion
     if (!(init.capabilities as { resources?: unknown } | undefined)?.resources) return { choices: [] }
     await send('notifications/initialized', {}, true)

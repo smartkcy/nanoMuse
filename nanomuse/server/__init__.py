@@ -1,4 +1,4 @@
-"""Stelby app server: the always-on agent behind the mobile-first web app.
+"""abei app server: the always-on agent behind the mobile-first web app.
 
     nanomuse serve                     # http://127.0.0.1:8787
     nanomuse serve --host 0.0.0.0      # reachable from your phone on the same Wi-Fi
@@ -47,7 +47,7 @@ def lan_ip() -> str | None:
 
 
 def port_taken(host: str, port: int, timeout: float = 0.5) -> str | None:
-    """What already answers on ``host:port``, if anything: ``"Stelby <version>"`` when it
+    """What already answers on ``host:port``, if anything: ``"abei <version>"`` when it
     is one of ours (its ``/api/health`` says so), ``"another program"`` otherwise, ``None``
     when nothing listens there. A connect, not a bind: a bind would mistake the previous
     run's closing connections for a listener."""
@@ -69,7 +69,7 @@ def port_taken(host: str, port: int, timeout: float = 0.5) -> str | None:
     except Exception:  # noqa: BLE001 - not HTTP, not JSON, not answering: not ours
         return "another program"
     if isinstance(health, dict) and health.get("ok") is True and health.get("version"):
-        return f"Stelby {health['version']}"
+        return f"abei {health['version']}"
     return "another program"
 
 
@@ -92,7 +92,7 @@ def serve(
     loopback.install()
     problem = loopback.check()
     if problem:
-        print(f"Stelby: {problem}", file=sys.stderr, flush=True)
+        print(f"abei: {problem}", file=sys.stderr, flush=True)
         raise SystemExit(78)
     host = host or settings.server.host
     port = port or settings.server.port
@@ -102,11 +102,11 @@ def serve(
         # announce itself as ready, link included, and only then die on uvicorn's bind error
         advice = (
             "That one keeps running: open it in the browser, or stop it before starting another."
-            if taken.startswith("Stelby")
+            if taken.startswith("abei")
             else "Stop it, or choose another port with --port."
         )
         print(
-            f"Stelby: port {port} on {host} is already in use by {taken}. {advice}",
+            f"abei: port {port} on {host} is already in use by {taken}. {advice}",
             file=sys.stderr,
             flush=True,
         )
@@ -125,7 +125,7 @@ def serve(
     # the banner once the socket is about to open (a desktop shell reads the log when the
     # app takes long to answer); the services may still be coming up behind it, and
     # /api/health says which one
-    print(f"Stelby {__version__} starting on {host}:{port} (pid {os.getpid()})", flush=True)
+    print(f"abei {__version__} starting on {host}:{port} (pid {os.getpid()})", flush=True)
     serving = threading.Event()
 
     def on_ready() -> None:
@@ -166,7 +166,7 @@ def _watch_startup(serving: threading.Event, after: tuple[float, ...] = (20, 40)
 
 
 def _dump_threads(why: str) -> None:
-    lines = [f"Stelby: {why}; where every thread is:"]
+    lines = [f"abei: {why}; where every thread is:"]
     names = {t.ident: t.name for t in threading.enumerate()}
     for ident, frame in sys._current_frames().items():
         lines.append(f"--- thread {names.get(ident, '?')} ({ident})")
@@ -181,8 +181,8 @@ def _print_banner(url: str, service: MuseService, print_qr: bool) -> None:
     console = Console()
     name = (service.profile.name or "").strip()
     # "nanoMuse · Lumi is ready."; before the agent has a name of its own, "nanoMuse is ready."
-    who = f" · [bold]{name}[/bold]" if name and name != "Stelby" else ""
-    console.print(f"[bold magenta]Stelby[/bold magenta]{who} is ready.")
+    who = f" · [bold]{name}[/bold]" if name and name != "abei" else ""
+    console.print(f"[bold magenta]abei[/bold magenta]{who} is ready.")
     if not STATIC_DIR.is_dir():
         console.print(
             "[yellow]web app not built[/yellow]: run `cd web && npm install && npm run build`"
@@ -203,5 +203,5 @@ def _print_banner(url: str, service: MuseService, print_qr: bool) -> None:
         except Exception:  # noqa: BLE001  pragma: no cover
             pass
     console.print(
-        "[dim]Press Ctrl+C to stop. Your Stelby keeps working in the background while it runs.[/dim]"
+        "[dim]Press Ctrl+C to stop. Your abei keeps working in the background while it runs.[/dim]"
     )

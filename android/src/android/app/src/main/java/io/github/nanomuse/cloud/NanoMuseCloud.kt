@@ -47,7 +47,7 @@ import org.json.JSONObject
  */
 object NanoMuseCloud {
     const val DEFAULT_BASE = "https://cloud.nanomuse.cn"
-    const val LABEL = "nanoMuse Cloud"
+    const val LABEL = "Official model source"
 
     private const val PREFS = "nanomuse"
     private const val KEY_BASE = "cloud.base"

@@ -61,7 +61,7 @@ final class Service {
     func stopInput() {
         mouseButtons.stop {
             do { try Mouse.recover() }
-            catch { FileHandle.standardError.write(Data("Stelby Computer Use: mouse release pending: \(error)\n".utf8)) }
+            catch { FileHandle.standardError.write(Data("abei Computer Use: mouse release pending: \(error)\n".utf8)) }
             Keyboard.releaseAll()
         }
     }
@@ -88,7 +88,7 @@ final class Service {
 
     /// The refusal for a missing Screen Recording grant, with the capture layer's reason when it had one.
     private static func screenDenied(_ detail: String) -> HTTPResponse {
-        let base = "Screen Recording is off for Stelby Computer Use"
+        let base = "Screen Recording is off for abei Computer Use"
         return Service.failure(403, "screen_denied", detail.isEmpty ? base : "\(base) (\(detail))")
     }
 
@@ -122,7 +122,7 @@ final class Service {
                 "capture": ScreenCapture.source,
             ])
         } catch Screenshot.Failure.black {
-            return Service.failure(403, "screen_denied", "the picture is black — Screen Recording is off for Stelby Computer Use")
+            return Service.failure(403, "screen_denied", "the picture is black — Screen Recording is off for abei Computer Use")
         } catch {
             return Service.captureFailure(error)
         }
@@ -184,7 +184,7 @@ final class Service {
 
     private func execute(_ body: [String: Any]) -> HTTPResponse {
         guard Permissions.accessibilityGranted() else {
-            return Service.failure(403, "accessibility_denied", "macOS has not granted Stelby Computer Use permission to send input. Check Accessibility for the helper in System Settings.")
+            return Service.failure(403, "accessibility_denied", "macOS has not granted abei Computer Use permission to send input. Check Accessibility for the helper in System Settings.")
         }
         do {
             try Input.perform(body)

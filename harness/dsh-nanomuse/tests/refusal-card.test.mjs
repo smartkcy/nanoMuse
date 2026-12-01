@@ -170,7 +170,7 @@ test('relay 0.22: the allowance paused by the operator — the same card, saying
   assert.match(pausedZh, /暂时停发了免费额度，不是用完了/)
   assert.doesNotMatch(pausedZh, /免费额度已用完。/)
 
-  const service = render('en', nodeFor(503, { message: 'nanoMuse Cloud is paused by its operator for now; your sign-in and your data are kept. Try again later.', code: 'service_paused', paused: true }, 'SERVER'))
+  const service = render('en', nodeFor(503, { message: 'Official model source is paused by its operator for now; your sign-in and your data are kept. Try again later.', code: 'service_paused', paused: true }, 'SERVER'))
   assert.match(service, /data-kind="service_paused"/)
   assert.match(service, /nanoMuse Cloud is paused by its operator for now; your sign-in and your data are kept\./)
   assert.match(service, />Try again</)
@@ -195,8 +195,8 @@ test('another provider’s failure (an own key): a plain sentence by the harness
   assert.match(quiet, />再试一次</)
   // *Use nanoMuse Cloud this time* (0.1.41) needs a signed-in account: the live state here says signed out, so no button; the strings exist in both dictionaries
   assert.doesNotMatch(auth, /nm-rf-cloud-once/)
-  assert.equal(bundle.en.rfUseCloudOnce, 'Use nanoMuse Cloud this time')
-  assert.equal(bundle.zh.rfUseCloudOnce, '这次改用 nanoMuse Cloud')
+  assert.equal(bundle.en.rfUseCloudOnce, 'Use Official model source this time')
+  assert.equal(bundle.zh.rfUseCloudOnce, '这次改用 官方模型源')
 })
 
 test('every key the card reads exists in both dictionaries', () => {

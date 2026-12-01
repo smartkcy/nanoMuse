@@ -318,8 +318,8 @@ jobs:
           with sync_playwright() as playwright:
               browser = playwright.chromium.launch(timeout=15000)
               page = browser.new_page()
-              page.set_content("<title>Stelby browser check</title><p>ready</p>")
-              assert page.title() == "Stelby browser check"
+              page.set_content("<title>abei browser check</title><p>ready</p>")
+              assert page.title() == "abei browser check"
               assert page.locator("p").inner_text() == "ready"
               browser.close()
           PY

@@ -2,7 +2,7 @@
   "name": "nanomuse-web",
   "private": true,
   "version": "1.0.10",
-  "description": "Stelby mobile-first web app (chat, goals, ideas, memory, approvals)",
+  "description": "abei mobile-first web app (chat, goals, ideas, memory, approvals)",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "engines": {

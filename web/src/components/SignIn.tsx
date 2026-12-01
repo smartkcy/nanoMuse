@@ -1,12 +1,12 @@
-import { KeyRound, Loader2, MessageSquareText } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { KeyRound,Loader2,MessageSquareText } from "lucide-react";
+import { useEffect,useId,useState } from "react";
 import { api } from "../api";
 import { useT } from "../i18n";
 import { isMainland } from "../region";
 import { cx } from "../util";
+import { useCloudConfig } from "./CloudConfig";
 import { markFirstSignIn } from "./FirstSignInSteps";
-import { inputCls, primaryBtn, secondaryBtn } from "./Form";
-import { useCloudConfig } from "./StarNudge";
+import { inputCls,primaryBtn,secondaryBtn } from "./Form";
 
 /**
  * Signing in to nanoMuse Cloud: a code sent to a mainland phone number (SMS) or an e-mail

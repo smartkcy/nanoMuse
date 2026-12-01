@@ -10,7 +10,7 @@ function setup(overrides = {}) {
   const logs = [];
   const options = {
     platform: "win32", env: { TEMP: "D:\\Temp", TMP: "D:\\Temp", KEEP: "yes" },
-    inheritedRoot: "D:\\Temp", fallbackRoots: ["C:\\Users\\test\\AppData\\Local\\Stelby\\sandbox-temp"],
+    inheritedRoot: "D:\\Temp", fallbackRoots: ["C:\\Users\\test\\AppData\\Local\\abei\\sandbox-temp"],
     probe: async (...args) => { calls.push(args); return { ok: true }; },
     log: (line) => logs.push(line), ...overrides,
   };

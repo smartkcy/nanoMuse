@@ -71,7 +71,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(
   join(out, "package.json"),
-  `${JSON.stringify({ name: "nanomuse-desktop-dsh", private: true, description: "DeepSeek Harness and the Stelby bundle, as Stelby Desktop carries them" }, null, 2)}\n`,
+  `${JSON.stringify({ name: "nanomuse-desktop-dsh", private: true, description: "DeepSeek Harness and the abei bundle, as abei Desktop carries them" }, null, 2)}\n`,
 );
 // No install scripts, whatever the npm version's policy (npm 11 blocks them by default,
 // npm 10 runs them): the harness's dependencies carry prebuilt binaries and their scripts

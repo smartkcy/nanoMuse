@@ -86,7 +86,7 @@ export const PROVIDER_ID = 'nanomuse'
 /** The profile row the Models page edits too. */
 export const LLM_ROW = 'llm-pi-ai'
 /** The `409 chat_on_cloud` body's sentence (the web client shows its own words for the code). */
-export const CHAT_ON_CLOUD_MESSAGE = 'Add a provider of your own first; with nanoMuse Cloud off, nothing else could answer.'
+export const CHAT_ON_CLOUD_MESSAGE = 'Add a provider of your own first; with Official model source off, nothing else could answer.'
 /** dsh-base's stock chat default (its `agent-default-model` row): what `adoptOwnDefault` and `adoptDefaultModel` read as "nothing chosen yet". */
 export const STOCK_DEFAULT_MODEL = { provider: 'deepseek-official', model: 'deepseek-flash' } as const
 /**
@@ -137,7 +137,7 @@ export interface Config {
 }
 
 export const Config: z<Config> = z.object({
-  baseURL: z.string().default('https://cloud.nanomuse.cn').description('The nanoMuse Cloud relay.'),
+  baseURL: z.string().default('https://cloud.nanomuse.cn').description('The Official model source relay.'),
   deviceName: z.string().default('').description('This device in the account\'s device list; empty means the host name.'),
   statePath: z.string().default('').description('Account snapshot file; empty means $DSH_HOME/nanomuse/cloud.json.'),
 })
@@ -937,7 +937,7 @@ export default class NanomuseCloud extends Service {
     this.phoneApprovals = new PhoneApprovals(
       this.hub,
       () => ({ id: this.hub.deviceId ?? this.state.deviceId ?? '', name: this.deviceName() }),
-      (text) => this.ctx.logger.info('nanomuse cloud: %s', text),
+      (text) => this.ctx.logger.info('Official model source: %s', text),
     )
     this.coding = new CodingService({
       storePath: join(this.dir(), 'coding', 'runs.json'),
@@ -963,15 +963,15 @@ export default class NanomuseCloud extends Service {
         await this.writeState()
       }
     } catch (error: unknown) {
-      this.ctx.logger.warn('nanomuse cloud: no loopback door to the relay (%s); calls go direct, without their provenance', message(error))
+      this.ctx.logger.warn('Official model source: no loopback door to the relay (%s); calls go direct, without their provenance', message(error))
     }
-    this.ctx.effect(() => () => void this.relayDoor.close(), 'nanomuse cloud: relay door')
+    this.ctx.effect(() => () => void this.relayDoor.close(), 'Official model source: relay door')
     // A row that points elsewhere (the door got another port, or 1.0.7 wrote it with the relay's
     // address) is rewritten — but not waited for: a settings write goes through the loader, which
     // is still bringing the plugins up while this runs, so waiting here held the host before it
     // announced its address (#701). The write lands as soon as the loader is through.
     this.doorPointed = this.repointProvider().catch((error: unknown) => {
-      this.ctx.logger.warn('nanomuse cloud: could not point the provider row at the relay door: %s', message(error))
+      this.ctx.logger.warn('Official model source: could not point the provider row at the relay door: %s', message(error))
     })
     this.provenance.hands((sessionId) => this.handsOf(sessionId))
     this.catalogue = await loadCatalogue()
@@ -983,14 +983,14 @@ export default class NanomuseCloud extends Service {
         this.ctx.on('settings/document-updated', (ns) => {
           if (String(ns) === LLM_ROW && this.reconcileOwnRows(true)) this.broadcast()
         }),
-      'nanomuse cloud: own-key catalog edits',
+      'Official model source: own-key catalog edits',
     )
     this.ctx.effect(
       () =>
         this.ctx.on('llm/adapters-updated', () => {
           if (this.reconcileOwnRows()) this.broadcast()
         }),
-      'nanomuse cloud: adapter catalog edits',
+      'Official model source: adapter catalog edits',
     )
     await this.profile.load()
     this.profile.onChange(() => this.broadcast())
@@ -1044,16 +1044,16 @@ export default class NanomuseCloud extends Service {
           void this.clearSyncedSessions([String(agent.id)]).catch((error: unknown) => this.ctx.logger.warn('nanomuse: cleared child cleanup failed: %s', message(error)))
         }
         return undefined
-      }), 'nanomuse cloud: cleared sessions stay stopped')
+      }), 'Official model source: cleared sessions stay stopped')
       ctx.effect(() => () => {
         this.sessionCtx = undefined
       })
       // The stage answers approvals too; registered before the task runner so a task from another
       // device (answered on that device) never reaches this desk.
-      ctx.effect(() => ctx.on('approval/request', (req, next) => this.approvalDesk.handle(req, next), true), 'nanomuse cloud: approvals on the stage')
+      ctx.effect(() => ctx.on('approval/request', (req, next) => this.approvalDesk.handle(req, next), true), 'Official model source: approvals on the stage')
       // a task grant whose task was deleted is listed as such, for revoking
       void this.refreshGrantTasks()
-      ctx.effect(() => ctx.on('schedule/changed' as never, (() => void this.refreshGrantTasks()) as never), 'nanomuse cloud: the tasks behind the grants')
+      ctx.effect(() => ctx.on('schedule/changed' as never, (() => void this.refreshGrantTasks()) as never), 'Official model source: the tasks behind the grants')
       const runner = new TaskRunner(ctx, {
         deviceName: () => this.deviceName(),
         home: () => homeWorkspace(ctx),
@@ -1085,7 +1085,7 @@ export default class NanomuseCloud extends Service {
         caller: from.id,
         conversation: String(args.conversation ?? ''),
       })
-      ctx.effect(() => runner.attach(), 'nanomuse cloud: tasks')
+      ctx.effect(() => runner.attach(), 'Official model source: tasks')
       ctx.effect(
         () =>
           this.hub.handle('task', async (args, call) => {
@@ -1115,26 +1115,26 @@ export default class NanomuseCloud extends Service {
             await this.permit(call.from, 'task', brief('task', args))
             return runner.task(args, call)
           }),
-        'nanomuse cloud: task',
+        'Official model source: task',
       )
       ctx.effect(() => this.hub.handle('task.status', async (args, call) => {
         const identity = owner(args, call.from)
         return (await endpoint()).status(identity, String(args.turn_id ?? ''))
-      }), 'nanomuse cloud: task status')
+      }), 'Official model source: task status')
       ctx.effect(() => this.hub.handle('stop', async (args, call) => {
         if (args.turn_id === undefined) return runner.stop(args, call)
         const identity = owner(args, call.from)
         const id = (await endpoint()).callId(identity, String(args.turn_id))
         return id ? runner.stop({ call: id }, call) : { stopped: false }
-      }), 'nanomuse cloud: stop')
-      ctx.effect(() => this.hub.handle('approve', (args, call) => this.phoneApprove(args, call) ?? runner.approve(args, call)), 'nanomuse cloud: approve')
+      }), 'Official model source: stop')
+      ctx.effect(() => this.hub.handle('approve', (args, call) => this.phoneApprove(args, call) ?? runner.approve(args, call)), 'Official model source: approve')
       ctx.effect(() => () => {
         this.tasks = undefined
-      }, 'nanomuse cloud: tasks off')
+      }, 'Official model source: tasks off')
       // The account's conversations, the same on every device (C7, C8): the person's words go up as
       // they are sent and the model's when the turn ends; the other devices' conversations are chats
       // here, their turns kept in the host's own store for the transcript and handed to the model as context.
-      const kept = new RemoteStore(join(dshHome(), 'nanomuse', 'sync-remote.json'), (error) => this.ctx.logger.warn('nanomuse cloud: remote turns not saved: %s', message(error)))
+      const kept = new RemoteStore(join(dshHome(), 'nanomuse', 'sync-remote.json'), (error) => this.ctx.logger.warn('Official model source: remote turns not saved: %s', message(error)))
       this.kept = kept
       const sync = new SyncEngine({
         relay: new SyncRelay(this.config.baseURL),
@@ -1201,32 +1201,32 @@ export default class NanomuseCloud extends Service {
             else if (event.type === 'assistant/message') sync.step(id, 'working', '')
             else if ((event as { type: string }).type === 'session/title') sync.sessionRenamed(String(session.id))
           }),
-        'nanomuse cloud: sync turns',
+        'Official model source: sync turns',
       )
-      ctx.effect(() => this.hub.onSync((cursor, from) => sync.onFrame({ cursor, from })), 'nanomuse cloud: sync frame')
-      ctx.effect(() => this.hub.onWorking((frame) => sync.onWorking(frame)), 'nanomuse cloud: working frame')
+      ctx.effect(() => this.hub.onSync((cursor, from) => sync.onFrame({ cursor, from })), 'Official model source: sync frame')
+      ctx.effect(() => this.hub.onWorking((frame) => sync.onWorking(frame)), 'Official model source: working frame')
       ctx.effect(
         () =>
           this.hub.onState(() => {
             if (this.hub.connected) sync.onFrame({})
           }),
-        'nanomuse cloud: sync on hub connect',
+        'Official model source: sync on hub connect',
       )
-      void this.startAccountSync(sync).catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: sync account not ready: %s', message(error)))
+      void this.startAccountSync(sync).catch((error: unknown) => this.ctx.logger.warn('Official model source: sync account not ready: %s', message(error)))
       ctx.effect(() => () => {
         sync.stop()
         this.sync = undefined
         this.kept = undefined
         void kept.flush()
-      }, 'nanomuse cloud: sync off')
+      }, 'Official model source: sync off')
       if (this.hub.connected) this.hub.restart()
     })
 
-    mountGuarded(this.ctx, API_PREFIX, this.handle, 'nanomuse cloud: api')
+    mountGuarded(this.ctx, API_PREFIX, this.handle, 'Official model source: api')
     // The account's other devices see what is connected here (C3): on every change and at start.
     this.ctx.inject(['nanomuseConnectors'], (ctx) => {
-      ctx.effect(() => ctx.nanomuseConnectors.onChange(() => void this.publishConnectors().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: connectors not shared: %s', message(error)))), 'nanomuse cloud: share connectors')
-      void this.publishConnectors().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: connectors not shared: %s', message(error)))
+      ctx.effect(() => ctx.nanomuseConnectors.onChange(() => void this.publishConnectors().catch((error: unknown) => this.ctx.logger.warn('Official model source: connectors not shared: %s', message(error)))), 'Official model source: share connectors')
+      void this.publishConnectors().catch((error: unknown) => this.ctx.logger.warn('Official model source: connectors not shared: %s', message(error)))
     })
     this.ctx.inject(['tools'], (ctx) => {
       ctx.on('tools/execute', async (exec, next) => {
@@ -1298,7 +1298,7 @@ export default class NanomuseCloud extends Service {
             }
           }
         }),
-      'nanomuse cloud: trajectory',
+      'Official model source: trajectory',
     )
     // The turns of every session, for the desktop shell's protected exit (src/work.ts): a chat
     // reply, a goal's automation or a task another device asked for is a turn here. While the
@@ -1320,7 +1320,7 @@ export default class NanomuseCloud extends Service {
             else if (!HARNESS_CONTEXT_KINDS.has(kind)) this.scheduledTurns.delete(id)
           }
         }),
-      'nanomuse cloud: turns for the protected exit',
+      'Official model source: turns for the protected exit',
     )
     // The relay's refusals, read on their way back (C12): a spent allowance, a request too large,
     // a retired key, a relay that did not answer — as a card in the chat, not the wire's text,
@@ -1338,10 +1338,10 @@ export default class NanomuseCloud extends Service {
         if (!cloud.cloudModels() && !(options.sessionId && cloud.cloudOnce.has(String(options.sessionId)))) {
           const own = options.purpose ? cloud.ownChatChoice() : undefined
           if (own) {
-            cloud.ctx.logger.info('nanomuse cloud: %s sent to %s/%s, Cloud models are off', options.purpose, own.provider, own.model)
+            cloud.ctx.logger.info('Official model source: %s sent to %s/%s, Cloud models are off', options.purpose, own.provider, own.model)
             return this.stream({ ...options, provider: own.provider, model: own.model })
           }
-          cloud.ctx.logger.info('nanomuse cloud: a call to %s refused, Cloud models are off%s', options.model, options.purpose ? ` (${options.purpose})` : '')
+          cloud.ctx.logger.info('Official model source: a call to %s refused, Cloud models are off%s', options.model, options.purpose ? ` (${options.purpose})` : '')
           return cloud.refuseCloudOff()
         }
         // the call's provenance, for the door to put on the request the adapter is about to send
@@ -1357,7 +1357,7 @@ export default class NanomuseCloud extends Service {
       this.updateRetry = undefined
       for (const res of this.streams) res.end()
       this.streams.clear()
-    }, 'nanomuse cloud: hub')
+    }, 'Official model source: hub')
     // A ChatGPT sign-in on file (C11): the proxy comes up for the host's lifetime, once the runtime confirms the tokens are still there.
     if (this.state.chatgpt) {
       void this.chatgpt.status().then((status) => {
@@ -1373,7 +1373,7 @@ export default class NanomuseCloud extends Service {
       this.hub.start()
       // Refresh what the account looks like, quietly; the key may have been retired elsewhere.
       void this.refresh().catch((error: unknown) => {
-        this.ctx.logger.warn('nanomuse cloud: could not refresh the account: %s', message(error))
+        this.ctx.logger.warn('Official model source: could not refresh the account: %s', message(error))
       })
     }
     // Once a day, quietly: a newer release puts a badge on Settings and a row in the ••• menu.
@@ -1456,7 +1456,7 @@ export default class NanomuseCloud extends Service {
           yield chunk
           continue
         }
-        this.ctx.logger.info('nanomuse cloud: the relay refused (%s %s): %s', seen.refusal.status, seen.refusal.code, seen.refusal.message || '—')
+        this.ctx.logger.info('Official model source: the relay refused (%s %s): %s', seen.refusal.status, seen.refusal.code, seen.refusal.message || '—')
         this.refused(seen.refusal)
         yield { ...chunk, reason: { kind: 'error', failure: { ...chunk.reason.failure, ...seen.failure } } }
       }
@@ -1505,9 +1505,9 @@ export default class NanomuseCloud extends Service {
     if (!on && this.chatChoice().provider === PROVIDER_ID && !own) throw new RelayError(409, 'chat_on_cloud', CHAT_ON_CLOUD_MESSAGE)
     const { cloudModelsOff: _off, ...rest } = this.state
     this.state = on ? rest : { ...rest, cloudModelsOff: true }
-    if (own) await this.defaultModelService()?.saveSelection(own).catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: chat slot not moved off the account: %s', message(error)))
+    if (own) await this.defaultModelService()?.saveSelection(own).catch((error: unknown) => this.ctx.logger.warn('Official model source: chat slot not moved off the account: %s', message(error)))
     await this.writeState()
-    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: hands model not written: %s', message(error)))
+    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('Official model source: hands model not written: %s', message(error)))
     this.broadcast()
   }
 
@@ -1536,9 +1536,9 @@ export default class NanomuseCloud extends Service {
   private refused(refusal: RelayRefusal): void {
     if (refusal.kind === 'exhausted' || refusal.kind === 'allowance_paused' || refusal.kind === 'daily_cap') {
       this.lastAllowanceCheck = Date.now()
-      void this.refresh().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: account not re-read after the refusal: %s', message(error)))
+      void this.refresh().catch((error: unknown) => this.ctx.logger.warn('Official model source: account not re-read after the refusal: %s', message(error)))
     } else if (refusal.kind === 'signed_out') {
-      void this.serialize(() => this.forget()).then(() => this.broadcast()).catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: sign-in not forgotten after a 401: %s', message(error)))
+      void this.serialize(() => this.forget()).then(() => this.broadcast()).catch((error: unknown) => this.ctx.logger.warn('Official model source: sign-in not forgotten after a 401: %s', message(error)))
     }
   }
 
@@ -1557,7 +1557,7 @@ export default class NanomuseCloud extends Service {
       this.state = { ...this.state, account }
       this.recordOff = false
       await this.writeState()
-    }).then(() => this.broadcast()).catch((error: unknown) => this.ctx.logger.debug('nanomuse cloud: allowance not re-read: %s', message(error)))
+    }).then(() => this.broadcast()).catch((error: unknown) => this.ctx.logger.debug('Official model source: allowance not re-read: %s', message(error)))
   }
 
   /** The 80 % heads-up, when it is due: what is left, the pool, and what an invitation adds. */
@@ -1590,7 +1590,7 @@ export default class NanomuseCloud extends Service {
     // ("schedule"), until revoked on the Permissions page.
     if (ok && approved && scope !== 'once' && row?.app && (scope !== 'schedule' || row.scheduleId)) {
       const sessionId = scope === 'always' ? undefined : row.sessionId
-      void this.grant(`computer_app:${row.app}`, sessionId, scope === 'schedule' ? row.scheduleId : undefined).catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: grant not kept: %s', message(error)))
+      void this.grant(`computer_app:${row.app}`, sessionId, scope === 'schedule' ? row.scheduleId : undefined).catch((error: unknown) => this.ctx.logger.warn('Official model source: grant not kept: %s', message(error)))
     }
     return ok
   }
@@ -1636,7 +1636,7 @@ export default class NanomuseCloud extends Service {
     if (!answer) return Promise.resolve({ ok: false })
     const ok = this.decideApproval(id, answer.allow, answer.scope)
     if (ok) this.phoneApprovals.answeredBy(id, call.from)
-    this.ctx.logger.info('nanomuse cloud: %s answered approval %s on its phone card: %s', call.from.name || call.from.id, id, answer.allow ? answer.scope : 'deny')
+    this.ctx.logger.info('Official model source: %s answered approval %s on its phone card: %s', call.from.name || call.from.id, id, answer.allow ? answer.scope : 'deny')
     return Promise.resolve({ ok })
   }
 
@@ -1855,7 +1855,7 @@ export default class NanomuseCloud extends Service {
     if (this.cloudModels()) {
       const models = this.state.models ?? []
       const pick = pickHandsModel(models)
-      for (const m of models) if (modelFor(m).includes('gui')) out.push({ provider: PROVIDER_ID, providerLabel: 'nanoMuse Cloud', id: m.id, name: m.name || m.id, ...(pick && m.id === pick.id ? { recommended: true } : {}) })
+      for (const m of models) if (modelFor(m).includes('gui')) out.push({ provider: PROVIDER_ID, providerLabel: 'Official model source', id: m.id, name: m.name || m.id, ...(pick && m.id === pick.id ? { recommended: true } : {}) })
       out.sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
     }
     for (const [id, row] of Object.entries(this.state.providers ?? {})) {
@@ -1877,7 +1877,7 @@ export default class NanomuseCloud extends Service {
     if (this.cloudModels()) {
       const models = this.state.models ?? []
       const pick = pickChatModel(models)
-      for (const m of models) if (modelFor(m).includes('chat')) out.push({ provider: PROVIDER_ID, providerLabel: 'nanoMuse Cloud', id: m.id, name: m.name || m.id, ...(pick && m.id === pick.id ? { recommended: true } : {}) })
+      for (const m of models) if (modelFor(m).includes('chat')) out.push({ provider: PROVIDER_ID, providerLabel: 'Official model source', id: m.id, name: m.name || m.id, ...(pick && m.id === pick.id ? { recommended: true } : {}) })
       out.sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
     }
     for (const [id, row] of Object.entries(this.state.providers ?? {})) {
@@ -1958,7 +1958,7 @@ export default class NanomuseCloud extends Service {
    */
   setWorkGate(open: boolean): boolean {
     this.gateClosed = !open
-    this.ctx.logger.info('nanomuse cloud: the exit gate is %s', this.gateClosed ? 'closed; new work is refused until it opens' : 'open')
+    this.ctx.logger.info('Official model source: the exit gate is %s', this.gateClosed ? 'closed; new work is refused until it opens' : 'open')
     return !this.gateClosed
   }
 
@@ -1983,7 +1983,7 @@ export default class NanomuseCloud extends Service {
     for (let round = 0; round < 5; round++) {
       const busy = this.workBusy()
       if (busy.length === 0) return []
-      if (round > 0) this.ctx.logger.warn('nanomuse cloud: work still on for the exit (round %d): %s', round, busy.map((item) => item.kind).join(', '))
+      if (round > 0) this.ctx.logger.warn('Official model source: work still on for the exit (round %d): %s', round, busy.map((item) => item.kind).join(', '))
       for (const sessionId of this.turns.sessions()) await this.abortSession(sessionId, { kind: 'user' })
     }
     return this.workBusy()
@@ -2050,7 +2050,7 @@ export default class NanomuseCloud extends Service {
 
   /** What everything configured can do between them (C11, the rule). */
   capabilities(): Capability[] {
-    const sources = [{ id: PROVIDER_ID, label: 'nanoMuse Cloud', capabilities: this.cloudCapabilities() }, ...Object.entries(this.state.providers ?? {}).map(([id, row]) => ({ id, label: row.label, capabilities: row.capabilities }))]
+    const sources = [{ id: PROVIDER_ID, label: 'Official model source', capabilities: this.cloudCapabilities() }, ...Object.entries(this.state.providers ?? {}).map(([id, row]) => ({ id, label: row.label, capabilities: row.capabilities }))]
     const set = capabilitiesOf(sources)
     return CAPABILITIES.filter((c) => set.has(c))
   }
@@ -2724,8 +2724,8 @@ export default class NanomuseCloud extends Service {
     const svc = this.defaultModelService()
     if (!svc) throw new RelayError(503, 'no_models', 'Not available yet')
     await svc.saveSelection({ provider, model: id })
-    await this.mainChatFollows(provider, id).catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: the main chat did not follow the chat model: %s', message(error)))
-    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: hands model not written: %s', message(error)))
+    await this.mainChatFollows(provider, id).catch((error: unknown) => this.ctx.logger.warn('Official model source: the main chat did not follow the chat model: %s', message(error)))
+    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('Official model source: hands model not written: %s', message(error)))
     this.broadcast()
   }
 
@@ -2773,7 +2773,7 @@ export default class NanomuseCloud extends Service {
 
   /** The chat slot as the Models page shows it: the provider's label next to the id. */
   private labelOf(provider: string): string {
-    if (provider === PROVIDER_ID) return 'nanoMuse Cloud'
+    if (provider === PROVIDER_ID) return 'Official model source'
     return this.state.providers?.[provider]?.label ?? provider
   }
 
@@ -2816,7 +2816,7 @@ export default class NanomuseCloud extends Service {
    */
   async retryOnCloud(sessionId: string): Promise<{ provider: string; model: string }> {
     const token = await this.token()
-    if (!token || !this.state.account) throw new RelayError(401, 'signed_out', 'Sign in to use nanoMuse Cloud')
+    if (!token || !this.state.account) throw new RelayError(401, 'signed_out', 'Sign in to use Official model source')
     const pick = pickChatModel(this.state.models ?? [])
     if (!pick) throw new RelayError(409, 'no_chat_model', 'The account lists no chat model')
     const ctx = this.sessionCtx
@@ -2845,7 +2845,7 @@ export default class NanomuseCloud extends Service {
     try {
       await ctx.sessionController.selectModel({ sessionId: sessionId as SessionId, provider: before.provider, model: before.model, ...(before.reasoningEffort ? { reasoningEffort: before.reasoningEffort } : {}) })
     } catch (error: unknown) {
-      this.ctx.logger.warn('nanomuse cloud: the session did not go back to %s/%s: %s', before.provider, before.model, message(error))
+      this.ctx.logger.warn('Official model source: the session did not go back to %s/%s: %s', before.provider, before.model, message(error))
     }
     if (slot) await this.defaultModelService()?.saveSelection(slot).catch(() => undefined)
   }
@@ -3075,18 +3075,18 @@ export default class NanomuseCloud extends Service {
       const previous = migrate(this.state.sync)
       this.state.sync = switched ? forAccount(previous, signIn.account.id) : { ...previous, accountId: signIn.account.id }
       if (switched) {
-        const kept = this.kept ?? new RemoteStore(join(dshHome(), 'nanomuse', 'sync-remote.json'), (error) => this.ctx.logger.warn('nanomuse cloud: remote turns not saved: %s', message(error)))
+        const kept = this.kept ?? new RemoteStore(join(dshHome(), 'nanomuse', 'sync-remote.json'), (error) => this.ctx.logger.warn('Official model source: remote turns not saved: %s', message(error)))
         kept.clear()
         await kept.flush()
         this.logCache.clear()
       }
     }
     await this.finishAccountChange()
-    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: hands model not written: %s', message(error)))
+    await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('Official model source: hands model not written: %s', message(error)))
     this.lastSharedConnectors = ''
     void this.publishConnectors().catch(() => undefined)
     this.signedInCache = true
-    this.ctx.logger.info('nanomuse cloud: signed in as %s (%s)', signIn.account.hint, signIn.account.channel)
+    this.ctx.logger.info('Official model source: signed in as %s (%s)', signIn.account.hint, signIn.account.channel)
     if (switched) this.notices = []
     this.hub.start()
     if (this.sync) await this.startAccountSync(this.sync)
@@ -3111,7 +3111,7 @@ export default class NanomuseCloud extends Service {
     return this.serialize(async () => {
       const token = await this.token()
       const current = this.profile.current()
-      const name = (patch.name ?? current.name).trim().slice(0, 60) || current.name || 'Stelby'
+      const name = (patch.name ?? current.name).trim().slice(0, 60) || current.name || 'abei'
       const avatar = patch.avatar ?? current.avatar
       const write: ProfileWrite = {
         name,
@@ -3146,7 +3146,7 @@ export default class NanomuseCloud extends Service {
     if (!this.cloudModels()) return []
     const models = (this.state.models ?? []).filter((m) => m.kind === 'image' && relayMediaEnabled(this.relay.origin, m))
     const pick = this.imageModel()
-    return models.map((m) => ({ provider: PROVIDER_ID, providerLabel: 'nanoMuse Cloud', id: m.id, name: m.name || m.id, ...(m.id === pick ? { recommended: true } : {}) })).sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
+    return models.map((m) => ({ provider: PROVIDER_ID, providerLabel: 'Official model source', id: m.id, name: m.name || m.id, ...(m.id === pick ? { recommended: true } : {}) })).sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
   }
 
   /** The image models the pictures may be drawn with: the account's, then each own row's (0.1.41). */
@@ -3172,7 +3172,7 @@ export default class NanomuseCloud extends Service {
     const cloud = async (model = this.imageModel()): Promise<ImageEndpoint | undefined> => {
       const token = (opts.cloud ? this.signedInCache && this.state.account : this.cloudModels()) ? await this.token() : undefined
       if (!token || !model) return undefined
-      return { shape: 'cloud', baseURL: this.relay.openaiBase, apiKey: token, model, label: 'nanoMuse Cloud', instanceId: PROVIDER_ID }
+      return { shape: 'cloud', baseURL: this.relay.openaiBase, apiKey: token, model, label: 'Official model source', instanceId: PROVIDER_ID }
     }
     if (opts.cloud) return cloud()
     const media = this.state.media ?? {}
@@ -3252,7 +3252,7 @@ export default class NanomuseCloud extends Service {
     if (this.cloudModels()) {
       const cloud = this.cloudVideoModels()
       const pick = (cloud.find((m) => m.recommended) ?? cloud[0])?.id
-      for (const m of cloud) out.push({ provider: PROVIDER_ID, providerLabel: 'nanoMuse Cloud', id: m.id, name: m.name || m.id, ...(m.id === pick ? { recommended: true } : {}) })
+      for (const m of cloud) out.push({ provider: PROVIDER_ID, providerLabel: 'Official model source', id: m.id, name: m.name || m.id, ...(m.id === pick ? { recommended: true } : {}) })
       out.sort((a, b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
     }
     for (const own of await this.dashScopeProviders()) {
@@ -3292,7 +3292,7 @@ export default class NanomuseCloud extends Service {
     const token = await this.token()
     if (!token) throw new RelayError(401, 'signed_out', 'Sign in to draw a face')
     const estimate = await this.relay.estimate(token, STUDIO_PICTURES, clips)
-    return { ...estimate, source: 'cloud', label: 'nanoMuse Cloud' }
+    return { ...estimate, source: 'cloud', label: 'Official model source' }
   }
 
   // ---- Settings → Media: the video model and the face's clips (desk-b) -------------------
@@ -3393,7 +3393,7 @@ export default class NanomuseCloud extends Service {
     const cloud = (wanted?: string): VideoEndpoint | undefined => {
       if (!token || !cloudModels.length) return undefined
       const model = wanted && cloudModels.some((m) => m.id === wanted) ? wanted : (cloudModels.find((m) => m.recommended) ?? cloudModels[0])?.id
-      return model ? { host: this.relay.origin, apiKey: token, model, label: 'nanoMuse Cloud', instanceId: PROVIDER_ID } : undefined
+      return model ? { host: this.relay.origin, apiKey: token, model, label: 'Official model source', instanceId: PROVIDER_ID } : undefined
     }
     if (opts.cloud) return cloud(media.videoProvider === PROVIDER_ID ? media.videoModel : undefined)
     const rows = await this.dashScopeProviders()
@@ -3607,7 +3607,7 @@ export default class NanomuseCloud extends Service {
       }
       const current = this.profile.current()
       const write: ProfileWrite = {
-        name: current.name || 'Stelby',
+        name: current.name || 'abei',
         avatar: 'face',
         emoji: '',
         color: current.color,
@@ -3638,7 +3638,7 @@ export default class NanomuseCloud extends Service {
         this.state = { ...this.state, account, models }
         this.recordOff = false
         await this.writeState()
-        await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('nanomuse cloud: hands model not written: %s', message(error)))
+        await this.writeHands().catch((error: unknown) => this.ctx.logger.warn('Official model source: hands model not written: %s', message(error)))
         await this.profile.pull(token).catch((error: unknown) => this.ctx.logger.warn('nanomuse: profile pull failed: %s', message(error)))
         if (!this.hub.connected) this.hub.start()
       } catch (error: unknown) {
@@ -3692,7 +3692,7 @@ export default class NanomuseCloud extends Service {
         try {
           await this.relay.signOut(token)
         } catch (error: unknown) {
-          this.ctx.logger.warn('nanomuse cloud: the relay did not take the sign-out: %s', message(error))
+          this.ctx.logger.warn('Official model source: the relay did not take the sign-out: %s', message(error))
         }
       }
       await this.forget()
@@ -3860,9 +3860,9 @@ export default class NanomuseCloud extends Service {
       if (current.provider !== 'deepseek-official' && current.provider !== 'deepseek-account') return
       if (await this.otherProviderReady()) return
       await svc.saveSelection({ provider: PROVIDER_ID, model: pick.id })
-      this.ctx.logger.info('nanomuse cloud: new sessions answer through %s/%s', PROVIDER_ID, pick.id)
+      this.ctx.logger.info('Official model source: new sessions answer through %s/%s', PROVIDER_ID, pick.id)
     } catch (error: unknown) {
-      this.ctx.logger.warn('nanomuse cloud: could not make the account model the default: %s', message(error))
+      this.ctx.logger.warn('Official model source: could not make the account model the default: %s', message(error))
     }
   }
 
@@ -3873,7 +3873,7 @@ export default class NanomuseCloud extends Service {
       await this.ctx.settings.mutate(LLM_ROW, [{ op: 'unset', path: ['providers', PROVIDER_ID] }])
     } catch (error: unknown) {
       // The row may never have had the provider (a sign-in that failed half-way).
-      this.ctx.logger.debug('nanomuse cloud: provider row not removed: %s', message(error))
+      this.ctx.logger.debug('Official model source: provider row not removed: %s', message(error))
     }
     // the sync state stays (C10): it remembers which account the mapped sessions belong to, so a
     // different account signing in next is known and the last account's chats are hidden, not pushed
@@ -4802,7 +4802,7 @@ export default class NanomuseCloud extends Service {
       if (req.method === 'POST' && route === '/retry-cloud') {
         const body = await json(req)
         const sessionId = String(body.sessionId ?? '')
-        if (!sessionId) return send(res, 400, { error: { code: 'bad_request', message: 'sessionId is the chat to send through nanoMuse Cloud' } })
+        if (!sessionId) return send(res, 400, { error: { code: 'bad_request', message: 'sessionId is the chat to send through Official model source' } })
         return send(res, 200, await this.retryOnCloud(sessionId))
       }
       // Own keys and the ChatGPT sign-in (C11): the catalogue and the rows, a key saved or removed, the pickers' options.
@@ -4940,10 +4940,10 @@ export default class NanomuseCloud extends Service {
       // browser half puts into words, instead of `fetch failed` shown as it came
       const transport = transportFailure(error)
       if (transport) {
-        this.ctx.logger.warn('nanomuse cloud: %s %s: %s (%s)', req.method, route, transport, message(error))
+        this.ctx.logger.warn('Official model source: %s %s: %s (%s)', req.method, route, transport, message(error))
         return send(res, transport === 'timeout' ? 504 : 503, { error: { code: transport, message: message(error) } })
       }
-      this.ctx.logger.warn('nanomuse cloud: %s %s failed: %s', req.method, route, message(error))
+      this.ctx.logger.warn('Official model source: %s %s failed: %s', req.method, route, message(error))
       return send(res, 500, { error: { code: 'internal', message: message(error) } })
     }
   }
@@ -4958,7 +4958,7 @@ export default class NanomuseCloud extends Service {
 export function providerRowFor(openaiBase: string, models: RelayModel[], deviceId = ''): Record<string, unknown> {
   const chat = models.filter((m) => modelFor(m).includes('chat'))
   return {
-    displayName: 'nanoMuse Cloud',
+    displayName: 'Official model source',
     api: 'openai-completions',
     baseURL: openaiBase,
     apiKeyEnv: TOKEN_REF,

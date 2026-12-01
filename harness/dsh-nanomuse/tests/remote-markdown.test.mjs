@@ -111,7 +111,7 @@ test('phone replies render Markdown in synced and device-bound chats, while a ty
   const { synced, bound, source, literalPrompt, cleanedUp, local, localLabel, notification } = JSON.parse(decodeURIComponent(captured[1]))
   assert.equal(local, 'Would you like help with <b>the museum</b>?')
   assert.equal(localLabel, 'chatCheckIn')
-  assert.deepEqual(notification, { title: 'Stelby', body: 'chatCheckIn' }, 'desktop alerts never contain the private commitment')
+  assert.deepEqual(notification, { title: 'abei', body: 'chatCheckIn' }, 'desktop alerts never contain the private commitment')
   assert.equal(source, '来自 测试手机')
   assert.equal(literalPrompt, true)
   const formatted = ['研究领域', '统计学', '优化', '## literal', true, false]

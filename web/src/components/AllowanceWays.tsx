@@ -1,15 +1,14 @@
-import { ChevronDown, ChevronUp, Copy, ExternalLink, KeyRound, LogIn, Share2, Sparkles, Star, Users, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Copy, ExternalLink, KeyRound, LogIn, Share2, Sparkles, Users, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
 import { getLocale, useT } from "../i18n";
-import { useStore } from "../store";
 import { coversLine, OWN_KEY_DOCS_URL, plans, presetFor, providerName, providersFor, regionOf } from "../providers";
 import { ownKeyLine, ownKeyWay } from "../region";
+import { useStore } from "../store";
 import type { Guidance } from "../types";
 import { cx } from "../util";
 import { ChatGptSignIn } from "./ChatGptSignIn";
 import { primaryBtn, secondaryBtn } from "./Form";
-import { markStarred, openStar, starText, useCloudConfig, useStarAsk, useStarSentence } from "./StarNudge";
 
 /**
  * What the relay says beside a `429 allowance_exhausted` (and what `/v1/me.spend` carries):
@@ -108,7 +107,7 @@ export function AllowanceWays({
     }
   };
   const share = async () => {
-    const text = t("Try Stelby with me, a fully open-source personal agent, free to use. Sign up with my link: {link}", { link });
+    const text = t("Try abei with me, a fully open-source personal agent, free to use. Sign up with my link: {link}", { link });
     const nav = navigator as Navigator & { share?: (data: { text: string }) => Promise<void> };
     if (nav.share) {
       try {
@@ -120,10 +119,7 @@ export function AllowanceWays({
     }
     await copy(text);
   };
-  const cfg = useCloudConfig();
   // the ask for a star among the ways on — when the policy allows it (contract C1)
-  const [starAsk, setStarAsk] = useStarAsk("exhausted", exhausted);
-  const starLine = useStarSentence(starText(t, "exhausted"));
   const lead = exhausted
     ? t("The free allowance is used up.")
     : t("Nearly used up: ¥{left} of ¥{grant} left.", { left: (info.left ?? 0).toFixed(2), grant: (info.grant ?? 0).toFixed(0) });
@@ -206,23 +202,7 @@ export function AllowanceWays({
         )}
       </Way>
 
-      {exhausted && starAsk && (
-        <Way icon={<Star size={16} />} tone="bg-amber-400/15 text-amber-600 dark:text-amber-300" title={starLine}>
-          <button type="button" onClick={() => openStar(cfg.repo_url)} className={cx(secondaryBtn, "inline-flex items-center gap-1.5")}>
-            <Star size={14} /> {t("Star on GitHub")}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              markStarred();
-              setStarAsk(false);
-            }}
-            className={cx(secondaryBtn, "inline-flex items-center gap-1.5")}
-          >
-            {t("I already starred")}
-          </button>
-        </Way>
-      )}
+
     </div>
   );
 }

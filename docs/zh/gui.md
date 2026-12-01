@@ -2,7 +2,7 @@
 
 > **旧版 Python 实现的设计记录**。当前 Android App 的「手」位于 `io.github.nanomuse.hands`，从 0.1.12 起沿用本文的工具选择顺序、带「停止」按钮的胶囊和审批机制，但智能体直接在手机上执行，见 [android.md](android.md)。下文旧方案提到的小熊猫，在当前胶囊中已替换为智能体自己的形象，默认为龙。
 
-Muse 在西方主要通过 API（供程序调用的接口）接入服务。中国用户常用的 12306、微信、支付宝、美团等 App，大多没有可供个人智能体调用的接口。因此 Stelby 还提供屏幕操作工具，称为「手」：打开「手机」开关后，智能体可以查看屏幕，在 App 中点击、输入和滑动。这些仍由同一个智能体发起，也经过同一个哨兵（Sentinel）检查；每步 GUI（图形界面）操作都作为工具调用处理。
+Muse 在西方主要通过 API（供程序调用的接口）接入服务。中国用户常用的 12306、微信、支付宝、美团等 App，大多没有可供个人智能体调用的接口。因此 阿备 还提供屏幕操作工具，称为「手」：打开「手机」开关后，智能体可以查看屏幕，在 App 中点击、输入和滑动。这些仍由同一个智能体发起，也经过同一个哨兵（Sentinel）检查；每步 GUI（图形界面）操作都作为工具调用处理。
 
 设计遵循以下原则：
 
@@ -72,12 +72,12 @@ key 与其他凭据一样放入保险库，可运行 `nanomuse vault set GUI_API
 
 ## 连接手机 {#connecting-a-phone}
 
-智能体不必与手机运行在同一设备。手机可以通过 App 使用的 WebSocket 连接 Stelby 服务器。WebSocket 是保持连接、双向收发消息的协议；设备先声明自身信息，再响应截图和操作请求。目前有以下两种实现：
+智能体不必与手机运行在同一设备。手机可以通过 App 使用的 WebSocket 连接 阿备 服务器。WebSocket 是保持连接、双向收发消息的协议；设备先声明自身信息，再响应截图和操作请求。目前有以下两种实现：
 
-- **MobileGym**。位于 [mobilegym.dev](https://mobilegym.dev/) 的模拟手机，将微信、支付宝、铁路12306、地图、小红书等模拟为浏览器中的 React App。`demo/mobilegym/` 模块的设置页提供「允许 Stelby 操作这台手机」。展示站使用这个环境，不操作真实账号或服务。
-- **Android**。Stelby App 通过自己的无障碍服务执行真实操作。`takeScreenshot()` 截图，`dispatchGesture()` 发送手势，无障碍树提供元素列表，`performGlobalAction` 执行返回、主屏和最近任务，`open_app` 使用 App 可启动列表。协议与模拟器相同。需要 Android 11 或更新版本，因为无障碍服务从该版本起支持截图，并需要启用服务：
+- **MobileGym**。位于 [mobilegym.dev](https://mobilegym.dev/) 的模拟手机，将微信、支付宝、铁路12306、地图、小红书等模拟为浏览器中的 React App。`demo/mobilegym/` 模块的设置页提供「允许 阿备 操作这台手机」。展示站使用这个环境，不操作真实账号或服务。
+- **Android**。阿备 App 通过自己的无障碍服务执行真实操作。`takeScreenshot()` 截图，`dispatchGesture()` 发送手势，无障碍树提供元素列表，`performGlobalAction` 执行返回、主屏和最近任务，`open_app` 使用 App 可启动列表。协议与模拟器相同。需要 Android 11 或更新版本，因为无障碍服务从该版本起支持截图，并需要启用服务：
 
-  1. 进入连接 → 手机 → 这台手机 → 打开无障碍设置，在「已下载的应用」中找到「Stelby」并开启。Android 会说明查看屏幕、执行手势等能力，并要求确认。
+  1. 进入连接 → 手机 → 这台手机 → 打开无障碍设置，在「已下载的应用」中找到「阿备」并开启。Android 会说明查看屏幕、执行手势等能力，并要求确认。
   2. Android 13 及更新版本中，从应用商店以外安装的 App 可能显示灰色「受限设置」。点击同卡片的「应用设置」，打开系统 App 页面，选择 ⋮ →「允许受限设置」，再执行第 1 步。
   3. 更新、厂商电池清理或某些手机重启后，Android 可能自动关闭无障碍服务。「手机」卡片实时显示「就绪」或「还没有」，手机无响应时先检查这里。服务启停会立即通知服务器，因此连接 → 手机能及时反映状态。
 
@@ -107,7 +107,7 @@ SAFE、MODERATE、SENSITIVE 分别是安全、中等和敏感风险。屏幕仍�
 
 完成时返回 `done` 和模型 `answer`，从屏幕读出的文字放在答案中。模型调用 `ask_user` 或哨兵需要决定时返回 `ask`，由主智能体询问用户后继续；两次拒绝后返回 `blocked`；用户点「停止」后返回 `stopped`。调用 `terminate(failure)`、达到 `max_steps` 或手机不再响应时以 `failed` 结束。相同动作连续三次会在历史中加提示，要求模型调整做法。没有设置上限时不限制总步数，但连续六步未改变屏幕，例如未知函数、设备拒绝或重复无效动作，会以 `failed` 结束，避免无人值守时不断消耗无效调用。
 
-支持胶囊的设备还会收到任务开始、结束和需要用户的通知。开始时显示目标，结束时收起；`ask`、`blocked` 会变成带问题和「打开」按钮的卡片，方便你正在查看微信等 App 时直接返回 Stelby。
+支持胶囊的设备还会收到任务开始、结束和需要用户的通知。开始时显示目标，结束时收起；`ask`、`blocked` 会变成带问题和「打开」按钮的卡片，方便你正在查看微信等 App 时直接返回 阿备。
 
 操作器提示词规定：不输入密码、PIN、卡号或验证码，先调用 `ask_user`；不确认未经明确要求的付款或转账；只执行任务要求。请求只是查询时，读完就调用 `answer`，不继续点击。
 
@@ -230,15 +230,15 @@ MobileGym 的 `demo/mobilegym/apps/nanoMuse/gui.ts` 可作为参考。它用 `mo
 
 ### 胶囊 {#the-capsule}
 
-胶囊是屏幕顶部的小型任务状态条。Android 和 MobileGym 都显示它，浮在被操作 App 上方，包含形象、当前步骤，例如 *Muse · 点击「查询车票」*，以及「停止」。`task begin` 时出现，随步骤更新，`task end` 时短暂显示勾号后收起，手机返回 Stelby 查看任务报告。Android 将自身带回前台，MobileGym 恢复 Stelby 模拟 App。胶囊不进入截图。
+胶囊是屏幕顶部的小型任务状态条。Android 和 MobileGym 都显示它，浮在被操作 App 上方，包含形象、当前步骤，例如 *Muse · 点击「查询车票」*，以及「停止」。`task begin` 时出现，随步骤更新，`task end` 时短暂显示勾号后收起，手机返回 阿备 查看任务报告。Android 将自身带回前台，MobileGym 恢复 阿备 模拟 App。胶囊不进入截图。
 
-点击「停止」即可中止，无需长按或展开菜单。当前动作以 `nanomuse:stop` 失败，胶囊显示「已停止」并隐藏，返回 Stelby，智能体询问后续安排。任务需要用户处理，即 `ask`、`blocked` 时，胶囊展开为问题卡片，并提供「打开」返回 Stelby，显示一分钟后收起。
+点击「停止」即可中止，无需长按或展开菜单。当前动作以 `nanomuse:stop` 失败，胶囊显示「已停止」并隐藏，返回 阿备，智能体询问后续安排。任务需要用户处理，即 `ask`、`blocked` 时，胶囊展开为问题卡片，并提供「打开」返回 阿备，显示一分钟后收起。
 
 Android 后台独立屏幕采用另一种显示方式，因为被操作的 App 不在主屏上。后台模式不显示顶部胶囊，任务开始后会在右下角自动打开安全的只读屏幕小窗。用户可以拖动小窗，松手后吸附到任一角落。停止、暂停和切到手机接手仍在小窗中。画面约每秒刷新一次；新截图延迟时继续显示上一张安全画面，不插入等待提示。遇到受保护页面、敏感输入、手机锁定或权限失效时仍会清空画面。发起任务的聊天只接收本机生成的安全状态，包括阶段、步骤号、动作类型和 App 名称，不包含模型思考、屏幕文字、目标标签或输入内容。聊天中的停止会先核对任务所属对话，再通知原生工作线程。
 
 ### 桌面上的同类提示 {#the-same-on-the-desktop}
 
-桌面版沿用相同操作提示，并按鼠标指针调整，见 [desktop-muse.md](desktop-muse.md#computer-use)。显示器边缘的光晕用蓝色表示工作、琥珀色表示等待；目标位置显示圆环、旋转青色弧、精确圆点和动作名称；拖动显示带箭头的虚线路径。Stelby 窗口不在前台时，屏幕顶部胶囊显示形象、「第 N 步」、步骤说明、「我来接手」和「停止」。光效不流动或扫过，而以 2.4 s 变亮、2.4 s 变暗的节奏变化；开启「减弱动态效果」后保持静止。
+桌面版沿用相同操作提示，并按鼠标指针调整，见 [desktop-muse.md](desktop-muse.md#computer-use)。显示器边缘的光晕用蓝色表示工作、琥珀色表示等待；目标位置显示圆环、旋转青色弧、精确圆点和动作名称；拖动显示带箭头的虚线路径。阿备 窗口不在前台时，屏幕顶部胶囊显示形象、「第 N 步」、步骤说明、「我来接手」和「停止」。光效不流动或扫过，而以 2.4 s 变亮、2.4 s 变暗的节奏变化；开启「减弱动态效果」后保持静止。
 
 **轨迹回看**。桌面聊天在本次运行最后一次操作工具调用下，显示各步截图、操作标记和操作前的智能体文字。点击用标记、拖动用箭头、滚动用 V 形符号，输入文字或组合键显示在标签胶囊中。你可以切换上一步、下一步，使用方向键，或点击「放大查看」「复制这一步」。
 
@@ -260,17 +260,17 @@ Android 后台独立屏幕采用另一种显示方式，因为被操作的 App �
 | `pyautogui` | `pyautogui.size()` | macOS 为点，其他平台为物理像素；Mac 桌面版不使用此后端 |
 | `xdotool` | `xdotool getdisplaygeometry` | X11 根窗口像素 |
 
-macOS 桌面版始终由操作器执行截图和输入，失败时直接返回原因，不尝试其他截图程序。缺少录屏权限时会提示在系统设置 → 隐私与安全性 → 录屏中启用 Stelby Desktop，再退出重开；拒绝授权或全黑截图会返回 `403`。不回退至 `mss`、`screencapture`、`pyautogui`，是因为权限绑定 App 包，回退会使 TCC（macOS 隐私权限管理机制）为另一个未出现在设置中的进程请求授权，还可能把黑图当作正常屏幕传给模型。Linux、Windows 和不经桌面 App 启动的运行时仍保留 Python 回退，见 [desktop.md](desktop.md#macos-permissions)。
+macOS 桌面版始终由操作器执行截图和输入，失败时直接返回原因，不尝试其他截图程序。缺少录屏权限时会提示在系统设置 → 隐私与安全性 → 录屏中启用 阿备 Desktop，再退出重开；拒绝授权或全黑截图会返回 `403`。不回退至 `mss`、`screencapture`、`pyautogui`，是因为权限绑定 App 包，回退会使 TCC（macOS 隐私权限管理机制）为另一个未出现在设置中的进程请求授权，还可能把黑图当作正常屏幕传给模型。Linux、Windows 和不经桌面 App 启动的运行时仍保留 Python 回退，见 [desktop.md](desktop.md#macos-permissions)。
 
-从 0.1.38 起，Mac 操作器把截图和输入交给桌面包中的 Swift 辅助 App **Stelby Computer Use**，由它自己持有录屏和辅助功能授权。macOS 14 及更新版使用 ScreenCaptureKit 的 `SCScreenshotManager` 截主屏，12、13 使用 `CGDisplayCreateImage`；鼠标键盘使用 `CGEvent`，可直接输入任意文字系统的字符。
+从 0.1.38 起，Mac 操作器把截图和输入交给桌面包中的 Swift 辅助 App **阿备 Computer Use**，由它自己持有录屏和辅助功能授权。macOS 14 及更新版使用 ScreenCaptureKit 的 `SCScreenshotManager` 截主屏，12、13 使用 `CGDisplayCreateImage`；鼠标键盘使用 `CGEvent`，可直接输入任意文字系统的字符。
 
-macOS 将权限归给 LaunchServices 启动的进程。辅助 App 通过 `open` 启动，因此在录屏、辅助功能设置中有独立条目，应打开「Stelby Computer Use」。录屏授权需重启该辅助进程才生效，桌面 App 会自动处理。操作器路由、点坐标和缺权限时的 `403` 不变，提示中的程序名称改为辅助 App。
+macOS 将权限归给 LaunchServices 启动的进程。辅助 App 通过 `open` 启动，因此在录屏、辅助功能设置中有独立条目，应打开「阿备 Computer Use」。录屏授权需重启该辅助进程才生效，桌面 App 会自动处理。操作器路由、点坐标和缺权限时的 `403` 不变，提示中的程序名称改为辅助 App。
 
-辅助程序截图失败时，例如 ScreenCaptureKit 拒绝、没有图像、进程退出或未启动，操作器不会改用 `desktopCapturer`。`/screenshot` 返回辅助程序原因，例如 `no screenshot: Stelby Computer Use could not take the picture: ScreenCaptureKit userDeclined (-3801): …` 或 `… did not start (…)`。日志写入 `helper screenshot failed (…) — not falling back to desktopCapturer`，`computer_screen` 将说明显示到聊天。只有未打包辅助 App 的构建继续使用 `desktopCapturer` 和 nut.js，见 [desktop.md](desktop.md#macos-permissions)。
+辅助程序截图失败时，例如 ScreenCaptureKit 拒绝、没有图像、进程退出或未启动，操作器不会改用 `desktopCapturer`。`/screenshot` 返回辅助程序原因，例如 `no screenshot: 阿备 Computer Use could not take the picture: ScreenCaptureKit userDeclined (-3801): …` 或 `… did not start (…)`。日志写入 `helper screenshot failed (…) — not falling back to desktopCapturer`，`computer_screen` 将说明显示到聊天。只有未打包辅助 App 的构建继续使用 `desktopCapturer` 和 nut.js，见 [desktop.md](desktop.md#macos-permissions)。
 
 **macOS 窗口模式**也使用同一辅助 App，见 [every-device.md](every-device.md#window-mode-macos)。运行时调用 `GET /windows` 获取窗口 ID、进程、应用、bundle ID、标题和以点计的位置尺寸；调用 `POST /window {id}` 获取该窗口独立像素，使用 `SCContentFilter(desktopIndependentWindow:)`，不含阴影或光标，并返回窗口位置，使图片像素能映射到屏幕点。
 
-在桌面 App 下，Mac 运行时不自行截取窗口；窗口模式的鼠标键盘事件仍由运行时通过 `CGEventPostToPid` 发往目标进程，因此辅助功能中还需要「Stelby」条目授权。辅助 App 没有录屏权限时返回 `403`，窗口消失时返回 `404`，原因原样传回，下次观察再试。辅助 App 不可用时，观察结果可能会显示整个屏幕和原因。输入暂停，直到目标窗口恢复或清除目标。发送输入的进程会先检查辅助功能和事件发送权限。未打包辅助 App 的构建则保留运行时的 `CGWindowListCreateImage` 路径，并记录 `window mode: the runtime captures windows itself …`。
+在桌面 App 下，Mac 运行时不自行截取窗口；窗口模式的鼠标键盘事件仍由运行时通过 `CGEventPostToPid` 发往目标进程，因此辅助功能中还需要「阿备」条目授权。辅助 App 没有录屏权限时返回 `403`，窗口消失时返回 `404`，原因原样传回，下次观察再试。辅助 App 不可用时，观察结果可能会显示整个屏幕和原因。输入暂停，直到目标窗口恢复或清除目标。发送输入的进程会先检查辅助功能和事件发送权限。未打包辅助 App 的构建则保留运行时的 `CGWindowListCreateImage` 路径，并记录 `window mode: the runtime captures windows itself …`。
 
 Linux 操作器仅支持 **X11（Xorg）**。实际坐标是 X 根窗口像素；HiDPI 下为逻辑尺寸乘缩放系数，例如 1920×1080、缩放 2 对应 3840×2160。`/info` 会说明，截图再按前述规则缩放给模型。
 
@@ -286,7 +286,7 @@ Linux 操作器仅支持 **X11（Xorg）**。实际坐标是 X 根窗口像素�
 
 - 一次只操作一台手机，选择最近连接且声明 `gui: true` 的设备。
 - 操作器只能根据设备提供的画面判断，无法操作看不清的文字。点击偏移时先检查截图分辨率。图片和点击共享 `width` × `height` 空间，提供更清晰图片时，设备也要按相应大尺寸声明和接收点击。
-- MobileGym 中由 iframe 嵌入的 App，例如 Stelby 自身，在页内截图中会空白。系统会告知操作器画面是黑的，不会误当作有效截图。
+- MobileGym 中由 iframe 嵌入的 App，例如 阿备 自身，在页内截图中会空白。系统会告知操作器画面是黑的，不会误当作有效截图。
 - 哨兵使用设备报告的坐标命中元素，不使用操作器为它提供的文字。没有匹配元素，或图标没有设备报告的文字时，会保守地请求审批。付款还要求操作器主动停止并询问，并且逐次授权。Android 仅在锁屏确认后才允许为单个 App 或网站保存付款授权，并将其列在设置 → 权限最前面。
 - Android 执行器需要 Android 11+。`FLAG_SECURE` 保护的银行 App、支付页或密码管理器会返回黑图，并明确告知操作器。无论 label 如何，Android 执行器都不向密码框 `type`。系统可能拒绝后台 `open_app`，此时执行器会说明并让用户按主屏键、点击图标；Android 14 前，「显示在其他应用上层」权限可改善该情况。输入框允许时使用 `ACTION_SET_TEXT`，否则通过剪贴板粘贴。
 

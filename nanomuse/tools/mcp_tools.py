@@ -1,4 +1,4 @@
-"""Model Context Protocol client: expose tools of MCP servers as Stelby tools.
+"""Model Context Protocol client: expose tools of MCP servers as abei tools.
 
 Configure in ``config.toml``::
 

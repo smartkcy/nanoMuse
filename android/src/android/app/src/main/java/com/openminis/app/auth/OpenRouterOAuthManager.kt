@@ -160,7 +160,7 @@ object OpenRouterOAuthManager {
             .post(body.toString().toRequestBody("application/json".toMediaType()))
             .header("Content-Type", "application/json")
             .header("HTTP-Referer", "https://github.com/OpenMinis/OpenMinis")
-            .header("X-Title", "Stelby App")
+            .header("X-Title", "abei App")
             .build()
 
         val response = client.newCall(request).execute()

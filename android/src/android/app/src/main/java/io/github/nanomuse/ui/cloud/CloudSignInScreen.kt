@@ -437,7 +437,6 @@ fun CloudSignInScreen(
             }
             // What signing in is, and is not: free, community, non-profit — said where the
             // decision is made, not only on the account page afterwards.
-            CommunityNoticeCard(inset = 0.dp)
             Spacer(Modifier.height(24.dp))
         }
     }

@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: Stelby 启动器背景，由 scripts/gen-android-icons.py 生成。 -->
-<resources><color name="ic_launcher_background">#252744</color></resources>
+<!-- nanoMuse: abei启动器背景，由 scripts/gen-android-icons.py 生成。 -->
+<resources><color name="ic_launcher_background">#00343E</color></resources>

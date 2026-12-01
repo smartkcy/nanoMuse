@@ -997,7 +997,7 @@ class BackupViewModel(app: Application) : AndroidViewModel(app) {
         const val STOPPED_MARKER = "stopped"
 
         private const val KEY_CATEGORIES = "selectedCategories"
-        private const val KEY_CHAT_FILES = "chatFiles" // Stelby
+        private const val KEY_CHAT_FILES = "chatFiles" // abei
         private const val KEY_ENCRYPT = "encrypt"
         private const val KEY_MAX_FILE_MB = "maxFileSizeMB"
     }

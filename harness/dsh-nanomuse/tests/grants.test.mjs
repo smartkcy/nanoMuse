@@ -143,9 +143,9 @@ test('the tasks a reminder starts are read from the harness framing', () => {
   assert.deepEqual(scheduleRunIds('send [SCHEDULE REMINDER] now'), [])
 })
 
-test('the own window of Stelby is never an app to allow', () => {
+test('the own window of abei is never an app to allow', () => {
   assert.equal(isOwnApp('Electron'), true)
-  assert.equal(isOwnApp('Stelby (io.github.nanomuse.desktop)'), true)
+  assert.equal(isOwnApp('abei (io.github.nanomuse.desktop)'), true)
   assert.equal(isOwnApp('微信 (com.tencent.xinWeChat)'), false)
   assert.equal(isOwnApp(''), false)
 })

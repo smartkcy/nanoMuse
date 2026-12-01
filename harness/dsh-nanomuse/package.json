@@ -1,7 +1,7 @@
 {
   "name": "dsh-nanomuse",
   "version": "1.0.10",
-  "description": "Stelby as a DeepSeek Harness bundle: the account, the face, the persona, Hands and Reach of a Muse-style personal agent, as plugins.",
+  "description": "abei as a DeepSeek Harness bundle: the account, the face, the persona, Hands and Reach of a Muse-style personal agent, as plugins.",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",

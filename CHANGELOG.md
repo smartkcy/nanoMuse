@@ -6,13 +6,17 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Branding
 
-- Rebranded the clients as Stelby with a navy star-and-orbit icon, regenerated platform assets and updated display names in every existing locale. Kept upstream attribution, relay names, protocols and stored-data identifiers compatible, and disabled upstream Windows automatic updates by default for the fork.
+- Renamed the account model provider to Official model source, including Chinese and other existing localizations across web, desktop, Android and iOS. Removed GitHub star requests from account, allowance, chat, goals, avatar and About interfaces, and kept existing iOS provider and group identities when refreshing their display names.
+
+- Rebranded the clients as 阿备 / abei with the approved teal, ivory and orange icon, regenerated platform assets and updated display names in every existing locale. Kept upstream attribution, protocols and stored-data identifiers compatible, and disabled upstream Windows automatic updates by default for the fork.
 
 ### Private client builds
 
 - Added a source-based Windows and unsigned iOS build workflow with an operator-supplied default relay, artifact manifests, and official automatic updates disabled for the private Windows build.
 
 ### Cloud
+
+- Updated verification mail sender names, subjects and bilingual bodies to 阿备 / abei, and used the configured relay address for the footer link instead of the upstream site.
 
 - Attached reconnecting Hub sockets before closing the replaced connection so single-device and concurrent reconnects stay tracked online for presence, call replies and sign-out disconnects, and committed account deletion or disabling before dropping active Hub sockets.
 - Cleaned up interrupted Hub reconnects and ignored late calls and results from stopped or replaced sockets without disrupting the current connection.
@@ -34,6 +38,8 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Web
 
+- Disabled official model source selection and saving until account sign-in, including stale cached choices, and stopped signed-out model-menu requests. Server-side slot updates also refused the official account key reference before changing configuration or vault entries.
+
 ### Desktop
 
 - Recovered Windows sandbox commands when the inherited temporary directory rejected Low integrity labels, using a checked app-specific directory without changing Windows settings or sandbox restrictions. For #981.
@@ -47,6 +53,8 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 - Added 16 KiB ELF alignment to locally built native libraries and blocked APK builds that retain incompatible 64-bit libraries, including stale cached PRoot and rclone artifacts.
 ### iOS
+
+- Kept startup, memory and private configuration working in the app's own persistent directory when re-signing did not grant the original App Group. Skipped FileProvider registration and watching when its shared container or extension was unavailable, and retained legacy-file migration without force-unwrapping the shared directory.
 
 ### Project
 

@@ -15,9 +15,7 @@ struct NanoMuseAccountSections: View {
     @State private var events: [NanoMuseEvent] = []
     @State private var error: String?
     @State private var usageScope = 0
-    @State private var starAsk = false
     /// The allowance is used up and the policy says this is a moment to ask: the star row under the ways on.
-    @State private var exhaustedAsk = false
     /// The vendor (or plan) whose sheet is open, from the ways on.
     @State private var pick: NanoMuseVendorPick?
 
@@ -25,13 +23,7 @@ struct NanoMuseAccountSections: View {
         Group {
             passwordSection
             sessionsSection
-            if starAsk {
-                Section {
-                    NanoMuseStarCard(text: NanoMuseStar.words(for: .signedIn)) {
-                        starAsk = false
-                    }
-                }
-            }
+
             allowanceSection
             if let invite = sheet?.invite { inviteSection(invite) }
             usageSection
@@ -96,7 +88,7 @@ struct NanoMuseAccountSections: View {
     private func waysOn(_ spend: NanoMuseSheet.Spend) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(spend.exhausted
-                ? AppLocalized("The allowance is used up. Two ways to keep going, and a third if you like the project.")
+                ? AppLocalized("The free allowance is used up.")
                 : AppLocalized("Most of the allowance is spent. Good time to set up a way on."))
                 .font(.subheadline)
             // Contract C5: mainland China hears about Alibaba Cloud Bailian first; everyone else about OpenRouter.
@@ -110,20 +102,7 @@ struct NanoMuseAccountSections: View {
                 compact: false
             ) { pick = $0 }
             // nanoMuse: the policy's gate (NanoMuseStar / contract C1), not a bare "starred" check
-            if spend.exhausted && exhaustedAsk {
-                Label {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(NanoMuseStar.words(for: .exhausted))
-                            .font(.caption).foregroundStyle(.secondary)
-                        HStack(spacing: 12) {
-                            Button(AppLocalized("Star on GitHub")) { NanoMuseStar.open() }
-                                .font(.caption.weight(.medium))
-                            Button(AppLocalized("I already starred")) { NanoMuseStar.markStarred(); exhaustedAsk = false }
-                                .font(.caption.weight(.medium))
-                        }
-                    }
-                } icon: { Image(systemName: "star") }
-            }
+
         }
         .padding(.vertical, 4)
     }
@@ -140,8 +119,8 @@ struct NanoMuseAccountSections: View {
                 } label: { Label(AppLocalized("Copy"), systemImage: "doc.on.doc") }
                 .labelStyle(.iconOnly)
             }
-            if !invite.url.isEmpty {
-                ShareLink(item: URL(string: invite.url) ?? NanoMuseStar.repoURL) {
+            if !invite.url.isEmpty, let inviteURL = URL(string: invite.url) {
+                ShareLink(item: inviteURL) {
                     Label(AppLocalized("Share the link"), systemImage: "square.and.arrow.up")
                 }
             }
@@ -346,11 +325,7 @@ struct NanoMuseAccountSections: View {
             sheet = next
             account = NanoMuseCloud.account
             // nanoMuse: contract C1 — the policy's gate decides, once per moment
-            if NanoMuseStar.shared.signedIn() { starAsk = true }
-            if next.spend?.exhausted == true, NanoMuseStar.shared.due(.exhausted) {
-                NanoMuseStar.shared.markShown(.exhausted)
-                exhaustedAsk = true
-            }
+
         } catch {
             self.error = NanoMuseCloud.describe(error)
         }
@@ -361,36 +336,5 @@ struct NanoMuseAccountSections: View {
     private func yuan(_ n: Double) -> String {
         let whole = n.rounded() == n
         return "¥" + n.formatted(.number.precision(.fractionLength(whole ? 0 : 2)))
-    }
-}
-
-/// One card asking for a star: the reason, "Star on GitHub", "Not now", "I already starred".
-struct NanoMuseStarCard: View {
-    var text: String
-    var onDone: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(AppLocalized("A star on GitHub helps")).font(.subheadline.weight(.semibold))
-                    Text(text).font(.caption).foregroundStyle(.secondary)
-                }
-            } icon: {
-                Image(systemName: "star.fill").foregroundStyle(Color.accentColor)
-            }
-            HStack {
-                Button(AppLocalized("Star on GitHub")) { NanoMuseStar.open(); onDone() }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                Button(AppLocalized("Not now")) { onDone() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                Button(AppLocalized("I already starred")) { NanoMuseStar.markStarred(); onDone() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-            }
-        }
-        .padding(.vertical, 4)
     }
 }

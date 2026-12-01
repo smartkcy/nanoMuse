@@ -167,8 +167,8 @@ class Providers:
         hub = self.svc.hub
         return {
             "id": CLOUD_ID,
-            "name": "nanoMuse Cloud",
-            "name_zh": "nanoMuse Cloud",
+            "name": "Official model source",
+            "name_zh": "官方模型源",
             "protocol": "openai",
             "base_url": model_url(hub.cloud.base_url),
             "base_url_global": "",

@@ -1,6 +1,6 @@
 """The desktop app's operator as this runtime's hands.
 
-Stelby Desktop (Electron, ``harness/desktop``) runs the mouse, the keyboard and the
+abei Desktop (Electron, ``harness/desktop``) runs the mouse, the keyboard and the
 screenshot itself — UI-TARS-desktop's nut.js operator, ported — and offers them to the
 runtime it starts over loopback HTTP: ``NANOMUSE_OPERATOR_URL`` and
 ``NANOMUSE_OPERATOR_TOKEN`` in the runtime's environment. The brain stays here (the agent

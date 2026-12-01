@@ -1,6 +1,6 @@
 # 路线图
 
-Stelby 提供开源、低成本的个人智能体方案：在自己的设备上运行，由你选择模型，也可以自行部署中继服务。项目希望和各地的开发者、使用者共同改进，让使用者掌握自己的智能体。你可以提交 [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose)（问题或建议），也可以提交 [PR](../../CONTRIBUTING.md)（供维护者审阅的代码或文档修改）。
+阿备 提供开源、低成本的个人智能体方案：在自己的设备上运行，由你选择模型，也可以自行部署中继服务。项目希望和各地的开发者、使用者共同改进，让使用者掌握自己的智能体。你可以提交 [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose)（问题或建议），也可以提交 [PR](../../CONTRIBUTING.md)（供维护者审阅的代码或文档修改）。
 
 本页面向想参与贡献的人，介绍当前重点、后续方向和各模块适合开始的任务。这里不承诺发布日期，功能在真实手机和电脑上验证可用后才发布。
 
@@ -10,7 +10,7 @@ Stelby 提供开源、低成本的个人智能体方案：在自己的设备上�
 
 ## 当前重点：补齐与 Muse 的差距 {#now-catching-up-with-muse}
 
-Meta 的 Muse 提供了这类智能体的一种产品形态。以下列出 Stelby 仍需改进的方面，以及每个方向可先着手的任务。
+Meta 的 Muse 提供了这类智能体的一种产品形态。以下列出 阿备 仍需改进的方面，以及每个方向可先着手的任务。
 
 ### 记忆 {#memory}
 
@@ -56,7 +56,7 @@ Android 和桌面均已支持屏幕操作，桌面操作器移植自 UI-TARS-des
 
 ### 多语言支持 {#internationalisation}
 
-App 提供英文和中文。Android 还沿用了上游的十五种其他语言，但这些语言中 Stelby 自己的文本（`nm_strings.xml`）得到的校对较少。README 目前有十种语言版本。
+App 提供英文和中文。Android 还沿用了上游的十五种其他语言，但这些语言中 阿备 自己的文本（`nm_strings.xml`）得到的校对较少。README 目前有十种语言版本。
 
 - 模块：`android/src/android/app/src/main/res/values-*/nm_strings.xml`、`android/src/ios/Localizable.xcstrings`、`harness/dsh-nanomuse/src/client/locales.ts`，以及 `cloud/nanomuse_cloud/` 下的中继控制台。
 - 相关文档：[CONTRIBUTING.md](../../CONTRIBUTING.md) 的 *Every string in every language* 一节，说明各语言文本的维护规则。
@@ -80,21 +80,21 @@ App 提供英文和中文。Android 还沿用了上游的十五种其他语言�
 
 ## 代码位置 {#where-the-code-is}
 
-仓库分为两部分。`android/` 是通过 `git subtree` 引入并修改的 OpenMinis 1.13。`git subtree` 用于将外部项目作为子目录保留在本仓库中。Stelby 的 Android 代码位于 `io.github.nanomuse.*`，iOS 代码位于 `android/src/ios/NanoMuse/`。修改规则见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+仓库分为两部分。`android/` 是通过 `git subtree` 引入并修改的 OpenMinis 1.13。`git subtree` 用于将外部项目作为子目录保留在本仓库中。阿备 的 Android 代码位于 `io.github.nanomuse.*`，iOS 代码位于 `android/src/ios/NanoMuse/`。修改规则见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 `nanomuse/`、`harness/`、`cloud/` 和 `web/` 由项目自行维护，分别包含为桌面和网页提供屏幕操作的 Python 运行时、DeepSeek Harness 桌面插件、中继和网页控制台。[architecture.md](architecture.md) 介绍整体结构，[AGENTS.md](../../AGENTS.md) 提供简明规则和检查命令。
 
 ## 历次发布 {#past-releases}
 
-每个版本从对应 Git 标签构建，并发布为 GitHub release（带安装包的版本发布页），标题为 `Stelby <version> · <Codename>`。各版本说明见 [releases/](../releases/)，逐项记录见[更新日志](../../CHANGELOG.md)。
+每个版本从对应 Git 标签构建，并发布为 GitHub release（带安装包的版本发布页），标题为 `阿备 <version> · <Codename>`。各版本说明见 [releases/](../releases/)，逐项记录见[更新日志](../../CHANGELOG.md)。
 
 | 版本 | 代号 | 主要变化 |
 |---|---|---|
-| 0.1.1 – 0.1.11 | Foundation … Hatch | 基于 OpenMinis 建立 Stelby，加入名称与形象、主要聊天、授权范围、记忆文件、动态、形象工作室和小龙 |
+| 0.1.1 – 0.1.11 | Foundation … Hatch | 基于 OpenMinis 建立 阿备，加入名称与形象、主要聊天、授权范围、记忆文件、动态、形象工作室和小龙 |
 | 0.1.12 Hands · 0.1.15 Stage | | 支持手机屏幕操作，并通过舞台展示执行过程 |
 | 0.1.13 Reach | | 支持从手机控制电脑，0.1.24 起由 hub 替代 |
 | 0.1.18 Open | | nanoMuse Cloud 开放注册，无须自备 key 即可开始使用，包含此前已起草但未发布的 0.1.17 Doorstep 内容 |
-| 0.1.19 Ensemble | | 发布桌面 App，让运行时接入 hub，并提供 Stelby Web |
+| 0.1.19 Ensemble | | 发布桌面 App，让运行时接入 hub，并提供 阿备 Web |
 | 0.1.20 – 0.1.25 | Presence … Mirror | 调整账号引导，加入语音、邀请和手机号登录，统一各设备的形象 |
 | 0.1.26 – 0.1.30 | Window … Rooms | 提供展示站，桌面迁至 DeepSeek Harness，采用 Muse 的布局与功能分区 |
 | 0.1.31 Locks | | 修复审计发现的问题，避免令牌进入 URL，并要求远程控制先获同意 |
@@ -110,7 +110,7 @@ App 提供英文和中文。Android 还沿用了上游的十五种其他语言�
 | 1.0.4 | Compass | 在 1.0.3 后一周完成整体检查：邀请奖励改为好友首次请求后发放，展示邀请关系并记录运营操作；MCP 密钥进入保险库，创建例程、触发器或目标前审批；网页支持读屏和菜单键盘操作；桌面支持可解码的 HEVC 视频并列出 DeepSeek Harness 编程助手；Android 加密保存代理密码并跟随模型组；iPad 使用居中聊天列和玻璃底栏；手机可回应其他设备的审批；You.com 支持免 key 搜索 |
 | 1.0.5 | Lookout | Compass 次日继续检查：运营控制台可搜索账号、账单和事件，登录接口不泄露停用账号是否存在；运行时列出 DeepSeek Harness 并合并同地址端点；修复桌面八个按钮，退出时保护任务，一分钟内识别 hub 断线，Windows 包含更新描述文件；Android 审批卡适配屏幕，ChatGPT 登录支持代理路径；iPhone 消息可从顶栏下滚动，Siri 短语覆盖九种语言，显示其他设备设置的 emoji；手机与桌面安静生成每日动态；文档改用项目自己的表述 |
 | 1.0.6 | Beacon | Lookout 九天后继续检查：nanoMuse Cloud 统一使用多模态 Qwen3.6-27B 处理对话和屏幕，图片与视频改用自有服务商；中继统一错密码与未知账号提示，在同一事务中判断限额，并将每份 Hub 凭据绑定一台设备；运行时恢复重启打断的定时任务，浏览器拒绝私有地址，遗忘记录可查看和撤销；桌面重启前确认，导出数据时跳过文件链接，免登录使用自绘形象，支持设置搜索；手机读取点赞动态，限制已保存审批的适用步骤，加入 Wan 2.7；iPhone 保持隐藏步骤并显示远端任务进度；更新 README 贡献者名单 |
-| 1.0.7 | Logbook | Beacon 两天后完善记录：Cloud 完整保存经其回答的轮次并将截图存为文件，App 补传自有 key 的轮次，统一各设备历史；形象短片随形象同步；各端显示服务商和模型；模型只响应 Stelby 客户端；重做运营控制台，实时查看模型端点，记录读取不占用模型请求路径；运行时标明调用身份、实时显示推理并支持 Parallel 搜索；桌面校验远程停止和审批者身份；手机支持每日多次定时任务及无文件备份和 shell 发起备份；iPhone 隔离账号；隐私政策说明 hub 保存的设备数据 |
+| 1.0.7 | Logbook | Beacon 两天后完善记录：Cloud 完整保存经其回答的轮次并将截图存为文件，App 补传自有 key 的轮次，统一各设备历史；形象短片随形象同步；各端显示服务商和模型；模型只响应 阿备 客户端；重做运营控制台，实时查看模型端点，记录读取不占用模型请求路径；运行时标明调用身份、实时显示推理并支持 Parallel 搜索；桌面校验远程停止和审批者身份；手机支持每日多次定时任务及无文件备份和 shell 发起备份；iPhone 隔离账号；隐私政策说明 hub 保存的设备数据 |
 | 1.0.8 | Crew | Logbook 四天后完善设备协作：电脑定时任务可在手机请求审批，各设备显示远端步骤和等待状态，首字等待显示队列位置，记录调用发起者和反馈；中继保持慢请求连接，按问题计数和读取记录；运行时保护 Windows 私密文件，兼容其文件编码，并恢复压缩网页抓取；桌面资源库支持导入文档；修复手机停止语音时崩溃并缩小提示词；iPhone 保持音乐播放并补齐繁体中文；目录加入 Opper、AtmoRouter、API Route 和 Keenable |
 | 1.0.9 | Tiller | Crew 同日发布修复版：修复已登录桌面端无法启动（[#703](https://github.com/nano-muse/nanoMuse/pull/703)，对应 [#701](https://github.com/nano-muse/nanoMuse/issues/701)）和中继控制台无法加载大量记录（[#708](https://github.com/nano-muse/nanoMuse/pull/708)）；运行时增加任务预算和全记忆库检索（[#697](https://github.com/nano-muse/nanoMuse/pull/697)、[#696](https://github.com/nano-muse/nanoMuse/pull/696)） |
 | 1.0.10 | Bridge | Android 后台独立屏幕加入本机配对引导、小窗预览和聊天进度；各端支持受控的持续跟进，并收紧运行时、Cloud、桌面和跨设备审批边界。 |

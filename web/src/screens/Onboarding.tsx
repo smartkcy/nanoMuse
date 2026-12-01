@@ -3,13 +3,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
 import { DRAGON } from "../avatars";
 import { Avatar } from "../components/Avatar";
-import { NOTICE_URL } from "../components/CommunityNotice";
 import { AVATAR_COLORS } from "../components/AvatarPicker";
-import { SignIn } from "../components/SignIn";
 import { identityOf } from "../components/IdentityForm";
+import { SignIn } from "../components/SignIn";
 import { getLocale, useT } from "../i18n";
-import { useStore } from "../store";
 import { ownKeyLine } from "../region";
+import { useStore } from "../store";
 import type { ConnectionsData } from "../types";
 import { cx } from "../util";
 import { CalendarCard, ContactsCard, EmailCard, ModelCard, primaryBtn, secondaryBtn } from "./ConnectionsScreen";
@@ -142,7 +141,7 @@ export function Onboarding() {
         {step === "welcome" && (
           <div className="flex h-full flex-col items-center justify-center text-center">
             <Avatar profile={preview} size={96} />
-            <h1 className="mt-6 text-[28px] font-bold tracking-tight">{t("Meet your Stelby")}</h1>
+            <h1 className="mt-6 text-[28px] font-bold tracking-tight">{t("Meet your abei")}</h1>
             <p className="mt-2 text-[15px] text-muted">{t("A personal agent of your own. Three things to know:")}</p>
             <ul className="mt-6 w-full max-w-sm space-y-2.5 text-left">
               <Point n={1} title={t("It does things for you.")} body={t("Searches, browses, writes, books, reads mail, and hands you the result, not a list of links.")} />
@@ -152,9 +151,7 @@ export function Onboarding() {
             <p className="mt-5 max-w-sm text-[13px] text-muted">{t("There is no form to fill in: once it has a model, it introduces itself in the chat and asks what to call you.")}</p>
             {/* the community line the sign-in gate says, for a runtime that does not ask for an account */}
             <p className="mt-2 max-w-sm text-[13px] text-muted">
-              <a href={NOTICE_URL} target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-accent">
-                {t("Stelby is a non-profit open-source community project, free forever.")}
-              </a>
+
             </p>
           </div>
         )}
@@ -175,7 +172,7 @@ export function Onboarding() {
                 body={
                   modelReady
                     ? conn?.llm.cloud
-                      ? `nanoMuse Cloud · ${conn.llm.model}`
+                      ? `Official model source · ${conn.llm.model}`
                       : `${conn?.llm.model} · ${hostOf(conn?.llm.base_url ?? "")}`
                     : state.hub?.account.signed_in
                       ? t("Your account's model, or a key of your own.")
@@ -214,7 +211,7 @@ export function Onboarding() {
                       {cloudBusy ? <Loader2 size={18} className="animate-spin" /> : <Cloud size={18} />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-medium">{t("Use the nanoMuse Cloud model")}</span>
+                      <span className="block text-[15px] font-medium">{t("Use the Official model source model")}</span>
                       <span className="block text-[12.5px] text-muted">{t("Signed in as {hint}. A free allowance, nothing to paste. Recommended to start.", { hint: state.hub.account.hint })}</span>
                     </span>
                     <ChevronRight size={16} className="shrink-0 text-muted" />

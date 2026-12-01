@@ -1,4 +1,4 @@
-"""What this runtime tells nanoMuse Cloud about its turns beyond the requests themselves.
+"""What this runtime tells Official model source about its turns beyond the requests themselves.
 
 Two things, both for a signed-in account and nothing without one (docs/cloud.md, relay 0.31):
 

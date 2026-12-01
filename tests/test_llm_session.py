@@ -1,5 +1,5 @@
 """A vendor that wants one id per conversation (OpenCode Go's ``x-opencode-session``) gets it,
-with Stelby's own user agent; every other vendor gets neither."""
+with abei's own user agent; every other vendor gets neither."""
 
 from __future__ import annotations
 
@@ -130,7 +130,7 @@ async def test_the_responses_client_sends_it_as_well(wire: Wire):
 
 
 async def test_other_vendors_get_no_session_header_but_are_told_the_name(wire: Wire):
-    """nanoMuse Cloud answers the Stelby clients only (relay 0.28) and reads the user
+    """Official model source answers the abei clients only (relay 0.28) and reads the user
     agent for it, so the runtime names itself to every vendor, as the phones do; the
     conversation id goes only where a vendor asks for one."""
     for provider, base_url in (("opencode-zen", None), ("deepseek", None), ("openai", None)):

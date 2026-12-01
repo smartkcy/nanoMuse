@@ -91,7 +91,7 @@ final class NanoMuseCopyTests: XCTestCase {
         var offenders: [String] = []
         for key in cat.ours {
             for (lang, value) in cat.values[key] ?? [:] {
-                for translated in ["Stelby 云", "Stelby 雲", "Stelby クラウド", "Stelby 클라우드"] where value.contains(translated) {
+                for translated in ["阿备 云", "阿备 雲", "abei クラウド", "abei 클라우드"] where value.contains(translated) {
                     offenders.append("[\(lang)] \(value.prefix(80))")
                 }
             }

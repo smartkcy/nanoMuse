@@ -998,7 +998,7 @@ struct ContentView: View {
     /// Soul name shown as the sidebar title. Sourced from SOUL.md, falls
     /// back to "nanoMuse". Refreshed whenever SoulStore posts .soulMdChanged.
     @State private var soulName: String = SoulStore.cachedMetadata.name.isEmpty
-        ? "Stelby" : SoulStore.cachedMetadata.name
+        ? "abei" : SoulStore.cachedMetadata.name
     /// Subtitle state shown under the "nanoMuse" sidebar title. nil hides the
     /// row; otherwise it renders as small capsules per type or a single
     /// status string. Refreshed by a 5s timer.
@@ -2756,7 +2756,7 @@ struct ContentView: View {
         // and can't drop a .soulMdChanged notification arriving during reconstruction.
         .onReceive(NotificationCenter.default.publisher(for: .soulMdChanged)) { _ in
             let n = SoulStore.cachedMetadata.name
-            soulName = n.isEmpty ? "Stelby" : n
+            soulName = n.isEmpty ? "abei" : n
         }
     }
 
@@ -3934,7 +3934,7 @@ struct ContentView: View {
                 .padding(.bottom, 4)
 
             VStack(spacing: 8) {
-                Text("Welcome to Stelby")
+                Text("Welcome to abei")
                     .font(.title2.bold())
                 Text("Your first On-Device Agent is almost ready.")
                     .font(.subheadline)
@@ -5553,7 +5553,7 @@ struct ContentView: View {
                 done += 1
                 if msg.isToolResultOnly { continue }
 
-                let role = msg.role == .user ? "User" : "Stelby"
+                let role = msg.role == .user ? "User" : "abei"
                 let time = timeFmt.string(from: msg.createdAt)
                 var parts: [String] = []
                 for part in msg.parts {
@@ -7435,7 +7435,7 @@ private struct SettingsSheet: View {
                     NavigationLink {
                         NanoMuseSettingsHomeView()
                     } label: {
-                        Label("Stelby", systemImage: "sparkles")
+                        Label("abei", systemImage: "sparkles")
                     }
                 }
                 } // nanoMuse:
@@ -7684,7 +7684,7 @@ private struct SettingsSheet: View {
                         AboutView()
                     } label: {
                         Label {
-                            Text("About Stelby")
+                            Text("About abei")
                         } icon: {
                             Image(systemName: "info")
                                 .font(.system(size: 9))
@@ -7915,7 +7915,7 @@ private struct SettingsSheet: View {
         components.scheme = "mailto"
         components.path = "dev@openminis.app"
         components.queryItems = [
-            URLQueryItem(name: "subject", value: "Stelby Feedback"),
+            URLQueryItem(name: "subject", value: "abei Feedback"),
             URLQueryItem(name: "body", value: body),
         ]
         return components.url
@@ -7943,7 +7943,7 @@ private struct SettingsSheet: View {
         |-------|-------|
         | Platform | iOS |
         | OS Version | iOS \(iosVersion) |
-        | Stelby Version | \(appVersion) (build \(build)) |
+        | abei Version | \(appVersion) (build \(build)) |
         | Device Model | \(device) |
 
         ## 🔁 Steps to Reproduce

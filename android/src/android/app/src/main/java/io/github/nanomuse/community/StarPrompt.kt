@@ -1,39 +1,6 @@
 package io.github.nanomuse.community
 
 import android.content.Context
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.StarOutline
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.openminis.app.R
 import com.openminis.app.ui.components.openExternalUrl
 import io.github.nanomuse.ui.home.MuseTones
@@ -277,64 +244,3 @@ object StarPrompt {
 }
 
 /** The amber of the star, the one colour the card adds. */
-private val StarAmber = Color(0xFFF5A623)
-
-/**
- * One card: the star, a line or two saying why, "Star on GitHub", "Not now" and "I already
- * starred". [text] is the line for the moment; [onDone] runs after any button so the caller can
- * drop the card.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun StarNudgeCard(
-    text: String,
-    modifier: Modifier = Modifier,
-    onDone: () -> Unit,
-) {
-    val context = LocalContext.current
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = MuseTones.surface,
-        border = BorderStroke(1.dp, MuseTones.hairline),
-        modifier = modifier.fillMaxWidth().widthIn(max = 400.dp),
-    ) {
-        Column(Modifier.padding(14.dp)) {
-            Row(verticalAlignment = Alignment.Top) {
-                Icon(Icons.Outlined.StarOutline, contentDescription = null, tint = StarAmber, modifier = Modifier.padding(top = 1.dp).size(20.dp))
-                Spacer(Modifier.width(10.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.nm_star_title),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = text,
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 3.dp),
-                    )
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            // three actions do not always fit one line in every language
-            FlowRow(verticalArrangement = Arrangement.Center, modifier = Modifier.padding(start = 30.dp)) {
-                Button(
-                    onClick = { StarPrompt.open(context); onDone() },
-                    shape = CircleShape,
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MuseTones.action, contentColor = Color.White),
-                ) { Text(stringResource(R.string.nm_star_action), fontSize = 13.sp, fontWeight = FontWeight.Medium) }
-                Spacer(Modifier.width(6.dp))
-                TextButton(onClick = onDone) {
-                    Text(stringResource(R.string.nm_star_later), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                TextButton(onClick = { StarPrompt.markStarred(context); onDone() }) {
-                    Text(stringResource(R.string.nm_star_done), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
-    }
-}

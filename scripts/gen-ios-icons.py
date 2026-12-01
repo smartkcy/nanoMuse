@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""从 Stelby 母版生成 iOS 图标，保留 Xcode 与外观选择器已有资源名称。"""
+"""从阿备母图生成 iOS 图标，保留 Xcode 与外观选择器已有资源名称。"""
 
 from __future__ import annotations
 
 import sys
 
-from brand_assets import ROOT, TILE_DARK, icon_svg, render_jobs
+from brand_assets import ROOT, save_icon
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,16 +21,15 @@ def main(argv: list[str] | None = None) -> int:
     alternate = ios / "Resources/AlternateIcons"
     if not iconset.is_dir():
         raise SystemExit(f"{iconset} not found")
-    light = icon_svg(rounded=False)
-    dark = icon_svg(rounded=False, background=TILE_DARK)
-    jobs = [(iconset / "Icon-1024.png", light, 1024), (iconset / "Icon-1024-Dark.png", dark, 1024)]
+    jobs = {iconset / "Icon-1024.png", iconset / "Icon-1024-Dark.png"}
     # 同步上游遗留的备用母图，避免资源目录继续携带旧品牌图标。
     for path in sorted(iconset.glob("*.png")):
         if path.name not in {"Icon-1024.png", "Icon-1024-Dark.png"}:
-            jobs.append((path, dark if "dark" in path.stem.lower() else light, 1024))
+            jobs.add(path)
     for name in ("Light", "Dark", "LegacyLight", "LegacyDark"):
-        jobs.append((alternate / f"AppIcon-{name}.png", dark if "Dark" in name else light, 1024))
-    render_jobs(jobs)
+        jobs.add(alternate / f"AppIcon-{name}.png")
+    for path in sorted(jobs):
+        save_icon(path, 1024)
     print(f"Generated {len(jobs)} iOS icons")
     return 0
 

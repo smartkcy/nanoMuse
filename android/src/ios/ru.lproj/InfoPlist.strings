@@ -1,26 +1,28 @@
 /* Info.plist permission strings — Russian */
 
-"NSLocationWhenInUseUsageDescription" = "Stelby использует вашу геопозицию, чтобы записывать в истории сессий, где были начаты сессии агента.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Stelby использует геопозицию в фоновом режиме, чтобы задачи агента продолжали выполняться, когда приложение свёрнуто. Данные о местоположении используются только для записи истории подключений сессий.";
-"NSCalendarsUsageDescription" = "Stelby использует доступ к календарю, чтобы ИИ-агент мог просматривать ваше расписание, проверять свободное время и создавать события от вашего имени.";
-"NSCalendarsFullAccessUsageDescription" = "Stelby использует доступ к календарю, чтобы ИИ-агент мог просматривать ваше расписание, проверять свободное время и создавать события от вашего имени.";
-"NSRemindersUsageDescription" = "Stelby использует доступ к напоминаниям, чтобы ИИ-агент мог просматривать и создавать их от вашего имени.";
-"NSRemindersFullAccessUsageDescription" = "Stelby использует доступ к напоминаниям, чтобы ИИ-агент мог просматривать и создавать их от вашего имени.";
-"NSCameraUsageDescription" = "Stelby требуется доступ к камере, чтобы делать снимки для диалогов с ИИ.";
-"NSPhotoLibraryUsageDescription" = "Stelby требуется доступ к медиатеке, чтобы прикреплять изображения к диалогам с ИИ.";
-"NSPhotoLibraryAddUsageDescription" = "Stelby требуется разрешение, чтобы сохранять видео и изображения в вашу медиатеку.";
-"NSHealthShareUsageDescription" = "Stelby использует доступ к HealthKit, чтобы ИИ-агент мог читать ваши данные о здоровье — шаги, пульс, сон и тренировки — от вашего имени.";
-"NSHealthUpdateUsageDescription" = "Stelby использует доступ к записи в HealthKit, чтобы ИИ-агент мог сохранять данные о здоровье — шаги, вес и потребление воды — от вашего имени.";
-"NSContactsUsageDescription" = "Stelby использует доступ к контактам, чтобы ИИ-агент мог искать, просматривать и управлять ими от вашего имени.";
-"NSAppleMusicUsageDescription" = "Stelby использует доступ к медиатеке, чтобы ИИ-агент мог искать музыку и управлять воспроизведением от вашего имени.";
-"NSMicrophoneUsageDescription" = "Stelby требуется доступ к микрофону для голосового ввода текста в чате.";
-"NSSpeechRecognitionUsageDescription" = "Stelby использует распознавание речи, чтобы преобразовывать вашу речь в текстовые сообщения.";
-"NSHomeKitUsageDescription" = "Stelby использует доступ к HomeKit, чтобы ИИ-агент мог просматривать и управлять аксессуарами вашего умного дома от вашего имени.";
-"NSAlarmKitUsageDescription" = "Stelby использует AlarmKit, чтобы ИИ-агент мог устанавливать будильники и таймеры от вашего имени.";
-"NSLocalNetworkUsageDescription" = "Stelby использует локальную сеть для отладочного сервера и чтобы ИИ-агент мог обращаться к сервисам в вашей собственной сети."; /* Stelby: the app has no VM; the sentence matches Info.plist */
+"NSLocationWhenInUseUsageDescription" = "abei использует вашу геопозицию, чтобы записывать в истории сессий, где были начаты сессии агента.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "abei использует геопозицию в фоновом режиме, чтобы задачи агента продолжали выполняться, когда приложение свёрнуто. Данные о местоположении используются только для записи истории подключений сессий.";
+"NSCalendarsUsageDescription" = "abei использует доступ к календарю, чтобы ИИ-агент мог просматривать ваше расписание, проверять свободное время и создавать события от вашего имени.";
+"NSCalendarsFullAccessUsageDescription" = "abei использует доступ к календарю, чтобы ИИ-агент мог просматривать ваше расписание, проверять свободное время и создавать события от вашего имени.";
+"NSRemindersUsageDescription" = "abei использует доступ к напоминаниям, чтобы ИИ-агент мог просматривать и создавать их от вашего имени.";
+"NSRemindersFullAccessUsageDescription" = "abei использует доступ к напоминаниям, чтобы ИИ-агент мог просматривать и создавать их от вашего имени.";
+"NSCameraUsageDescription" = "abei требуется доступ к камере, чтобы делать снимки для диалогов с ИИ.";
+"NSPhotoLibraryUsageDescription" = "abei требуется доступ к медиатеке, чтобы прикреплять изображения к диалогам с ИИ.";
+"NSPhotoLibraryAddUsageDescription" = "abei требуется разрешение, чтобы сохранять видео и изображения в вашу медиатеку.";
+"NSHealthShareUsageDescription" = "abei использует доступ к HealthKit, чтобы ИИ-агент мог читать ваши данные о здоровье — шаги, пульс, сон и тренировки — от вашего имени.";
+"NSHealthUpdateUsageDescription" = "abei использует доступ к записи в HealthKit, чтобы ИИ-агент мог сохранять данные о здоровье — шаги, вес и потребление воды — от вашего имени.";
+"NSContactsUsageDescription" = "abei использует доступ к контактам, чтобы ИИ-агент мог искать, просматривать и управлять ими от вашего имени.";
+"NSAppleMusicUsageDescription" = "abei использует доступ к медиатеке, чтобы ИИ-агент мог искать музыку и управлять воспроизведением от вашего имени.";
+"NSMicrophoneUsageDescription" = "abei требуется доступ к микрофону для голосового ввода текста в чате.";
+"NSSpeechRecognitionUsageDescription" = "abei использует распознавание речи, чтобы преобразовывать вашу речь в текстовые сообщения.";
+"NSHomeKitUsageDescription" = "abei использует доступ к HomeKit, чтобы ИИ-агент мог просматривать и управлять аксессуарами вашего умного дома от вашего имени.";
+"NSAlarmKitUsageDescription" = "abei использует AlarmKit, чтобы ИИ-агент мог устанавливать будильники и таймеры от вашего имени.";
+"NSLocalNetworkUsageDescription" = "abei использует локальную сеть для отладочного сервера и чтобы ИИ-агент мог обращаться к сервисам в вашей собственной сети."; /* abei: the app has no VM; the sentence matches Info.plist */
 
 /* Stelby: the keys Info.plist declares but this file lacked, so the prompt is in the person's language */
-"NFCReaderUsageDescription" = "Stelby использует NFC, чтобы ИИ-агент мог читать и записывать NFC-метки от вашего имени.";
-"NSBluetoothAlwaysUsageDescription" = "Stelby использует Bluetooth, чтобы ИИ-агент мог искать ближайшие BLE-устройства, подключаться к ним и обмениваться данными от вашего имени.";
-"NSBluetoothPeripheralUsageDescription" = "Stelby использует Bluetooth, чтобы ИИ-агент мог искать ближайшие BLE-устройства, подключаться к ним и обмениваться данными от вашего имени.";
-"NSFaceIDUsageDescription" = "Stelby использует Face ID для защиты заблокированных чатов, чтобы только вы могли видеть их содержимое.";
+"NFCReaderUsageDescription" = "abei использует NFC, чтобы ИИ-агент мог читать и записывать NFC-метки от вашего имени.";
+"NSBluetoothAlwaysUsageDescription" = "abei использует Bluetooth, чтобы ИИ-агент мог искать ближайшие BLE-устройства, подключаться к ним и обмениваться данными от вашего имени.";
+"NSBluetoothPeripheralUsageDescription" = "abei использует Bluetooth, чтобы ИИ-агент мог искать ближайшие BLE-устройства, подключаться к ним и обмениваться данными от вашего имени.";
+"NSFaceIDUsageDescription" = "abei использует Face ID для защиты заблокированных чатов, чтобы только вы могли видеть их содержимое.";
+
+"CFBundleDisplayName" = "abei";

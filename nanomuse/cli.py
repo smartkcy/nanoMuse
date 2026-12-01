@@ -33,7 +33,7 @@ from nanomuse.config import (
 
 app = typer.Typer(
     name="nanomuse",
-    help="Stelby: an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app.",
+    help="abei: an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app.",
     no_args_is_help=True,
     rich_markup_mode="rich",
     pretty_exceptions_show_locals=False,
@@ -92,7 +92,7 @@ def _root(
         is_eager=True,
     ),
 ) -> None:
-    """Stelby: an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app."""
+    """abei: an open-source personal agent for every device you own. This is its runtime: the agent, the Sentinel that decides what may run, and the web app."""
     from nanomuse import loopback
     from nanomuse.stdio import utf8_console
 
@@ -120,7 +120,7 @@ def _settings(config: Path | None, auto: bool = False) -> Settings:
     except ValidationError as exc:
         where = find_config_file(config)
         console.print(
-            f"[red]config.toml has {exc.error_count()} setting(s) Stelby does not understand[/red] ({where}):"
+            f"[red]config.toml has {exc.error_count()} setting(s) abei does not understand[/red] ({where}):"
         )
         for err in exc.errors():
             console.print(f"  [bold]{'.'.join(str(x) for x in err['loc'])}[/bold]: {err['msg']}")
@@ -133,7 +133,7 @@ def _settings(config: Path | None, auto: bool = False) -> Settings:
     vault = CredentialVault(settings.vault_file, settings.vault_key_file)
     if not llm_ready(settings.llm, vault, settings.data_dir):
         console.print(
-            "[yellow]No model yet.[/yellow] Sign in to nanoMuse Cloud in the app, set "
+            "[yellow]No model yet.[/yellow] Sign in to Official model source in the app, set "
             "[bold]llm.api_key[/bold] in config.toml (run `nanomuse config init`), "
             "or export DEEPSEEK_API_KEY / OPENAI_API_KEY."
         )
@@ -180,9 +180,9 @@ def _agent_name(settings: Settings) -> str:
 
 def _banner(settings: Settings) -> None:
     name = _agent_name(settings)
-    who = f"  ·  [bold]{name}[/bold]" if name and name != "Stelby" else ""
+    who = f"  ·  [bold]{name}[/bold]" if name and name != "abei" else ""
     console.print(
-        f"[bold magenta]Stelby[/bold magenta] v{__version__}{who}  ·  model [cyan]{settings.llm.model}[/cyan] "
+        f"[bold magenta]abei[/bold magenta] v{__version__}{who}  ·  model [cyan]{settings.llm.model}[/cyan] "
         f"via {settings.llm.provider}  ·  sentinel [yellow]{settings.sentinel.mode}[/yellow]  ·  "
         f"config [dim]{settings.source}[/dim]"
     )
@@ -374,7 +374,7 @@ def serve(
     no_qr: Annotated[bool, typer.Option("--no-qr", help="Do not print the QR code")] = False,
     auto: AutoOpt = False,
 ) -> None:
-    """Run the always-on Stelby with the mobile-first web app (chat, goals, ideas, memory, approvals)."""
+    """Run the always-on abei with the mobile-first web app (chat, goals, ideas, memory, approvals)."""
     settings = _settings(config, auto=auto)
     if no_auth:
         settings.server.auth = False
@@ -393,7 +393,7 @@ def serve(
     except PermissionError as exc:
         console.print(
             f"[red]the data directory is not writable[/red] ({settings.data_dir}): {exc.strerror or exc}\n"
-            "Stelby keeps its access token, timelines and vault there. Point NANOMUSE_DATA_DIR at a "
+            "abei keeps its access token, timelines and vault there. Point NANOMUSE_DATA_DIR at a "
             "folder you can write to, or set server.token in config.toml."
         )
         raise typer.Exit(1) from exc
@@ -964,7 +964,9 @@ def triggers_add(
         if not CredentialVault(s.vault_file, s.vault_key_file).get(CLOUD_KEY):
             # the same gate as the app and the server (NanoMuseApp.trigger_kinds): with no
             # Cloud key no hub session opens, so the trigger would never fire
-            console.print("[red]join the hub first: sign in to nanoMuse Cloud in the app[/red]")
+            console.print(
+                "[red]join the hub first: sign in to Official model source in the app[/red]"
+            )
             raise typer.Exit(1)
     try:
         item = TriggerStore(s.triggers_db).create(kind, text, match=match, lead_minutes=lead)
@@ -1102,7 +1104,7 @@ def memory_tidy(
 ) -> None:
     """Merge lines that say the same thing, keep the newer fact, drop what was never a fact.
 
-    The model proposes, Stelby checks (nothing invented, nothing you wrote dropped), and every change is logged so `memory restore` can undo it.
+    The model proposes, abei checks (nothing invented, nothing you wrote dropped), and every change is logged so `memory restore` can undo it.
     """
     from nanomuse.app import NanoMuseApp
     from nanomuse.console import ConsoleUI
@@ -1603,7 +1605,7 @@ def watch_stdio() -> None:
 def mcp(config: ConfigOpt = None) -> None:
     """Serve this computer's screen and hands over MCP on stdio (for the desktop app).
 
-    Another host, such as Stelby on DeepSeek Harness (docs/harness.md), connects here. The connectors config.toml turns on (mailbox, calendar, contacts) are served too. Nothing is printed on stdout but the protocol; the hands, gui and connectors sections of the config are read when it exists."""
+    Another host, such as abei on DeepSeek Harness (docs/harness.md), connects here. The connectors config.toml turns on (mailbox, calendar, contacts) are served too. Nothing is printed on stdout but the protocol; the hands, gui and connectors sections of the config are read when it exists."""
     import sys
 
     from nanomuse.bridge.mcp_server import connector_tools, hands_tools, serve

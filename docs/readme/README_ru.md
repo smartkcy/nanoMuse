@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../assets/brand/stelby-cover.png" alt="Stelby: открытый персональный агент для всех ваших устройств">
+  <img src="../../assets/brand/stelby-cover.png" alt="abei: открытый персональный агент для всех ваших устройств">
 </p>
 
-> Stelby создан на основе [nanoMuse](https://github.com/nano-muse/nanoMuse) и использует собственные название и значок. Ссылки на выпуски ниже устанавливают исходное приложение. Соберите Stelby из этого кода; см. [руководство по оформлению](../brand.md).
+> abei создан на основе [nanoMuse](https://github.com/nano-muse/nanoMuse) и использует собственные название и значок. Ссылки на выпуски ниже устанавливают исходное приложение. Соберите abei из этого кода; см. [руководство по оформлению](../brand.md).
 
 <p align="center">
   <a href="https://github.com/nano-muse/nanoMuse/blob/main/README.md">English</a> |
@@ -32,14 +32,14 @@
   <a href="https://discord.gg/bkTySmm28X"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-**Stelby — открытый персональный агент для всех ваших устройств.** Один агент со своим именем и обликом, того же рода, что [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) от Meta: он делает дела, а не отвечает на вопросы, продолжает работать при закрытом приложении, помнит вас и останавливается спросить перед тем, что нельзя отменить.
+**abei — открытый персональный агент для всех ваших устройств.** Один агент со своим именем и обликом, того же рода, что [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) от Meta: он делает дела, а не отвечает на вопросы, продолжает работать при закрытом приложении, помнит вас и останавливается спросить перед тем, что нельзя отменить.
 
 *nano* значит полный комплект, достаточно небольшой, чтобы вы запустили и развернули его сами: приложение для телефона, приложение для компьютера, веб-консоль и реле, которое их связывает: всё это лежит в этом репозитории, под GPL-3.0-or-later. **[Бесплатно, открыто, некоммерчески. Давайте строить вместе.](../../CONTRIBUTING.md)** После входа вы получаете бесплатный лимит на модели через реле сообщества (его оплачивает разработчик); когда он кончится, [подключите свой ключ](../own-key.md). То же реле работает на вашем собственном сервере, и тогда ничего не покидает дом. Последняя версия: **1.0.10 Bridge**, [заметки о выпуске](https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.10) · [попробовать в браузере](https://demo.nanomuse.dev/).
 
 > [!NOTE]
-> **Stelby продолжает развиваться**
+> **abei продолжает развиваться**
 >
-> Персональный агент не должен жить только в чужом облаке, поэтому Stelby делает открытую и недорогую альтернативу: на ваших собственных устройствах, с моделью, которую выбираете вы, и с реле, которое можно поднять самому. Мы хотим строить его вместе с разработчиками и пользователями со всего мира, чтобы у каждого был по-настоящему свой персональный агент. Откройте [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) или пришлите [pull request](../../CONTRIBUTING.md); и то и другое помогает Stelby становиться лучше.
+> Персональный агент не должен жить только в чужом облаке, поэтому abei делает открытую и недорогую альтернативу: на ваших собственных устройствах, с моделью, которую выбираете вы, и с реле, которое можно поднять самому. Мы хотим строить его вместе с разработчиками и пользователями со всего мира, чтобы у каждого был по-настоящему свой персональный агент. Откройте [issue](https://github.com/nano-muse/nanoMuse/issues/new/choose) или пришлите [pull request](../../CONTRIBUTING.md); и то и другое помогает abei становиться лучше.
 
 https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
@@ -60,7 +60,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 | | |
 |---|---|
-| **Браузер** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): Stelby на симулированном телефоне, после входа. Это демо; настоящие приложения ниже |
+| **Браузер** | [demo.nanomuse.dev](https://demo.nanomuse.dev/): abei на симулированном телефоне, после входа. Это демо; настоящие приложения ниже |
 | **Android** 8.0+, arm64 | [nanoMuse-1.0.10-arm64.apk](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-1.0.10-arm64.apk): все версии подписаны одним ключом и ставятся поверх предыдущей |
 | **iPhone / iPad** | [TestFlight](https://testflight.apple.com/join/ZHexbDqc): бета, прошедшая бета-проверку Apple; ссылка устанавливает её · [iOS](../ios.md) |
 | **macOS** 12+ | [Apple Silicon](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-arm64.dmg) · [Intel](https://github.com/nano-muse/nanoMuse/releases/download/v1.0.10/nanoMuse-Desktop-1.0.10-mac-x64.dmg). Без нотаризации: в первый раз правый клик → «Открыть» |
@@ -93,7 +93,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## Как это устроено
 
-На каждом устройстве работает свой агент: на телефоне — внутри APK (Alpine Linux под proot, шелл, браузер, MCP), на компьютере — внутри Stelby Desktop (DeepSeek Harness плюс Python-рантайм для рук). После входа они встречаются на реле и могут просить друг друга о чём-то; текст разговоров идёт через реле, файлы и скриншоты остаются там, где были сделаны.
+На каждом устройстве работает свой агент: на телефоне — внутри APK (Alpine Linux под proot, шелл, браузер, MCP), на компьютере — внутри abei Desktop (DeepSeek Harness плюс Python-рантайм для рук). После входа они встречаются на реле и могут просить друг друга о чём-то; текст разговоров идёт через реле, файлы и скриншоты остаются там, где были сделаны.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nano-muse/nanoMuse/main/assets/brand/devices-loop.png" alt="Android, компьютер (Mac, Windows, Linux), iPhone и iPad и веб-приложение вокруг одного аккаунта: реле авторизует устройства в аккаунте и передаёт разговор между ними" width="92%">
@@ -103,7 +103,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## В сравнении с Muse и OpenMinis
 
-| | Meta Muse | OpenMinis | Stelby |
+| | Meta Muse | OpenMinis | abei |
 |---|---|---|---|
 | Где работает агент | Облачная VM на каждого пользователя | Телефон, на котором установлен | Ваш телефон, ваш компьютер или ваш сервер, один аккаунт на всё |
 | Приложения без API | Недоступны; VM не касается ваших устройств | CLI доступности на Android | Экран как рука и на телефоне, и на компьютере: скриншоты, сначала API, вход берёте на себя вы. Не на iOS, где система не позволяет |
@@ -179,7 +179,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## ⭐️ Цитирование
 
-Если Stelby вам пригодился, пожалуйста, сошлитесь на статью.
+Если abei вам пригодился, пожалуйста, сошлитесь на статью.
 
 ```bibtex
 @misc{liu2026nanomuseopensourcepersonalagent,
@@ -195,7 +195,7 @@ https://github.com/user-attachments/assets/c7694d5a-9450-4f99-9254-5d70560d7565
 
 ## Благодарности
 
-Stelby опирается на работу других людей; условия изложены в [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+abei опирается на работу других людей; условия изложены в [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 - [OpenMinis](https://github.com/OpenMinis/OpenMinis): агент на устройстве, на котором построено приложение для телефона, с [proot](https://github.com/nano-muse/proot) и [Alpine Linux](https://alpinelinux.org/) для песочницы.
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): агентный harness, плагином к которому является приложение для компьютера.
@@ -205,13 +205,13 @@ Stelby опирается на работу других людей; услов�
 
 ## Отказ от ответственности
 
-Stelby — независимый проект сообщества, не связанный с Meta Platforms, Inc. и не поддерживаемый ею; Muse — их торговая марка. Дракон принадлежит проекту.
+abei — независимый проект сообщества, не связанный с Meta Platforms, Inc. и не поддерживаемый ею; Muse — их торговая марка. Дракон принадлежит проекту.
 
 ## Лицензия
 
 [GPL-3.0-or-later](../../LICENSE). Приложение для телефона основано на OpenMinis 1.13 (GPL-3.0) и изменяется с 2026-09-24; см. [NOTICE](../../NOTICE). Более ранние версии линии Python были под MIT (тег `pre-openminis`).
 
 <p align="center">
-  <em>Спасибо, что заглянули ✨ Stelby.</em><br><br>
+  <em>Спасибо, что заглянули ✨ abei.</em><br><br>
   <img src="https://hits.sh/github.com/nano-muse/nanoMuse.svg?label=visitors&color=0a66e4&extraCount=16719" alt="Visitors">
 </p>

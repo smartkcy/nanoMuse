@@ -201,7 +201,7 @@ nanomuse version                       # also: nanomuse --version / -V
 nanomuse mcp                           # this computer's screen and hands as an MCP server on stdio, for another host
 ```
 
-`nanomuse mcp` 通过 MCP（让智能体接入外部工具的协议）向其他宿主提供 `computer_screen` 和 `computer_act`，工具描述与本运行时一致。用法见[在 DeepSeek Harness 中运行 Stelby](harness.md)。对于回车、提交、可能产生较大影响的快捷键，以及涉及敏感词的点击，哨兵会拒绝执行并说明原因，直到调用包含 `confirmed: true`。模型只有在对话中得到用户同意后，才能设置该字段。
+`nanomuse mcp` 通过 MCP（让智能体接入外部工具的协议）向其他宿主提供 `computer_screen` 和 `computer_act`，工具描述与本运行时一致。用法见[在 DeepSeek Harness 中运行 阿备](harness.md)。对于回车、提交、可能产生较大影响的快捷键，以及涉及敏感词的点击，哨兵会拒绝执行并说明原因，直到调用包含 `confirmed: true`。模型只有在对话中得到用户同意后，才能设置该字段。
 
 排查问题时先运行 `nanomuse doctor`，提交错误报告时也可附上诊断结果。它会检查配置文件路径及未被程序使用的配置键、数据目录、模型与服务地址、密钥是否已设置、语义记忆检索与索引数量、网页搜索服务及其密钥或 URL、命令是否在沙箱中运行及未启用的原因、可用工具，以及邮箱、日历和通讯录的连接状态。沙箱是限制命令可访问资源的隔离环境。
 

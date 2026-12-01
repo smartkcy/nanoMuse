@@ -510,7 +510,7 @@ struct SoulMetadata: Equatable {
     var displayEmoji: String { "🐾" }
 
     static let `default` = SoulMetadata(
-        name: "Stelby",
+        name: "abei",
         // Default emoji is intentionally empty — the UI uses the fixed
         // `displayEmoji` sparkle and serialize() no longer writes the
         // `emoji:` line. Kept on the struct only so the parser can
@@ -755,7 +755,7 @@ enum SoulStore {
     /// style / lang) is seeded.
     static let defaultContent: String = """
     ---
-    name: "Stelby"
+    name: "abei"
     style: ""
     lang: "auto"
     ---
@@ -925,7 +925,7 @@ enum SystemPromptBuilder {
         let name: String = {
             let n = (file?.metadata.name ?? SoulMetadata.default.name)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            return n.isEmpty ? "Stelby" : n
+            return n.isEmpty ? "abei" : n
         }()
         let style: String = (file?.metadata.style ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1029,12 +1029,12 @@ enum SystemPromptBuilder {
 @MainActor
 struct AssistantSoulName: View {
     @State private var name: String = SoulStore.cachedMetadata.name.isEmpty
-        ? "Stelby" : SoulStore.cachedMetadata.name
+        ? "abei" : SoulStore.cachedMetadata.name
     var body: some View {
         Text(name)
             .onReceive(NotificationCenter.default.publisher(for: .soulMdChanged)) { _ in
                 let n = SoulStore.cachedMetadata.name
-                name = n.isEmpty ? "Stelby" : n
+                name = n.isEmpty ? "abei" : n
             }
     }
 }

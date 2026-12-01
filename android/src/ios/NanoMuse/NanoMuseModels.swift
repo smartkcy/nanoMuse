@@ -73,6 +73,7 @@ enum NanoMuseModelMenu {
     /// Start moving a pick made in the chat's picker to the front of the Cloud group.
     @MainActor
     static func startFollowingPicks() {
+        NanoMuseCloud.refreshDisplayNames()
         guard observer == nil else { return }
         observer = NotificationCenter.default.addObserver(forName: .sessionModelBindingChanged, object: nil, queue: .main) { note in
             guard let sid = note.userInfo?["sessionId"] as? String else { return }

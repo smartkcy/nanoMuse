@@ -1,4 +1,4 @@
-# 手机上的 Stelby：本地运行时
+# 手机上的 阿备：本地运行时
 
 > **旧版 Python 实现的设计记录**。当前 Android App 使用 OpenMinis 自带的 Linux 沙箱在手机上运行智能体，不再使用本文的 PRoot + Alpine + Python 方案。你下载的 APK 中没有 `rootfs.yml`，没有 `local` / `connect` 构建变体，也没有 `nanomuse-device` 命令行工具。当前实现见 [android.md](android.md)。本文提到的 `scripts/rootfs/`、`android/native/` 和 `runtime/` 下的 Kotlin 文件已从当前源码移除，可以在历史标签 `pre-openminis` 中查看。
 
@@ -7,7 +7,7 @@
 它的工作方式是：APK 内置一个小型 Alpine Linux 根文件系统（运行 Linux 程序所需的目录和文件），其中已安装 Python 和 `nanomuse`。首次启动时，App 将其解压到私有存储，使用 [PRoot](https://proot-me.github.io/) 运行 `nanomuse serve`。PRoot 在用户态模拟 `chroot`，让程序使用指定目录作为根目录，不需要取得手机的 root 权限。App 随后用 WebView（内嵌浏览器）打开 `http://127.0.0.1:<port>/`。智能体的 Python 实现保持不变，Kotlin 代码负责安装、启动和管理它。
 
 ```
-┌─ Stelby.apk ───────────────────────────────────────────────────┐
+┌─ 阿备.apk ───────────────────────────────────────────────────┐
 │  Kotlin shell            assets/rootfs.tar.xz     lib/…/libproot.so │
 │  ConnectActivity         Alpine 3.21 aarch64      PRoot 5.1        │
 │  RuntimeService  ──┐     python 3.12, nanomuse    libproot-loader.so│
@@ -24,7 +24,7 @@
 
 ## 用户看到的流程 {#what-the-user-sees}
 
-首屏询问在哪里运行 Stelby，提供「在这台手机上运行」和「连接我的电脑」两个选项。选择前者后，App 显示解压进度，安装根文件系统。解压后约占 330 MB，通常需要一分钟左右。随后 App 启动运行时（实际执行智能体任务的程序），等待首次健康检查通过，再进入主界面。此后每次打开 App，都会启动运行时；一条不发出提示声的通知会显示「在这台手机上运行」或智能体当前任务，并提供「停止」操作。手机重启后，运行时也会自动恢复，让例程和目标检查继续执行。
+首屏询问在哪里运行 阿备，提供「在这台手机上运行」和「连接我的电脑」两个选项。选择前者后，App 显示解压进度，安装根文件系统。解压后约占 330 MB，通常需要一分钟左右。随后 App 启动运行时（实际执行智能体任务的程序），等待首次健康检查通过，再进入主界面。此后每次打开 App，都会启动运行时；一条不发出提示声的通知会显示「在这台手机上运行」或智能体当前任务，并提供「停止」操作。手机重启后，运行时也会自动恢复，让例程和目标检查继续执行。
 
 如果启动失败，错误页面会显示运行时最后几行日志，并提供「重试」和「从头开始」。选择「从头开始」会返回首屏，不会删除手机上的数据。
 

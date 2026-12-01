@@ -16,7 +16,7 @@ import Foundation
 extension Notification.Name {
     /// `object` is the chat's session key (`nmSessionKey`); `userInfo["action"]` a
     /// `NanoMuseChatAction` raw value. AIChatView acts on it for its own chat.
-    static let nanoMuseChatAction = Notification.Name("Stelby.chatAction")
+    static let nanoMuseChatAction = Notification.Name("abei.chatAction")
 }
 
 /// What the Muse header's ••• menu can ask of the chat under it (the entries

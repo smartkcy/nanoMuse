@@ -49,7 +49,7 @@ def test_soul_default_round_trip_survives_rebranding(
     rebrand.product_name()
     rebrand.soul_defaults()
 
-    assert 'name = "Stelby"' in soul.read_text(encoding="utf-8")
+    assert 'name = "abei"' in soul.read_text(encoding="utf-8")
     assert 'DISPLAY_EMOJI = "🐾"' in soul.read_text(encoding="utf-8")
     if include_test:
         text = edge.read_text(encoding="utf-8")

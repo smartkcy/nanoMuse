@@ -1,7 +1,6 @@
 import { Cloud, Hand, MonitorSmartphone, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandMark } from "../components/BrandMark";
-import { CommunityNotice } from "../components/CommunityNotice";
 import { PRIVACY_URL } from "../components/DataControls";
 import { SignIn } from "../components/SignIn";
 import { useT } from "../i18n";
@@ -22,10 +21,10 @@ import { useStore } from "../store";
 export function SignInGate() {
   const { state, refreshSettings, refreshHub, toast, skipSignIn } = useStore();
   const t = useT();
-  const name = state.profile?.name ?? "Stelby";
+  const name = state.profile?.name ?? "abei";
   const perks = (
     <ul className="grid grid-cols-2 gap-2 text-[12.5px] wide:grid-cols-1 wide:gap-1.5 wide:text-[13.5px]">
-      <Perk icon={<MonitorSmartphone size={15} />} text={t("Every device of yours, one Stelby")} />
+      <Perk icon={<MonitorSmartphone size={15} />} text={t("Every device of yours, one abei")} />
       <Perk icon={<Cloud size={15} />} text={t("A model with a free allowance, or your own key")} />
       <Perk icon={<Hand size={15} />} text={t("It uses your phone and computers for you")} />
       <Perk icon={<ShieldCheck size={15} />} text={t("Keys in your vault; nothing you say is kept on the relay")} />
@@ -46,7 +45,7 @@ export function SignInGate() {
               {t("One free account. It is what lets your phone and computers work as one and brings a model to start with.")}
             </p>
             <div className="mt-7 hidden w-full wide:block">{perks}</div>
-            <CommunityNotice compact className="mt-6 hidden w-full wide:block" />
+
           </div>
 
           {/* the form */}
@@ -54,7 +53,7 @@ export function SignInGate() {
             <div className="mt-8 rounded-[28px] border border-border/70 bg-surface p-5 shadow-sm wide:mt-0 wide:p-7">
               <SignIn
                 onSignedIn={async () => {
-                  toast(t("Signed in to nanoMuse Cloud."));
+                  toast(t("Signed in to Official model source."));
                   await Promise.all([refreshSettings(), refreshHub()]);
                 }}
               />
@@ -69,7 +68,7 @@ export function SignInGate() {
             </button>
             <p className="mt-2 text-center text-[11.5px] leading-relaxed text-muted">{t("You can sign in later under Connections, for sync and your devices.")}</p>
             <div className="mt-6 wide:hidden">{perks}</div>
-            <CommunityNotice compact className="mt-6 wide:hidden" />
+
             <p className="mt-4 text-center text-[11.5px] leading-relaxed text-muted wide:mt-5">
               {t("The relay keeps an account id, a masked identifier, usage counts and your agent's name and look; what else, and what is yours to switch off, is in the")}{" "}
               <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-fg">

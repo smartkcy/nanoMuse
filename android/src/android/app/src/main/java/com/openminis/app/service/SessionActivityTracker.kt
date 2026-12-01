@@ -202,7 +202,7 @@ object SessionActivityTracker {
      * state flows rather than tracking a derived flag.
      */
     private fun shouldRunService(): Boolean =
-        _activeSessions.value.isNotEmpty() || _presentSessions.value.isNotEmpty() || feedPreparationStop != null // Stelby
+        _activeSessions.value.isNotEmpty() || _presentSessions.value.isNotEmpty() || feedPreparationStop != null // abei
 
     /**
      * T50: per-session stream-cancel callbacks. Each ChatViewModel
@@ -487,7 +487,7 @@ object SessionActivityTracker {
      * so iterating the live map would ConcurrentModificationException.
      */
     fun cancelAllActiveStreams() {
-        val snapshot = synchronized(streamCancellers) { streamCancellers.values.toList() } + listOfNotNull(feedPreparationStop) // Stelby
+        val snapshot = synchronized(streamCancellers) { streamCancellers.values.toList() } + listOfNotNull(feedPreparationStop) // abei
         Log.d(TAG, "cancelAllActiveStreams: dispatching to ${snapshot.size} session(s)")
         for (cancel in snapshot) {
             try {
@@ -604,7 +604,7 @@ object SessionActivityTracker {
      */
     private fun sessionCountForNotification(): Int =
         if (_activeSessions.value.isNotEmpty()) _activeSessions.value.size
-        else maxOf(_presentSessions.value.size, if (feedPreparationStop != null) 1 else 0) // Stelby
+        else maxOf(_presentSessions.value.size, if (feedPreparationStop != null) 1 else 0) // abei
 
     /**
      * Tool status fallback: when nothing is streaming, expose "In session"

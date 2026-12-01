@@ -823,7 +823,7 @@ final class CrashReporter: NSObject, MXMetricManagerSubscriber {
         let dateStr = df.string(from: now) // nanoMuse: report generation time only.
 
         var report = """
-        === Stelby Crash Report ===
+        === abei Crash Report ===
         Date:    \(dateStr)
         Type:    \(type)
         Build:   \(displayBuild)
@@ -847,7 +847,7 @@ final class CrashReporter: NSObject, MXMetricManagerSubscriber {
         let foreign = Self.detectInjectedDylibs()
         if !foreign.isEmpty {
             report += "\n⚠️ Injected: \(foreign.joined(separator: ", "))"
-            report += "\n         (third-party tweak/hook libraries loaded in-process — crashes may originate there, not in Stelby)"
+            report += "\n         (third-party tweak/hook libraries loaded in-process — crashes may originate there, not in abei)"
         }
 
         if let phase = lastPhase {

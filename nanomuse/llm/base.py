@@ -189,7 +189,7 @@ class ThinkStreamFilter:
 def proxied_http(proxy: str, timeout: float) -> Any:
     """The HTTP client for an OpenAI SDK client: through ``[llm] proxy`` when it is set (the
     environment's ``HTTPS_PROXY`` ignored), else the SDK's own defaults (which honour the
-    environment); either way with the response hook that keeps the id nanoMuse Cloud gives
+    environment); either way with the response hook that keeps the id Official model source gives
     a turn (:func:`nanomuse.llm.session.note_response`). Built from the SDK's own class,
     since the SDK may ship its own copy of httpx."""
     from openai import DefaultAsyncHttpxClient

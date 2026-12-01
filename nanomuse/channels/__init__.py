@@ -1,4 +1,4 @@
-"""Chat channels: your Stelby inside Feishu, DingTalk, WeCom and Telegram.
+"""Chat channels: your abei inside Feishu, DingTalk, WeCom and Telegram.
 
 Everything the vendors need is imported lazily; this package imports with none of their
 SDKs installed. See ``docs/channels.md``.

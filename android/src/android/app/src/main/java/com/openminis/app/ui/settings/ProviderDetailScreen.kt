@@ -209,7 +209,7 @@ fun ProviderDetailScreen(
                             keyVisible = false
                         },
                         onSave = {
-                            val nmFirstKey = storedKey.isBlank() && editKeyValue.isNotBlank() // Stelby
+                            val nmFirstKey = storedKey.isBlank() && editKeyValue.isNotBlank() // abei
                             providerRepository.saveApiKey(instanceId, editKeyValue)
                             // [T-android-provider-apikey-save-stale] Reflect the
                             // just-saved value in UI state immediately rather than
@@ -219,7 +219,7 @@ fun ProviderDetailScreen(
                             isEditingKey = false
                             editKeyValue = ""
                             keyVisible = false
-                            if (nmFirstKey) onKeyAdded(instanceId) // Stelby
+                            if (nmFirstKey) onKeyAdded(instanceId) // abei
                         },
                     )
                 }

@@ -1037,7 +1037,8 @@ report can be matched to a ledger row without any content being logged.
 ### Sending codes
 
 - **E-mail** (`CODE_SENDER=smtp`): any SMTP account; port 465 uses implicit
-  TLS, anything else STARTTLS.
+  TLS, anything else STARTTLS. Verification messages use the Stelby name in
+  the sender, subject and both language bodies; the footer links to `PUBLIC_BASE`.
 - **Mainland phones** (`CODE_SENDER=aliyun`): an Aliyun RAM user with
   `ALIYUN_ACCESS_KEY_ID/SECRET`, a signature (`ALIYUN_SMS_SIGN`) and a template
   (`ALIYUN_SMS_TEMPLATE`). `ALIYUN_SMS_API=dypns` (default) sends through

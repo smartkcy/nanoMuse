@@ -2,7 +2,7 @@
   "name": "nanomuse-desktop",
   "private": true,
   "version": "1.0.10",
-  "description": "Stelby Desktop: the Stelby desktop built on DeepSeek Harness. The harness's web app in a window of our own, with Stelby's account, face, Hands and Reach as plugins and the runtime for the hands bundled.",
+  "description": "abei Desktop: the abei desktop built on DeepSeek Harness. The harness's web app in a window of our own, with abei's account, face, Hands and Reach as plugins and the runtime for the hands bundled.",
   "homepage": "https://nanomuse.cn/",
   "license": "GPL-3.0-or-later",
   "engines": {

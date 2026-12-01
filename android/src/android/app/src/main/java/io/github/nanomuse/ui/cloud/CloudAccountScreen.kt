@@ -289,16 +289,7 @@ fun CloudAccountScreen(
 
                 // -- the ask for a star, the first time this page is seen signed in: the
                 // allowance was just claimed. Once on a phone; gone for good after either button.
-                var starAsk by remember { mutableStateOf(io.github.nanomuse.community.StarPrompt.due(context, io.github.nanomuse.community.StarPrompt.Moment.SIGNED_IN)) }
-                if (starAsk) {
-                    LaunchedEffect(Unit) { io.github.nanomuse.community.StarPrompt.markShown(context, io.github.nanomuse.community.StarPrompt.Moment.SIGNED_IN) }
-                    MuseGap()
-                    io.github.nanomuse.community.StarNudgeCard(
-                        text = remember { io.github.nanomuse.community.StarPrompt.text(context, io.github.nanomuse.community.StarPrompt.Ask(io.github.nanomuse.community.StarPrompt.Moment.SIGNED_IN)) },
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        onDone = { starAsk = false },
-                    )
-                }
+
 
                 // -- allowance ---------------------------------------------------------------
                 MuseGap()
@@ -635,7 +626,6 @@ fun CloudAccountScreen(
                 }
 
                 MuseGap()
-                CommunityNoticeCard()
                 MuseGap()
                 MuseCard {
                     Text(
@@ -810,6 +800,7 @@ private enum class Confirm { SIGN_OUT, SIGN_OUT_ALL, DELETE }
  * *Keep this account's chats on this device* — the one question a sign-out asks (contract C12).
  * Off by default: the account's chats, memory, feed, goals and face leave the phone with it.
  */
+
 @Composable
 private fun KeepChatsRow(keep: Boolean, onChange: (Boolean) -> Unit) {
     Spacer(Modifier.height(16.dp))
@@ -831,6 +822,7 @@ private fun KeepChatsRow(keep: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 /** Set, change or remove the password; the relay decides whether the current one is needed. */
+
 @Composable
 private fun PasswordDialog(hasPassword: Boolean, onDismiss: () -> Unit, onSaved: (removed: Boolean) -> Unit) {
     val context = LocalContext.current
@@ -949,6 +941,7 @@ private fun PasswordDialog(hasPassword: Boolean, onDismiss: () -> Unit, onSaved:
 }
 
 /** One line of the usage table: a glyph, the kind, requests · tokens, and what it cost. */
+
 @Composable
 private fun UsageLine(icon: ImageVector?, title: String, detail: String, amount: String, compact: Boolean = false) {
     Row(
@@ -978,6 +971,7 @@ private fun UsageLine(icon: ImageVector?, title: String, detail: String, amount:
 }
 
 /** One half of a two-way switch inside a card (today / all time). */
+
 @Composable
 private fun SegmentTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
@@ -1005,6 +999,7 @@ private fun kindIcon(kind: String): ImageVector = when (kind) {
     else -> Icons.Outlined.Tune
 }
 
+
 @Composable
 private fun kindLabel(kind: String): String = stringResource(
     when (kind) {
@@ -1015,6 +1010,7 @@ private fun kindLabel(kind: String): String = stringResource(
         else -> R.string.nm_usage_kind_other
     },
 )
+
 
 @Composable
 private fun eventLabel(kind: String): String = when (kind) {
@@ -1052,6 +1048,7 @@ internal fun money(v: Double): String = when {
  * Invite a friend: the account's code and link (each new sign-up with it adds to the pool),
  * how many came and what they added.
  */
+
 @Composable
 private fun InviteCard(a: NanoMuseCloud.Account) {
     val context = LocalContext.current
@@ -1072,7 +1069,7 @@ private fun InviteCard(a: NanoMuseCloud.Account) {
                     Text(stringResource(R.string.nm_cloud_invite_code), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(a.inviteCode, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp)
                 }
-                TextButton(onClick = { clipboard.setPlainText("Stelby", a.inviteCode); copied = true }) {
+                TextButton(onClick = { clipboard.setPlainText("abei", a.inviteCode); copied = true }) {
                     Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(if (copied) R.string.nm_cloud_invite_copied else R.string.nm_cloud_invite_copy))
@@ -1113,7 +1110,6 @@ private fun InviteCard(a: NanoMuseCloud.Account) {
 }
 
 /** The notice on the site, with the whole story: who pays, what is kept, how to help. */
-const val NOTICE_URL = "https://nanomuse.cn/#open-source"
 
 /**
  * The community notice: nanoMuse is free, open source and non-profit; who pays; what the relay
@@ -1121,46 +1117,3 @@ const val NOTICE_URL = "https://nanomuse.cn/#open-source"
  * away. The title opens the same notice on the site. Shown on the account page, the sign-in
  * screen and (in short) the first-run screen.
  */
-@Composable
-fun CommunityNoticeCard(inset: Dp = 16.dp) {
-    val context = LocalContext.current
-    MuseCard(inset = inset) {
-        Column(Modifier.padding(16.dp)) {
-            Row(
-                verticalAlignment = Alignment.Top,
-                modifier = Modifier.fillMaxWidth().clickable { openExternalUrl(context, NOTICE_URL) },
-            ) {
-                Icon(Icons.Outlined.Code, contentDescription = null, tint = MuseTones.action, modifier = Modifier.padding(top = 2.dp).size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.nm_cloud_notice_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                Spacer(Modifier.width(6.dp))
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp).size(14.dp))
-            }
-            Text(
-                stringResource(R.string.nm_cloud_notice),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            Text(
-                stringResource(R.string.nm_cloud_notice_closing),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(top = 6.dp),
-            )
-            Spacer(Modifier.height(6.dp))
-            Row {
-                TextButton(onClick = { openExternalUrl(context, "https://github.com/nano-muse/nanoMuse") }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
-                    Icon(Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.nm_notice_github))
-                }
-                TextButton(onClick = { openExternalUrl(context, "https://github.com/nano-muse/nanoMuse/issues/new/choose") }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
-                    Icon(Icons.Outlined.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.nm_notice_issue))
-                }
-            }
-        }
-    }
-}

@@ -112,7 +112,7 @@ export class RelayProxy {
   private async handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1')
     if (!url.pathname.startsWith('/v1/')) {
-      res.writeHead(404, { 'content-type': 'text/plain' }).end('Stelby')
+      res.writeHead(404, { 'content-type': 'text/plain' }).end('abei')
       return
     }
     const token = (await this.options.token()) ?? ''

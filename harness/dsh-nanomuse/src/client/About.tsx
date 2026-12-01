@@ -7,15 +7,14 @@
  * installer for this computer — or "Latest 0.1.x — you have it". The host checks once
  * a day by itself; the result puts a dot on ••• and an "Update to 0.1.x" row in the menu.
  */
-import { createElement as h, Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Fragment,createElement as h,useEffect,useState,useSyncExternalStore,type ReactNode } from 'react'
 import { pickAsset } from '../desk.ts'
-import { call, type Translate } from './api.ts'
-import { bridge, openLink } from './bridge.ts'
-import { useLive, type UpdateInfo } from './live.ts'
-import { openStar } from './AccountPage.tsx'
-import { DOCS_URL, ISSUES_URL, REPO_URL } from './panels.ts'
+import { call,type Translate } from './api.ts'
+import { bridge,openLink } from './bridge.ts'
+import { useLive,type UpdateInfo } from './live.ts'
+import { DOCS_URL,ISSUES_URL } from './panels.ts'
 import { Sheet } from './ui.tsx'
-import { useWindowsUpdates, updatePresentation, requestWindowsUpdate } from './windows-updates.ts'
+import { requestWindowsUpdate,updatePresentation,useWindowsUpdates } from './windows-updates.ts'
 
 export const RELEASES_URL = 'https://github.com/nano-muse/nanoMuse/releases'
 
@@ -138,7 +137,7 @@ export function makeAboutSheet(t: Translate, bundle: string) {
             h('span', { className: 'nm-row-sub nm-wrap' }, t('legalLicenseText'))))),
       h('div', { className: 'nm-card' },
         // going to GitHub from here counts as the star being done: the asks stop (C1)
-        link(t('gnStar'), REPO_URL, () => openStar(REPO_URL)),
+
         link(t('abReleases'), RELEASES_URL),
         link(t('abDocs'), DOCS_URL),
         link(t('abIssues'), ISSUES_URL)))

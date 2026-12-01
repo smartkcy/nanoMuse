@@ -1263,7 +1263,7 @@ export default class NanomuseRooms extends Service {
       // the proxy address may carry a password: the export never does
       entries.push({ name: 'desktop.json', data: redactProxyUserinfo(await readFile(prefs)), at: prefsInfo.mtime })
     }
-    entries.push({ name: 'README.txt', at: new Date(), data: Buffer.from(['Your Stelby data, exported ' + new Date().toISOString(), '', 'nanomuse/cloud.json    the account snapshot (no sign-in token)', 'nanomuse/profile.json  the agent’s name and look; faces/ its pictures', 'nanomuse/rooms.json    feed, ideas, goals, the library index and memory', 'sessions/              the chats, as DeepSeek Harness keeps them (zstd-compressed JSON lines)', ''].join('\n'))})
+    entries.push({ name: 'README.txt', at: new Date(), data: Buffer.from(['Your abei data, exported ' + new Date().toISOString(), '', 'nanomuse/cloud.json    the account snapshot (no sign-in token)', 'nanomuse/profile.json  the agent’s name and look; faces/ its pictures', 'nanomuse/rooms.json    feed, ideas, goals, the library index and memory', 'sessions/              the chats, as DeepSeek Harness keeps them (zstd-compressed JSON lines)', ''].join('\n'))})
     await writeZipFile(out, entries)
     const sc = this.ctx.get('sessionController')
     if (sc) await sc.openWorkspacePath({ path: out, action: 'reveal' }, new AbortController().signal).catch(() => undefined)
@@ -2639,7 +2639,7 @@ You planned this for today. Would you like help preparing the next step?`
       ? '给我做一个关于我关心的事的动态。短一点、直接一点，扫一眼就能看完，别搞标题党。'
       : 'Build me a feed about what I care about. Keep it short and direct, easy to skim, no clickbait.')
     return [
-      `[Background job from Stelby: write the person's feed. Nobody reads this chat; the app parses your final answer.]`,
+      `[Background job from abei: write the person's feed. Nobody reads this chat; the app parses your final answer.]`,
       `You are the person's own agent, writing their personal feed: ${n} short posts made just for them, in ${languageName(this.lang)}. Think of a thoughtful friend who knows what they care about: news worth their attention on the topics they follow (use web_search for anything time-sensitive, and link the source inline in Markdown), a nudge on a goal, a small plan for the day, a question worth thinking about. Specific to this person; never generic filler. No greetings, no "as your agent". Do not call feed_post here — the JSON below is how this batch is delivered.`,
       ``,
       `What the person asked to read here:`,
